@@ -1,0 +1,17 @@
+; Clip-space position and fixed vertex color for the experimental GX backend.
+.constf constants(0.0, 1.0, 0.0, 0.0)
+.out outpos position
+.out outcolor color
+.out outtex texcoord0
+.alias position v0
+.alias color v1
+.alias tex v2
+.proc main
+ mov outpos, position
+ mov outcolor, color
+ ; Initialize every output lane before exporting the UV register.
+ mov r0, constants.xxxy
+ mov r0.xy, tex.xy
+ mov outtex, r0
+ end
+.end
