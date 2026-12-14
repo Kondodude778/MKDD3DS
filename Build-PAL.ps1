@@ -1,10 +1,11 @@
 param(
     [Parameter(Mandatory)][string]$Disc,
-    [string]$Workspace = $PSScriptRoot,
+    [string]$Workspace,
     [int]$CiaVersion = 34816
 )
 
 $ErrorActionPreference = 'Stop'
+if (!$Workspace) { $Workspace = $PSScriptRoot }
 $discPath = (Resolve-Path -LiteralPath $Disc).Path
 $root = (Resolve-Path -LiteralPath $Workspace).Path
 $outputs = Join-Path $root 'outputs'
