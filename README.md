@@ -12,6 +12,4 @@ The port is experimental. Azahar has reached the title screen, menus, and course
 
 - **External libraries.** Citro3D is a linked build dependency. The project's rendering adapter calls its API for GPU access, and a compiled build includes library code through linking. This source-only repository contains the adapter and excludes Citro3D's own implementation files. The runtime also uses libctru for 3DS system services. Install both libraries separately through devkitPro.
 - **Translation dependency.** The local build scripts expect a separate [GCN Recomp](https://github.com/EthanNicholas/gcn-recomp) checkout and locally generated translation output. Those files are outside this export.
-- **Development references.** The [Double Dash decompilation](https://github.com/doldecomp/mkdd), [Mario Kart Wii 3DS](https://github.com/MiniBandit/MKW-3DS), and [DuskLight 3DS](https://github.com/EstebanPdN/dusklight-3ds) were consulted during development. Their source trees are outside this export.
 
-Mario Kart and Nintendo are trademarks of their respective owners. This is an unofficial development project.
