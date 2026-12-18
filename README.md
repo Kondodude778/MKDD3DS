@@ -1,7 +1,7 @@
 # Experimental GX runtime for New Nintendo 3DS
 
 <a href="https://discord.gg/bWfbfGHgR"><img src="discord.jpg" alt="Join the project Discord" width="48" height="48"></a>
-<a href="https://youtube.com/@kondo778?si=5JdK2GbGC7HQ7mqK"><img src="youtube.png" alt="Visit the project YouTube channel" width="48" height="48"></a>
+<a href="https://youtube.com/@kondo778?si=5JdK2GbGC7HQ7mqK"><img src="OIP%20%284%29.webp" alt="Visit the project YouTube channel" width="48" height="48"></a>
 
 This source snapshot contains experimental New Nintendo 3DS runtime and tooling work for Mario Kart: Double Dash!! (PAL). It includes the project's GX rendering adapter, input and audio adapters, guest runtime services, and development tools.
 
