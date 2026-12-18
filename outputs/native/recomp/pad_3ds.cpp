@@ -6,13 +6,34 @@ extern "C" {
 #include <stdio.h>
 
 static bool cstick_ready;
+static u32 menu_mode;
+extern "C" void mkdd_set_input_screen(unsigned mode) {
+    __atomic_store_n(&menu_mode,mode,__ATOMIC_RELAXED);
+}
+// Virtual menu pad: outer edges navigate, center accepts, lower left cancels.
+static u32 menu_touch(unsigned mode) {
+    touchPosition t={};hidTouchRead(&t);
+    if(mode==2)return KEY_START;
+    if(t.py>=192 && t.px<92)return KEY_B;
+    if(t.px<72)return KEY_DLEFT;
+    if(t.px>=248)return KEY_DRIGHT;
+    if(t.py<68)return KEY_DUP;
+    if(t.py>=172 && t.px<224)return KEY_DDOWN;
+    return KEY_A;
+}
 static u32 held_keys, pending_keys, circle_axes;
 extern "C" void mkdd_runtime_input_capture(void) {
     circlePosition circle{};
     hidScanInput();
     hidCircleRead(&circle);
     __atomic_store_n(&circle_axes,(u32)(u16)circle.dx|((u32)(u16)circle.dy<<16),__ATOMIC_RELAXED);
-    __atomic_store_n(&held_keys,hidKeysHeld(),__ATOMIC_RELAXED);
+    unsigned mode=__atomic_load_n(&menu_mode,__ATOMIC_RELAXED);
+    u32 held=hidKeysHeld();
+    static u32 prior_touch;
+    u32 touch=mode && (held&KEY_TOUCH)? menu_touch(mode):0;
+    if(touch!=prior_touch && touch)__atomic_fetch_or(&pending_keys,touch,__ATOMIC_RELAXED);
+    prior_touch=touch;
+    __atomic_store_n(&held_keys,held|touch,__ATOMIC_RELAXED);
     __atomic_fetch_or(&pending_keys,hidKeysDown()&~KEY_X,__ATOMIC_RELAXED);
 }
 extern "C" volatile uint32_t g_mkdd_rear_view_held;
@@ -36,6 +57,11 @@ extern "C" void mkdd_runtime_input_sample(MkddSi *si) {
     if (cstick_ready) { irrstScanInput();irrstCstickRead(&cstick); }
     u32 keys=__atomic_load_n(&held_keys,__ATOMIC_RELAXED);
     keys|=__atomic_exchange_n(&pending_keys,0,__ATOMIC_RELAXED);
+    if(__atomic_load_n(&menu_mode,__ATOMIC_RELAXED)){
+        if(keys&(KEY_DLEFT|KEY_DRIGHT))circle.dx=156*(!!(keys&KEY_DRIGHT)-!!(keys&KEY_DLEFT));
+        if(keys&(KEY_DUP|KEY_DDOWN))circle.dy=156*(!!(keys&KEY_DUP)-!!(keys&KEY_DDOWN));
+        keys&=~KEY_X;
+    }
     MkddPadSnapshot snapshot=mkdd_pad_from_3ds(keys,circle,cstick);
     static unsigned reported;
     if (snapshot.pad.buttons && reported<12) {

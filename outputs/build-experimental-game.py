@@ -22,6 +22,10 @@ for source in [root/'outputs/native/recomp/gcn_game_entry_3ds.c',root/'outputs/n
 elf=out/'mkdd-experimental.elf';game=out/'mkdd-experimental.3dsx'
 subprocess.run([str(gpp),'-mcpu=mpcore','-mfloat-abi=hard','-specs=3dsx.specs','-Wl,--undefined=g_recomp_funcs','-Wl,--wrap=abort','-Wl,--wrap=__system_allocateHeaps',
     *map(str,objects),str(combined),'-Wl,--no-gc-sections','-Wl,--wrap=GX_BindQueue','-L'+str(devkit/'libctru/lib'),'-lcitro3d','-lctru','-lm','-o',str(elf)],check=True,env=env)
-subprocess.run([str(converter),str(elf),str(game)],check=True,env=env)
+icon=root/'outputs/art/icon-companion.smdh'
+converter_args=[str(converter),str(elf),str(game)]
+if icon.is_file():
+    converter_args.append('--smdh='+str(icon))
+subprocess.run(converter_args,check=True,env=env)
 print('Experimental direct 3DSX:',game)
 print('Not a CIA; original game boot, graphics, audio and hardware stability are unverified.')

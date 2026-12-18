@@ -1,0 +1,42 @@
+; Experimental rigid-course shader using GX view and projection registers.
+.fvec view[3], gxproj[2], uvrect
+.fvec eyeParams
+.constf one(0.0, 1.0, 0.0, 0.0)
+.out outpos position
+.out outcolor color
+.out outuv texcoord0
+.alias position v0
+.alias uv v1
+.proc main
+ mov r0.xyz, position
+ mov r0.w, one.y
+ dp4 r1.x, view[0], r0
+ dp4 r1.y, view[1], r0
+ dp4 r1.z, view[2], r0
+ ; Rotated LCD output: screen x comes from GX y, screen y from -GX x.
+ mul r2.x, gxproj[0].z, r1.y
+ mul r3.x, gxproj[0].w, r1.z
+ add r2.x, r2.x, r3.x
+ mul r2.y, gxproj[0].x, r1.x
+ mul r3.y, gxproj[0].y, r1.z
+ add r2.y, r2.y, r3.y
+ mov r5.w, -r1.z
+ mul r5.x, eyeParams.x, r5.w
+ add r5.x, eyeParams.y, r5.x
+ mul r5.z, eyeParams.z, r5.w
+ max r5.x, r5.x, -r5.z
+ min r5.x, r5.x, r5.z
+ add outpos.y, r5.x, -r2.y
+ mov outpos.x, r2.x
+ mul r3.z, gxproj[1].x, r1.z
+ add outpos.z, gxproj[1].y, r3.z
+ mov outpos.w, -r1.z
+ mov outcolor, one.yyyy
+ mov r3, one.xxxy
+ mul r3.x, uvrect.z, uv.x
+ add r3.x, uvrect.x, r3.x
+ mul r3.y, uvrect.w, uv.y
+ add r3.y, uvrect.y, r3.y
+ mov outuv, r3
+ end
+.end

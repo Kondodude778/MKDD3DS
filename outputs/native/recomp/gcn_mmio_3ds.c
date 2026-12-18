@@ -2,6 +2,8 @@
 #include "gcn_guest_clock.h"
 #include "gcn_boot_log.h"
 #include "gcn_runtime_3ds.h"
+#include "gcn_pica_frames.h"
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -14,6 +16,7 @@ static struct { MkddMmio *owner;MkddGxFifo *gx;MkddDsp *dsp;MkddAi *ai;MkddVi *v
 uint8_t g_gp_buf[64];
 uint32_t g_gp_len;
 volatile uint32_t g_mkdd_gx_parse_errors;
+extern volatile unsigned g_mkdd_fifo_failure_reason;
 static atomic_flag gp_lock=ATOMIC_FLAG_INIT;
 static int cp_address(uint32_t a) { return (a&0xffffffc0u)==0xcc000000u && !(a&1); }
 static int cp_metric_read16(uint32_t a,uint16_t *value) {
@@ -39,7 +42,21 @@ static void cp_write(uint32_t a,uint16_t v) {
 }
 void gp_flush_line(void) {
     if (!active || !active->gx) abort();
+    g_mkdd_fifo_failure_reason=0;
     if (!mkdd_gx_fifo_feed(active->gx,g_gp_buf,g_gp_len)) {
+        static unsigned reported;
+        if (reported++<32) {
+            MkddGxFifo *gx=active->gx;
+            char line[220];
+            snprintf(line,sizeof line,
+                "GX FIFO failure: reason=%u chunk=%lu first=%02X pending=%lu pending_op=%02X vertices=%u vertex_bytes=%lu/%lu discard=%lu list_depth=%u",
+                g_mkdd_fifo_failure_reason,(unsigned long)g_gp_len,g_gp_len?g_gp_buf[0]:0,
+                (unsigned long)gx->pending_size,gx->pending_size?gx->pending[0]:0,
+                gx->vertices_remaining,(unsigned long)gx->vertex_received,
+                (unsigned long)gx->vertex_size,(unsigned long)gx->discarded_vertex_bytes,
+                gx->display_list_depth);
+            mkdd_boot_log(line);
+        }
         /* A renderer gap or a bad display-list command should lose that GX
            chunk, not terminate the whole game process. Reset partial command
            state so later FIFO writes can still render subsequent frames. */
@@ -50,6 +67,128 @@ void gp_flush_line(void) {
 }
 static void gp_lock_acquire(void) { while (atomic_flag_test_and_set_explicit(&gp_lock,memory_order_acquire)) {} }
 static void gp_lock_release(void) { atomic_flag_clear_explicit(&gp_lock,memory_order_release); }
+extern volatile unsigned mkdd_native_course_id,mkdd_native_course_enable;
+unsigned mkdd_native_course_fast_calls;
+int mkdd_native_course_camera(const uint8_t *source,unsigned course) {
+    if(!source||!mkdd_native_course_enable||course!=mkdd_native_course_id||
+       !mkdd_pica_native_course_available(course))return 0;
+    gp_lock_acquire();
+    MkddGxFifo *f=active?active->gx:NULL;
+    if(!f || f->display_list_depth){gp_lock_release();return 0;}
+    if(g_gp_len)gp_flush_line();
+    if(f->pending_size||f->vertices_remaining||f->vertex_received||f->discarded_vertex_bytes||f->xf_registers[0x26]){
+        gp_lock_release();return 0;
+    }
+    float view[12],projection[6];
+    for(unsigned i=0;i<12;i++){uint32_t word;memcpy(&word,source+4*i,4);word=__builtin_bswap32(word);memcpy(view+i,&word,4);}
+    for(unsigned i=0;i<6;i++){uint32_t word=f->xf_registers[0x20+i];memcpy(projection+i,&word,4);}
+    gp_lock_release();
+    for(unsigned i=0;i<12;i++)if(!isfinite(view[i]))return 0;
+    for(unsigned i=0;i<6;i++)if(!isfinite(projection[i]))return 0;
+    /* Reject stale, identity or non-perspective projection state. */
+    if(fabsf(projection[0])<.01f||fabsf(projection[2])<.01f||projection[5]>=0)return 0;
+    int submitted=mkdd_pica_native_course_active(view,projection);
+    if(submitted)++mkdd_native_course_fast_calls;
+    return submitted;
+}
+/* Native matrix submission, serialized with scalar gather-pipe stores.
+   Drain preceding commands first. Never consume an unfinished command. */
+uint32_t mkdd_xf_uploads[3];
+unsigned mkdd_palette_pairs;
+int mkdd_palette_commit(const float *m,unsigned slot,unsigned norm) {
+    if(slot>=10 || norm>=10)return 0;
+    gp_lock_acquire();
+    MkddGxFifo *f=active?active->gx:NULL;
+    if(!f || f->display_list_depth){gp_lock_release();return 0;}
+    if(g_gp_len)gp_flush_line();
+    if(f->pending_size || f->vertices_remaining || f->discarded_vertex_bytes ||
+       f->vertex_received || f->display_list_depth){gp_lock_release();return 0;}
+    /* XF register words are host order. Keep both vertex-cache boundaries. */
+    memcpy(f->xf_memory+12*slot,m,48);
+    for(unsigned j=0;j<3;j++)memcpy(f->xf_memory+1024+9*norm+3*j,m+4*j,12);
+    f->transform_epoch+=2;
+    ++mkdd_palette_pairs;
+    gp_lock_release();
+    return 1;
+}
+int mkdd_direct_xf(const uint8_t *src,unsigned row,unsigned cols,unsigned rows) {
+    if(!src || row>=2048 || (cols!=3 && cols!=4) || (rows!=2 && rows!=3) ||
+       cols*rows>2048-row)return 0;
+    gp_lock_acquire();
+    MkddGxFifo *f=active?active->gx:NULL;
+    if(!f || f->display_list_depth){gp_lock_release();return 0;}
+    if(g_gp_len)gp_flush_line();
+    if(f->pending_size || f->vertices_remaining || f->discarded_vertex_bytes ||
+       f->vertex_received || f->display_list_depth){
+        gp_lock_release();
+        __atomic_fetch_add(&mkdd_xf_uploads[2],1,__ATOMIC_RELAXED);
+        return 0;
+    }
+    unsigned changed=0;
+    for(unsigned y=0;y<rows;y++)for(unsigned x=0;x<cols;x++){
+        uint32_t word;
+        memcpy(&word,src+16*y+4*x,4);
+        word=__builtin_bswap32(word);
+        changed|=f->xf_memory[row]^word;
+        f->xf_memory[row++]=word;
+    }
+    /* A load is also a vertex-cache boundary, even for identical matrices. */
+    ++f->transform_epoch;
+    gp_lock_release();
+    __atomic_fetch_add(&mkdd_xf_uploads[!changed],1,__ATOMIC_RELAXED);
+    return 1;
+}
+/* Return zero only if no part of the new list was consumed. A failed
+   nested command may already have issued draws and must never be replayed. */
+/* J3D shape CP setup. Commit the complete set under one FIFO lock.
+   Decline before writing any CP register if a partial command is active. */
+int mkdd_direct_shape(unsigned pos,unsigned norm,unsigned color,int use_norm,
+                      unsigned pos_mtx,unsigned nrm_mtx) {
+    gp_lock_acquire();
+    MkddGxFifo *f=active?active->gx:NULL;
+    if(!f || f->display_list_depth){gp_lock_release();return 0;}
+    if(g_gp_len)gp_flush_line();
+    if(f->pending_size || f->vertices_remaining || f->discarded_vertex_bytes ||
+       f->vertex_received || f->display_list_depth){gp_lock_release();return 0;}
+    f->cp[0xa0]=pos&0x7fffffffu;
+    if(use_norm)f->cp[0xa1]=norm&0x7fffffffu;
+    f->cp[0xa2]=color&0x7fffffffu;
+    f->cp[0xac]=pos_mtx&0x3fffffffu;f->cp[0xbc]=48;
+    f->cp[0xad]=nrm_mtx&0x3fffffffu;f->cp[0xbd]=36;
+    f->transform_epoch+=6+use_norm;
+    gp_lock_release();
+    return 1;
+}
+int mkdd_direct_array(unsigned i,uint32_t addr,unsigned stride) {
+    if(i>=16)return 0;
+    gp_lock_acquire();
+    MkddGxFifo *f=active?active->gx:NULL;
+    if(!f || f->display_list_depth){gp_lock_release();return 0;}
+    if(g_gp_len)gp_flush_line();
+    if(f->pending_size || f->vertices_remaining || f->discarded_vertex_bytes ||
+       f->vertex_received || f->display_list_depth){gp_lock_release();return 0;}
+    f->cp[0xa0+i]=addr;
+    f->cp[0xb0+i]=stride;
+    f->transform_epoch+=2;
+    gp_lock_release();
+    return 1;
+}
+int mkdd_submit_list(uint32_t address,uint32_t size) {
+    gp_lock_acquire();
+    MkddGxFifo *f=active?active->gx:NULL;
+    if(!f || f->display_list_depth){gp_lock_release();return 0;}
+    if(g_gp_len)gp_flush_line();
+    if(f->pending_size || f->vertices_remaining || f->vertex_received || f->discarded_vertex_bytes){
+        gp_lock_release();return 0;
+    }
+    g_mkdd_fifo_failure_reason=0;
+    if(!mkdd_gx_run_list(f,address,size)){
+        __atomic_add_fetch(&g_mkdd_gx_parse_errors,1,__ATOMIC_RELAXED);
+        mkdd_gx_fifo_abort_frame(f);
+    }
+    gp_lock_release();
+    return 1;
+}
 static int gp_append(const uint8_t *data,size_t count) {
     gp_lock_acquire();
     /* A guest may context-switch between narrow stores.  Never let a second
@@ -59,6 +198,19 @@ static int gp_append(const uint8_t *data,size_t count) {
     memcpy(g_gp_buf+g_gp_len,data,count);g_gp_len+=(uint32_t)count;
     if (g_gp_len==32) gp_flush_line();
     gp_lock_release();return 1;
+}
+/* Matrix uploads are consecutive word stores to the same gather pipe.
+   Keep the scalar store boundaries when a command starts on an odd byte. */
+void mkdd_gp_matrix_words(const uint32_t *words,unsigned count) {
+    gp_lock_acquire();
+    for (unsigned i=0;i<count;i++) {
+        if (g_gp_len>28) gp_flush_line();
+        uint32_t word=__builtin_bswap32(words[i]);
+        memcpy(g_gp_buf+g_gp_len,&word,4);
+        g_gp_len+=4;
+        if (g_gp_len==32) gp_flush_line();
+    }
+    gp_lock_release();
 }
 int gp_store32_safe(uint32_t a,uint32_t v) { (void)a;v=__builtin_bswap32(v);return gp_append((const uint8_t *)&v,4); }
 int gp_store16_safe(uint32_t a,uint32_t v) { (void)a;uint8_t p[2]={(uint8_t)(v>>8),(uint8_t)v};return gp_append(p,2); }

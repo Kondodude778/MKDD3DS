@@ -1,4 +1,7 @@
 ; Clip-space position and fixed vertex color for the experimental GX backend.
+.fvec eyeParams
+.bool useXF
+.fvec xfRows[66], xfProj[2], xfUV[2], xfTint
 .constf constants(0.0, 1.0, 0.0, 0.0)
 .out outpos position
 .out outcolor color
@@ -7,11 +10,48 @@
 .alias color v1
 .alias tex v2
 .proc main
- mov outpos, position
- mov outcolor, color
+ ; Logical LCD coordinates to the rotated render target, for both screens.
+ ifu useXF
+    mov r0.xyz, position
+    mov r0.w, constants.y
+    mova a0.x, position.w
+    dp4 r2.x, xfRows[a0.x], r0
+    dp4 r2.y, xfRows[a0.x+1], r0
+    dp4 r2.z, xfRows[a0.x+2], r0
+    mul r3.x, xfProj[0].x, r2.x
+    mul r3.y, xfProj[0].z, r2.y
+    mul r4.x, xfProj[0].y, r2.z
+    mul r4.y, xfProj[0].w, r2.z
+    add r6.xy, r3, r4
+    mul r3.z, xfProj[1].x, r2.z
+    add r6.z, xfProj[1].y, r3.z
+    mov r6.w, -r2.z
+    ; GX regular texgen uses (s,t,1,1). Projective texgens are resolved upstream.
+    mov r0.xy, tex.xy
+    mov r0.zw, constants.yyyy
+    dp4 r2.x, xfUV[0], r0
+    dp4 r2.y, xfUV[1], r0
+    mov r7.xy, r2.xy
+    mul r8, xfTint, color
+ .else
+    mov r7.xy, tex.xy
+    mov r8, color
+    mov r6, position
+ .end
+ mov r1, r6
+ mov r1.x, r6.y
+ mov r5.w, r6.w
+ mul r5.x, eyeParams.x, r5.w
+ add r5.x, eyeParams.y, r5.x
+ mul r5.z, eyeParams.z, r5.w
+ max r5.x, r5.x, -r5.z
+ min r5.x, r5.x, r5.z
+ add r1.y, r5.x, -r6.x
+ mov outpos, r1
+ mov outcolor, r8
  ; Initialize every output lane before exporting the UV register.
  mov r0, constants.xxxy
- mov r0.xy, tex.xy
+ mov r0.xy, r7.xy
  mov outtex, r0
  end
 .end

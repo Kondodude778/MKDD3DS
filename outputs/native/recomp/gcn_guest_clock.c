@@ -7,6 +7,7 @@
 volatile uint64_t g_vcount;
 volatile uint64_t g_vlimit=UINT64_MAX;
 volatile uint64_t g_mkdd_clock_sample,g_mkdd_deadline_sample=UINT64_MAX;
+volatile uint64_t g_mkdd_idle_edges;
 static uint64_t tb_offset,dec_start,dec_due;
 static uint32_t dec_value;
 static int dec_enabled,external_pending;
@@ -14,14 +15,50 @@ static MkddGuestInterrupt interrupt_handler;
 static MkddGuestClockEvent clock_event;
 static void *event_opaque;
 static uint64_t event_due=UINT64_MAX;
+#if defined(__arm__) || defined(MKDD_TEST_EDGE_CLOCK)
+/* One 32-bit decrement per translated backedge. The absolute clock is still
+   exact, including low-word wrap and an interrupt already due. A bounded
+   window avoids signed overflow even when no event is scheduled. */
+volatile int32_t g_mkdd_edge_budget;
+static uint64_t edge_window_end;
+static uint64_t count_now(void) {
+    int32_t left=g_mkdd_edge_budget;
+    return left>=0?edge_window_end-(uint32_t)left:edge_window_end+(uint32_t)(-(int64_t)left);
+}
+static void set_count(uint64_t now) {
+    edge_window_end=now;
+    g_mkdd_edge_budget=0;
+    g_vcount=now;
+}
+#else
 static uint64_t count_now(void) { return g_vcount; }
+static void set_count(uint64_t now) {g_vcount=now;}
+#endif
 static uint64_t ticks(void) { return count_now()*2u; }
-static void set_limit(uint64_t limit) { g_vlimit=limit; }
+static void set_limit(uint64_t limit) {
+#if defined(__arm__) || defined(MKDD_TEST_EDGE_CLOCK)
+    uint64_t now=count_now(),span=limit>now?limit-now:0;
+    if(span>0x3fffffffu)span=0x3fffffffu;
+    edge_window_end=now+span;
+    g_mkdd_edge_budget=(int32_t)span;
+    g_vcount=now;
+#endif
+    g_vlimit=limit;
+}
+uint64_t mkdd_guest_edge_count(void) {return count_now();}
+void mkdd_guest_advance_edges(uint32_t n) {
+    uint64_t limit=g_vlimit,now=count_now();
+    set_count(now+n);set_limit(limit);
+}
 void mkdd_guest_idle_until_event(CPU *cpu) {
     const uint64_t deadline=g_vlimit;
     uint64_t current=count_now();
     /* The scheduler has no runnable guest work on this path. */
-    if (deadline!=UINT64_MAX && current<deadline) g_vcount=deadline;
+    if (deadline!=UINT64_MAX && current<deadline) {
+        uint64_t skipped=__atomic_load_n(&g_mkdd_idle_edges,__ATOMIC_RELAXED);
+        __atomic_store_n(&g_mkdd_idle_edges,skipped+deadline-current,__ATOMIC_RELAXED);
+        set_count(deadline);
+    }
     irq_poll(cpu);
 }
 static void update_limit(void) {
@@ -31,8 +68,9 @@ static void update_limit(void) {
     set_limit(due==UINT64_MAX?UINT64_MAX:due/2u+(due&1u));
 }
 void mkdd_guest_clock_reset(void) {
-    g_vcount=0;
+    set_count(0);
     __atomic_store_n(&g_mkdd_clock_sample,0,__ATOMIC_RELAXED);
+    __atomic_store_n(&g_mkdd_idle_edges,0,__ATOMIC_RELAXED);
     __atomic_store_n(&g_mkdd_deadline_sample,UINT64_MAX,__ATOMIC_RELAXED);
     set_limit(UINT64_MAX);tb_offset=0;dec_start=dec_due=0;
     dec_value=0;dec_enabled=external_pending=0;interrupt_handler=NULL;
@@ -68,7 +106,7 @@ void irq_poll(CPU *cpu) {
         MkddGuestClockEvent callback=clock_event;void *opaque=event_opaque;
         clock_event=NULL;event_due=UINT64_MAX;event_opaque=NULL;
         callback(opaque,ticks());
-        __atomic_store_n(&g_mkdd_clock_sample,g_vcount,__ATOMIC_RELAXED);
+        __atomic_store_n(&g_mkdd_clock_sample,count_now(),__ATOMIC_RELAXED);
         __atomic_store_n(&g_mkdd_deadline_sample,g_vlimit,__ATOMIC_RELAXED);
     }
     int due=external_pending || (dec_enabled && ticks()>=dec_due);

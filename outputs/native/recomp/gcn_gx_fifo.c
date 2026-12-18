@@ -1,10 +1,16 @@
 #include "gcn_gx_fifo.h"
+volatile unsigned g_mkdd_fifo_failure_reason;
 #include <string.h>
 #ifdef __3DS__
 #include <3ds.h>
 #include <stdio.h>
 #include "gcn_boot_log.h"
 volatile uint32_t g_mkdd_list_us,g_mkdd_list_samples;
+extern volatile unsigned mkdd_driver_display_list_scope,mkdd_native_kart_scope;
+extern int mkdd_pica_match_driver_packet(const uint8_t *,size_t);
+extern int mkdd_pica_draw_driver_packet(unsigned,const MkddGxFifo *);
+extern unsigned mkdd_native_driver_draw_enabled,mkdd_native_driver_replace_enabled;
+uint32_t mkdd_driver_packet_counts[3],mkdd_driver_packet_ticks[3];
 #endif
 static uint32_t be32(const uint8_t *p) { return (uint32_t)p[0]<<24|(uint32_t)p[1]<<16|(uint32_t)p[2]<<8|p[3]; }
 static size_t attr(unsigned desc,size_t direct) { return desc==1?direct:desc==2?1:desc==3?2:0; }
@@ -39,7 +45,7 @@ size_t mkdd_gx_vertex_size(const MkddGxFifo *f,unsigned vat) {
 void mkdd_gx_set_draw_callbacks(MkddGxFifo *f,const MkddGxDrawCallbacks *cb,void *opaque) {
     if (!f) return;
     if (cb) f->draw=*cb;else memset(&f->draw,0,sizeof(f->draw));
-    f->draw_opaque=opaque;
+    f->draw_opaque=opaque;f->run_vertices=NULL;f->native_list=NULL;
 }
 void mkdd_gx_set_pe_callbacks(MkddGxFifo *f,const MkddGxPeCallbacks *cb,void *opaque) {
     if (!f) return;
@@ -53,6 +59,7 @@ void mkdd_gx_fifo_abort_frame(MkddGxFifo *f) {
     memset(f->vertex,0,sizeof(f->vertex));
     f->vertex_size=0;
     f->vertex_received=0;
+    f->discarded_vertex_bytes=0;
     f->vertices_remaining=0;
     f->display_list_depth=0;
     f->bp_write_mask=0;
@@ -72,8 +79,96 @@ static size_t command_size(const uint8_t *p, size_t n) {
         return SIZE_MAX;
     }
 }
+static int run_list(MkddGxFifo *f,uint32_t address,uint32_t size) {
+        if (!f->memory || f->display_list_depth>=8 || size>MKDD_GCN_RAM_BYTES) return 0;
+        if (!size) return 1;
+        const uint8_t *data=mkdd_gcn_memory_resolve(f->memory,address,size);
+        if (!data) return 0;
+#ifdef __3DS__
+        bool matched_driver=false;
+        if (mkdd_driver_display_list_scope || mkdd_native_kart_scope) {
+            int packet=mkdd_pica_match_driver_packet(data,size);
+            if (packet>=0) {
+                matched_driver=true;
+                if (mkdd_native_driver_draw_enabled) {
+                    u64 begin=svcGetSystemTick();
+                    bool submitted=mkdd_pica_draw_driver_packet((unsigned)packet,f);
+                    unsigned mode=submitted?1:2;
+                    __atomic_add_fetch(&mkdd_driver_packet_ticks[mode],
+                        (uint32_t)(svcGetSystemTick()-begin),__ATOMIC_RELAXED);
+                    __atomic_add_fetch(&mkdd_driver_packet_counts[mode],1,__ATOMIC_RELAXED);
+                    if (submitted && mkdd_native_driver_replace_enabled) return 1;
+                }
+                static unsigned match_reports;
+                if (match_reports++<16) {
+                    char line[96];
+                    snprintf(line,sizeof line,"Matched native driver packet %d size=%lu",packet,(unsigned long)size);
+                    mkdd_boot_log(line);
+                }
+            }
+            static unsigned driver_list_reports;
+            if (driver_list_reports++<64) {
+                char line[96];
+                snprintf(line,sizeof line,"Driver GX list: address=%08lX size=%lu depth=%u",
+                         (unsigned long)address,(unsigned long)size,f->display_list_depth);
+                mkdd_boot_log(line);
+            }
+        }
+#endif
+        f->display_list_depth++;
+#ifdef __3DS__
+        static unsigned list_count;
+        bool sample=f->display_list_depth==1 && (++list_count&127u)==0;
+        u64 start=sample?svcGetSystemTick():0;
+        u64 driver_start=matched_driver?svcGetSystemTick():0;
+#endif
+        int compiled=f->native_list && f->native_list(f->draw_opaque,data,size);
+        int ok=compiled || (mkdd_gx_fifo_feed(f,data,size) && !f->pending_size && !f->vertices_remaining);
+#ifdef __3DS__
+        if (matched_driver) {
+            __atomic_add_fetch(&mkdd_driver_packet_ticks[0],
+                (uint32_t)(svcGetSystemTick()-driver_start),__ATOMIC_RELAXED);
+            __atomic_add_fetch(&mkdd_driver_packet_counts[0],1,__ATOMIC_RELAXED);
+        }
+        if (sample) {
+            uint32_t elapsed=(uint32_t)((svcGetSystemTick()-start)/268u);
+            __atomic_add_fetch(&g_mkdd_list_us,elapsed,__ATOMIC_RELAXED);
+            __atomic_add_fetch(&g_mkdd_list_samples,1,__ATOMIC_RELAXED);
+            static unsigned slow_reports;
+            if (elapsed>=5000 && slow_reports<32) {
+                ++slow_reports;
+                char line[120];
+                snprintf(line,sizeof line,"GX slow list: address=%08lX bytes=%lu us=%lu",
+                         (unsigned long)address,(unsigned long)size,(unsigned long)elapsed);
+                mkdd_boot_log(line);
+            }
+        }
+#endif
+        ++f->transform_epoch;
+        f->display_list_depth--;
+        return ok;
+}
+
+/* Direct callers observe the same entry invalidation as opcode 0x40. */
+int mkdd_gx_run_list(MkddGxFifo *f,uint32_t address,uint32_t size) {
+    if(!f || f->pending_size || f->vertices_remaining || f->vertex_received ||
+       f->discarded_vertex_bytes)return 0;
+    ++f->transform_epoch;
+    return run_list(f,address&0x03ffffffu,size);
+}
 static int execute(MkddGxFifo *f, const uint8_t *p) {
-    if (p[0]==0x08) f->cp[p[1]]=be32(p+2);
+    /* Commands including nested calls can change array data or transforms. */
+    if (p[0] && p[0]<0x80) ++f->transform_epoch;
+    if (p[0]==0x08) {
+        unsigned reg=p[1];
+        uint32_t value=be32(p+2);
+        if (f->cp[reg]!=value) {
+            f->cp[reg]=value;
+            if (reg==0x50 || reg==0x60) memset(f->draw_stride,0,sizeof(f->draw_stride));
+            else if (reg>=0x70 && reg<0x98 && (reg&15u)<8u)
+                f->draw_stride[reg&7u]=0;
+        }
+    }
     else if (p[0]==0x61) {
         uint32_t v=be32(p+1), reg=v>>24; v&=0xffffff;
         if (reg==0xfe) { f->bp_write_mask=v; f->bp_mask_pending=1; }
@@ -123,39 +218,20 @@ static int execute(MkddGxFifo *f, const uint8_t *p) {
         for (unsigned i=0;i<count;i++) f->xf_memory[addr+i]=be32(data+4*i);
     } else if (p[0]==0x40) {
         uint32_t address=be32(p+1)&0x03ffffff, size=be32(p+5);
-        if (!f->memory || f->display_list_depth>=8 || size>MKDD_GCN_RAM_BYTES) return 0;
-        if (!size) return 1;
-        const uint8_t *data=mkdd_gcn_memory_resolve(f->memory,address,size);
-        if (!data) return 0;
-        f->display_list_depth++;
-#ifdef __3DS__
-        static unsigned list_count;
-        bool sample=f->display_list_depth==1 && (++list_count&127u)==0;
-        u64 start=sample?svcGetSystemTick():0;
-#endif
-        int ok=mkdd_gx_fifo_feed(f,data,size) && !f->pending_size && !f->vertices_remaining;
-#ifdef __3DS__
-        if (sample) {
-            uint32_t elapsed=(uint32_t)((svcGetSystemTick()-start)/268u);
-            __atomic_add_fetch(&g_mkdd_list_us,elapsed,__ATOMIC_RELAXED);
-            __atomic_add_fetch(&g_mkdd_list_samples,1,__ATOMIC_RELAXED);
-            static unsigned slow_reports;
-            if (elapsed>=5000 && slow_reports<32) {
-                ++slow_reports;
-                char line[120];
-                snprintf(line,sizeof line,"GX slow list: address=%08lX bytes=%lu us=%lu",
-                         (unsigned long)address,(unsigned long)size,(unsigned long)elapsed);
-                mkdd_boot_log(line);
-            }
-        }
-#endif
-        f->display_list_depth--;
-        return ok;
+        return run_list(f,address,size);
     } else if (p[0]&0x80) {
-        size_t stride=mkdd_gx_vertex_size(f,p[0]&7);
+        unsigned vat=p[0]&7u;
+        size_t stride=f->draw_stride[vat];
+        if (!stride) {
+            stride=mkdd_gx_vertex_size(f,vat);
+            f->draw_stride[vat]=(uint16_t)stride;
+        }
         uint16_t count=(uint16_t)((uint16_t)p[1]<<8|p[2]);
-        if (!stride || !f->draw.begin || !f->draw.vertex || !f->draw.end ||
-            !f->draw.begin(f->draw_opaque,f,p[0]&0xf8,p[0]&7,count,stride)) return 0;
+        if (!stride || !f->draw.begin || !f->draw.vertex || !f->draw.end) { g_mkdd_fifo_failure_reason=1;return 0; }
+        /* Begin returns 2 when the renderer needs no vertex data. */
+        int mode=f->draw.begin(f->draw_opaque,f,p[0]&0xf8,p[0]&7,count,stride);
+        if (!mode) { g_mkdd_fifo_failure_reason=2;return 0; }
+        if (mode==2 && count) f->discarded_vertex_bytes=(size_t)count*stride;
         f->vertex_size=stride;f->vertex_received=0;f->vertices_remaining=count;
         if (!count && !f->draw.end(f->draw_opaque)) return 0;
     }
@@ -164,13 +240,37 @@ static int execute(MkddGxFifo *f, const uint8_t *p) {
 int mkdd_gx_fifo_feed(MkddGxFifo *f, const uint8_t *data, size_t size) {
     if (!f || (!data && size)) return 0;
     while (size) {
+        if (f->discarded_vertex_bytes) {
+            size_t n=size<f->discarded_vertex_bytes?size:f->discarded_vertex_bytes;
+            data+=n;
+            size-=n;
+            f->discarded_vertex_bytes-=n;
+            if (!f->discarded_vertex_bytes) {
+                f->vertices_remaining=0;
+                if (!f->draw.end(f->draw_opaque)) { g_mkdd_fifo_failure_reason=3;return 0; }
+            }
+            continue;
+        }
         if (f->vertices_remaining) {
+            /* Most display lists present all vertices contiguously. Only
+               consume a full primitive here; fragmented streams use the
+               existing scalar decoder, including its partial vertex state. */
+            size_t bytes=f->vertices_remaining*f->vertex_size;
+            if(!f->vertex_received && f->run_vertices && bytes<=size) {
+                if(!f->run_vertices(f->draw_opaque,data,f->vertex_size,f->vertices_remaining)){
+                    g_mkdd_fifo_failure_reason=4;return 0;
+                }
+                f->vertices_remaining=0;
+                data+=bytes; size-=bytes;
+                if(!f->draw.end(f->draw_opaque)){g_mkdd_fifo_failure_reason=3;return 0;}
+                continue;
+            }
             while (!f->vertex_received && f->vertices_remaining && size>=f->vertex_size) {
                 size_t stride=f->vertex_size;
-                if (!f->draw.vertex(f->draw_opaque,data,stride)) return 0;
+                if (!f->draw.vertex(f->draw_opaque,data,stride)) { g_mkdd_fifo_failure_reason=4;return 0; }
                 data+=stride;
                 size-=stride;
-                if (!--f->vertices_remaining && !f->draw.end(f->draw_opaque)) return 0;
+                if (!--f->vertices_remaining && !f->draw.end(f->draw_opaque)) { g_mkdd_fifo_failure_reason=3;return 0; }
             }
             if (!f->vertices_remaining || !size) continue;
             size_t n=f->vertex_size-f->vertex_received;
@@ -178,19 +278,19 @@ int mkdd_gx_fifo_feed(MkddGxFifo *f, const uint8_t *data, size_t size) {
             memcpy(f->vertex+f->vertex_received,data,n);
             f->vertex_received+=n;data+=n;size-=n;
             if (f->vertex_received==f->vertex_size) {
-                if (!f->draw.vertex(f->draw_opaque,f->vertex,f->vertex_size)) return 0;
+                if (!f->draw.vertex(f->draw_opaque,f->vertex,f->vertex_size)) { g_mkdd_fifo_failure_reason=4;return 0; }
                 f->vertex_received=0;
-                if (!--f->vertices_remaining && !f->draw.end(f->draw_opaque)) return 0;
+                if (!--f->vertices_remaining && !f->draw.end(f->draw_opaque)) { g_mkdd_fifo_failure_reason=3;return 0; }
             }
             continue;
         }
         if (!f->pending_size) {
-            size_t need=command_size(data,size);
-            if (need==SIZE_MAX || need>sizeof(f->pending)) return 0;
             if (data[0]==0) {
                 do { ++data; --size; } while (size && !*data);
                 continue;
             }
+            size_t need=command_size(data,size);
+            if (need==SIZE_MAX || need>sizeof(f->pending)) { g_mkdd_fifo_failure_reason=5;return 0; }
             if (need<=size) {
                 if (!execute(f,data)) return 0;
                 data+=need;
@@ -198,11 +298,23 @@ int mkdd_gx_fifo_feed(MkddGxFifo *f, const uint8_t *data, size_t size) {
                 continue;
             }
         }
-        if (f->pending_size>=sizeof(f->pending)) return 0;
-        f->pending[f->pending_size++]=*data++; --size;
+        if (!f->pending_size) {
+            f->pending[f->pending_size++]=*data++;
+            --size;
+        }
         size_t need=command_size(f->pending,f->pending_size);
-        if (need==SIZE_MAX || need>sizeof(f->pending)) return 0;
-        if (need && f->pending_size==need) {
+        if (need==SIZE_MAX || need>sizeof(f->pending) || need<f->pending_size) {
+            g_mkdd_fifo_failure_reason=5;return 0;
+        }
+        size_t remaining=need-f->pending_size;
+        size_t chunk=size<remaining?size:remaining;
+        memcpy(f->pending+f->pending_size,data,chunk);
+        f->pending_size+=chunk;
+        data+=chunk;
+        size-=chunk;
+        if (f->pending_size==need) {
+            /* A split XF command's first five bytes only describe its size. */
+            if (f->pending[0]==0x10 && need==5) continue;
             uint8_t command[sizeof(f->pending)];
             memcpy(command,f->pending,need);
             f->pending_size=0;

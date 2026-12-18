@@ -26,7 +26,17 @@ MkddHostThread *mkdd_host_thread_create(MkddHostThreadEntry entry,void *arg,size
     char line[160];snprintf(line,sizeof line,"Creating host worker: self=%08lX callback=%08lX arg=%08lX wake=%d",(unsigned long)(uintptr_t)t,(unsigned long)(uintptr_t)entry,(unsigned long)(uintptr_t)arg,t->wake.state);
     mkdd_boot_log(line);
     t->thread=threadCreate(entrypoint,t,stack_bytes,priority,-2,false);
-    if (!t->thread) { free(t);return NULL; }
+    if (!t->thread) {
+        mkdd_boot_log("Default worker placement failed; retrying on core 0");
+        t->thread=threadCreate(entrypoint,t,stack_bytes,priority,0,false);
+        if (!t->thread) {
+            snprintf(line,sizeof line,"Worker creation failed: stack=%lu priority=%d",
+                     (unsigned long)stack_bytes,priority);
+            mkdd_boot_log(line);
+            free(t);
+            return NULL;
+        }
+    }
     return t;
 }
 void mkdd_host_thread_signal(MkddHostThread *t) { if (t) LightEvent_Signal(&t->wake); }

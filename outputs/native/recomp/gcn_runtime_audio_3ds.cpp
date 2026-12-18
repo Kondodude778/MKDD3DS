@@ -13,6 +13,10 @@ static MkddAudioClock audio_clock;
 static MkddAudioMixer mixer;
 static unsigned output_rate;
 static bool ndsp_active;
+extern "C" unsigned mkdd_profile_disable_mask;
+static int profile_discard_pcm(void *,const uint8_t *,size_t frames) {
+    return frames ? 1 : 0;
+}
 extern "C" bool mkdd_runtime_audio_start(MkddRuntime *runtime, uint32_t hash, unsigned rate) {
     if (!runtime || !runtime->initialized || owner || (rate!=32000 && rate!=48000)) return false;
     ndsp_active=R_SUCCEEDED(ndspInit());
@@ -33,7 +37,9 @@ extern "C" bool mkdd_runtime_audio_start(MkddRuntime *runtime, uint32_t hash, un
     }
     if (output) {
         mkdd_audio_mixer_init(&mixer,&runtime->ai,&runtime->dtk,mkdd_audio_dma_sink,output,rate);
-        mkdd_dsp_set_audio_sink(&runtime->dsp,mkdd_audio_mixer_sink,&mixer);
+        mkdd_dsp_set_audio_sink(&runtime->dsp,
+            (mkdd_profile_disable_mask&32u) ? profile_discard_pcm : mkdd_audio_mixer_sink,
+            (mkdd_profile_disable_mask&32u) ? nullptr : &mixer);
     }
     audio_clock={}; output_rate=rate; owner=runtime;runtime->audio_failed=false;runtime->audio_active=true;return true;
 }

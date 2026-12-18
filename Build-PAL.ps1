@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$Disc,
     [string]$Workspace,
-    [int]$CiaVersion = 34816
+    [int]$CiaVersion = 43008
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,7 +20,7 @@ function Invoke-PythonStep {
 
 foreach ($name in @('extract-disc-assets.py', 'extract-pal-executable.py',
     'prepare-disc-layout.py', 'prepare-original-requirements.py',
-    'prepare-game-requirements.py', 'link-pal-runtime.py',
+    'prepare-game-requirements.py', 'prepare-native-drivers.py', 'prepare-native-kart-bodies.py', 'link-pal-runtime.py',
     'build-experimental-game.py', 'build-guest-cia.ps1')) {
     if (!(Test-Path -LiteralPath (Join-Path $outputs $name) -PathType Leaf)) {
         throw "This builder needs a prepared development workspace. Missing outputs/$name in $root"
@@ -35,6 +35,8 @@ Invoke-PythonStep 'extract-disc-assets.py' @($discPath, $original)
 Invoke-PythonStep 'prepare-disc-layout.py' @($discPath)
 Invoke-PythonStep 'prepare-original-requirements.py' @()
 Invoke-PythonStep 'prepare-game-requirements.py' @()
+Invoke-PythonStep 'prepare-native-kart-bodies.py' @()
+Invoke-PythonStep 'prepare-native-drivers.py' @($assets)
 Invoke-PythonStep 'link-pal-runtime.py' @()
 Invoke-PythonStep 'build-experimental-game.py' @()
 & (Join-Path $outputs 'build-guest-cia.ps1') -CiaVersion $CiaVersion -SdAssetsRoot $assets -OutputName "mkdd-pal-v$CiaVersion.cia"

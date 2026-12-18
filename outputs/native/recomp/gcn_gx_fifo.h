@@ -27,6 +27,8 @@ struct MkddGxFifo {
     void *pe_opaque;
     uint8_t vertex[256];
     size_t vertex_size,vertex_received;
+    size_t discarded_vertex_bytes;
+    uint16_t draw_stride[8];
     uint16_t vertices_remaining;
     mkdd_gcn_memory *memory;
     unsigned display_list_depth;
@@ -34,11 +36,15 @@ struct MkddGxFifo {
     int bp_mask_pending;
     int (*efb_copy)(void *opaque,uint32_t destination,uint32_t control);
     void *efb_copy_opaque;
+    uint32_t transform_epoch;
+    int (*native_list)(void *,const uint8_t *,size_t);
+    int (*run_vertices)(void *,const uint8_t *,size_t,size_t);
 };
 /* Returns zero for unsupported or invalid attribute formats. */
 size_t mkdd_gx_vertex_size(const MkddGxFifo *fifo,unsigned vat);
 void mkdd_gx_set_draw_callbacks(MkddGxFifo *fifo,const MkddGxDrawCallbacks *callbacks,void *opaque);
 void mkdd_gx_set_pe_callbacks(MkddGxFifo *fifo,const MkddGxPeCallbacks *callbacks,void *opaque);
+int mkdd_gx_run_list(MkddGxFifo *f,uint32_t address,uint32_t size);
 int mkdd_gx_fifo_feed(MkddGxFifo *fifo, const uint8_t *data, size_t size);
 /* Drop incomplete FIFO command/primitive state after a PI FIFO reset. */
 void mkdd_gx_fifo_abort_frame(MkddGxFifo *fifo);

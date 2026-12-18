@@ -2,6 +2,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+volatile uint32_t g_mkdd_tex_cache_hits,g_mkdd_tex_cache_misses,g_mkdd_tex_source_changes;
+volatile uint32_t g_mkdd_tex_misses_by_format[16];
+/* CMPR miss causes: shared scratch, metadata/eviction, changed source. */
+volatile uint32_t g_mkdd_cmpr_miss_cause[3];
 #ifdef __3DS__
 #include <3ds.h>
 #include "gcn_boot_log.h"
@@ -70,6 +74,24 @@ static int texture_decode(unsigned fmt,unsigned width,unsigned height,const uint
                     uint32_t rgba=src[y*8u+x]*UINT32_C(0x01010101);
                     memcpy(row+x*4u,&rgba,4);
                 }
+            }
+        }
+        return 1;
+    }
+    if (fmt==2 && !(width&7u) && !(height&3u)) {
+        uint32_t palette[256];
+        for (unsigned i=0;i<256;i++) {
+            uint32_t intensity=(i&15u)*17u;
+            uint32_t alpha=(i>>4)*17u;
+            uint8_t color[4]={intensity,intensity,intensity,alpha};
+            memcpy(&palette[i],color,4);
+        }
+        size_t row_bytes=(size_t)width*4u;
+        for (size_t by=0;by<bycount;by++) for (size_t bx=0;bx<bxcount;bx++,src+=32) {
+            uint8_t *row=out+by*4u*row_bytes+bx*32u;
+            for (unsigned y=0;y<4;y++,row+=row_bytes) {
+                for (unsigned x=0;x<8;x++)
+                    memcpy(row+4u*x,&palette[src[y*8u+x]],4);
             }
         }
         return 1;
@@ -174,13 +196,23 @@ static uint8_t *decode_reuse(const MkddGxFifo *f,unsigned map,unsigned *width,un
             if (size<=cache->large_capacity) cached_source=cache->large_bytes;
         }
     }
-    if (cached_source && cache->size==size && cache->image==key &&
+    int same_metadata=cached_source && cache->size==size && cache->image==key &&
         *capacity>=bytes && (!palette_size || (cache->palette_format==tlut_fmt &&
-        !memcmp(cache->palette,tlut,palette_size))) && !memcmp(cached_source,source,size)) {
+        !memcmp(cache->palette,tlut,palette_size)));
+    int same_source=same_metadata && !memcmp(cached_source,source,size);
+    if (same_source) {
+        __atomic_add_fetch(&g_mkdd_tex_cache_hits,1,__ATOMIC_RELAXED);
         *width=out_w;
         *height=out_h;
         return *scratch;
     }
+    __atomic_add_fetch(&g_mkdd_tex_cache_misses,1,__ATOMIC_RELAXED);
+    __atomic_add_fetch(&g_mkdd_tex_misses_by_format[fmt],1,__ATOMIC_RELAXED);
+    if (fmt==14) {
+        unsigned cause=!cache || (size_t)w*h>65536u ? 0u : same_metadata ? 2u : 1u;
+        __atomic_add_fetch(&g_mkdd_cmpr_miss_cause[cause],1,__ATOMIC_RELAXED);
+    }
+    if (same_metadata) __atomic_add_fetch(&g_mkdd_tex_source_changes,1,__ATOMIC_RELAXED);
     if (cache) {
         cache->size=0;
         static uint64_t next_revision;

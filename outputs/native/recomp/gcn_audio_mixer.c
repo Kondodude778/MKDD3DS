@@ -25,6 +25,9 @@ int mkdd_audio_mixer_sink(void *opaque,const uint8_t *pcm,size_t frames) {
     int16_t prior[56];memcpy(prior,m->decoded,sizeof(prior));
     if (m->generation!=m->dtk->generation) { m->generation=m->dtk->generation;m->phase=0;m->sample_index=28; }
     uint32_t source_rate=(m->ai->control&2)?48000:32000;
+    /* Constant rate across a buffer. Split whole steps and carry once. */
+    const uint32_t step=source_rate/m->output_rate;
+    const uint32_t rem=source_rate%m->output_rate;
     int vl=m->ai->volume&255,vr=(m->ai->volume>>8)&255;
     for (size_t i=0;i<frames;i++) {
         while (m->sample_index>=28 && m->dtk->playing) {
@@ -35,7 +38,11 @@ int mkdd_audio_mixer_sink(void *opaque,const uint8_t *pcm,size_t frames) {
         if (m->dtk->playing && m->sample_index<28) {
             left+=m->decoded[2*m->sample_index]*vl/255;
             right+=m->decoded[2*m->sample_index+1]*vr/255;
-            m->phase+=source_rate; m->sample_index+=m->phase/m->output_rate; m->phase%=m->output_rate;
+            m->sample_index+=step;
+            if(m->phase>=m->output_rate-rem) {
+                m->phase-=m->output_rate-rem;
+                ++m->sample_index;
+            } else m->phase+=rem;
         }
         put16(m->output+4*i,left);put16(m->output+4*i+2,right);
     }

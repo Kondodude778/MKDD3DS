@@ -59,12 +59,12 @@ static int efb_texture_copy(MkddRuntime *r,uint32_t destination,uint32_t control
     unsigned half=(control>>9)&1u,w=half?sw/2u:sw,h=half?sh/2u:sh;
     unsigned tf=(control>>3)&15u,fmt=tf/2u+(tf&1u)*8u;
     RuntimeGraphics *graphics=r->graphics;
+    if (graphics && sw>=256 && sh>=224) mkdd_gx_pica_note_course_capture(graphics->bridge);
     if (graphics && graphics->low_detail && half && !sx && !sy && sw==608 && sh==448 &&
         (fmt==4 || fmt==7 || fmt==11)) {
         mkdd_gx_pica_mark_skipped_depth(graphics->bridge,destination);
         goto clear_after_copy;
     }
-    if (graphics && sw>=256 && sh>=224) mkdd_gx_pica_note_course_capture(graphics->bridge);
     if (graphics && graphics->isolate_depth && sw>=256 && sh>=224)
         mkdd_gx_pica_mark_skipped_depth(graphics->bridge,destination);
     static unsigned seen_formats;
@@ -81,7 +81,12 @@ static int efb_texture_copy(MkddRuntime *r,uint32_t destination,uint32_t control
         mkdd_boot_log(line);
     }
     size_t bytes=copy_bytes(fmt,w,h),rgba_bytes=0;
-    if (!bytes || !w || !h || (r->gx.bp[0x43]&7u)==3u) {
+    bool depth_copy=(r->gx.bp[0x43]&7u)==3u;
+    if (!bytes || !w || !h || depth_copy) {
+        /* The color readback cannot produce a depth texture. Suppress
+           screen-sized overlay quads reading this unwritten destination. */
+        if (depth_copy && graphics && sw>=256 && sh>=224)
+            mkdd_gx_pica_mark_skipped_depth(graphics->bridge,destination);
         static unsigned logged;
         if (logged++<8) {
             char line[100];
@@ -89,7 +94,8 @@ static int efb_texture_copy(MkddRuntime *r,uint32_t destination,uint32_t control
                      (unsigned)(r->gx.bp[0x43]&7u),fmt,w,h);
             mkdd_boot_log(line);
         }
-        __atomic_add_fetch(&g_mkdd_unsupported_copies,1,__ATOMIC_RELAXED);return 1;
+        __atomic_add_fetch(&g_mkdd_unsupported_copies,1,__ATOMIC_RELAXED);
+        goto clear_after_copy;
     }
     unsigned tw=(fmt==0||fmt==1||fmt==2||(fmt>=7&&fmt<=10))?8u:4u;
     unsigned th=fmt==0?8u:4u,bw=(w+tw-1u)/tw,bh=(h+th-1u)/th;
@@ -184,10 +190,10 @@ bool mkdd_runtime_graphics_attach(MkddRuntime *r,size_t capacity) {
     if (!g->renderer) { free(g); return false; }
     g->bridge=mkdd_gx_pica_attach(&r->gx,&r->memory,g->renderer);
     if (!g->bridge) { mkdd_pica_frames_destroy(g->renderer);free(g);return false; }
-    FILE *detail=fopen("sdmc:/3ds/mkdd/config/low-detail.debug","rb");
-    if (detail) {
-        fclose(detail);
-        g->low_detail=true;
+    FILE *detail=fopen("sdmc:/3ds/mkdd/config/full-detail.debug","rb");
+    g->low_detail=!detail;
+    if (detail) fclose(detail);
+    if (g->low_detail) {
         mkdd_boot_log("Low detail: bypass course post-processing captures");
     }
     FILE *isolation=fopen("sdmc:/3ds/mkdd/config/isolate-course-depth.debug","rb");

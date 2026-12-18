@@ -3,34 +3,45 @@
 
 uint32_t g_mkdd_last_guest_pc;
 
-/* The generated table is not necessarily sorted. This builds a compact index
-   once; dynamic modules and interrupt/context switching are not implemented. */
-static const RecompFunc **index_table;
-static int compare(const void *a,const void *b) {
-    const RecompFunc *x=*(const RecompFunc *const *)a,*y=*(const RecompFunc *const *)b;
-    return x->addr<y->addr?-1:x->addr>y->addr?1:0;
+/* Construct once on the startup thread before publishing workers.
+   1-based indices reserve zero for empty buckets. */
+enum { DISPATCH_SIZE=32768 };
+static uint16_t slots[DISPATCH_SIZE];
+static int ready;
+#include <string.h>
+static inline unsigned bucket(uint32_t addr,unsigned mask) {
+    uint32_t x=(addr>>2)*2654435769u;
+    return (x^(x>>16))&mask;
 }
 int mkdd_recomp_dispatch_init(void) {
-    if (index_table) return 1;
-    if (!g_recomp_func_count || g_recomp_func_count>100000) return 0;
-    const RecompFunc **table=malloc((size_t)g_recomp_func_count*sizeof(*table));
-    if (!table) return 0;
-    for (uint32_t i=0;i<g_recomp_func_count;i++) table[i]=&g_recomp_funcs[i];
-    qsort(table,g_recomp_func_count,sizeof(*table),compare);
-    for (uint32_t i=1;i<g_recomp_func_count;i++) {
-        if (table[i-1]->addr==table[i]->addr) { free(table);return 0; }
+    if (__atomic_load_n(&ready,__ATOMIC_ACQUIRE)) return 1;
+    if (!g_recomp_func_count || g_recomp_func_count>DISPATCH_SIZE*3/4) return 0;
+    memset(slots,0,sizeof slots);
+    for (unsigned i=0;i<g_recomp_func_count;i++) {
+        uint32_t addr=g_recomp_funcs[i].addr;
+        unsigned k=bucket(addr,DISPATCH_SIZE-1);
+        while(slots[k]) {
+            if(g_recomp_funcs[slots[k]-1].addr==addr)return 0;
+            k=(k+1)&(DISPATCH_SIZE-1);
+        }
+        slots[k]=(uint16_t)(i+1);
     }
-    index_table=table;return 1;
+    __atomic_store_n(&ready,1,__ATOMIC_RELEASE);
+    return 1;
 }
-void mkdd_recomp_dispatch_shutdown(void) { free(index_table);index_table=NULL; }
+void mkdd_recomp_dispatch_shutdown(void) {
+    __atomic_store_n(&ready,0,__ATOMIC_RELEASE);
+}
 RecompFn mkdd_recomp_find(uint32_t address) {
-    if ((address&3) || !mkdd_recomp_dispatch_init()) return NULL;
-    uint32_t lo=0,hi=g_recomp_func_count;
-    while (lo<hi) {
-        uint32_t mid=lo+(hi-lo)/2;
-        if (index_table[mid]->addr<address) lo=mid+1; else hi=mid;
+    if(address&3)return NULL;
+    if(!__atomic_load_n(&ready,__ATOMIC_ACQUIRE) && !mkdd_recomp_dispatch_init())return NULL;
+    unsigned k=bucket(address,DISPATCH_SIZE-1);
+    while(slots[k]) {
+        const RecompFunc *f=&g_recomp_funcs[slots[k]-1];
+        if(f->addr==address)return f->fn;
+        k=(k+1)&(DISPATCH_SIZE-1);
     }
-    return lo<g_recomp_func_count && index_table[lo]->addr==address ? index_table[lo]->fn : NULL;
+    return NULL;
 }
 void call_indirect(CPU *cpu,uint32_t address) {
     RecompFn fn=mkdd_recomp_find(address);

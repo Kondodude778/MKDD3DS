@@ -238,7 +238,7 @@ static GuestWorker *create_worker(uint32_t context,uint32_t entry) {
         mkdd_boot_log("Guest context switch failed: all scheduler worker slots in use");
         return NULL;
     }
-    GuestWorker *w=calloc(1,sizeof(*w));if (!w) return NULL;
+    GuestWorker *w=calloc(1,sizeof(*w));if (!w) { mkdd_boot_log("Worker allocation failed");return NULL; }
     w->context=context;w->entry=entry;
     w->host=mkdd_host_thread_create(run_worker,w,sched.stack_bytes,sched.priority);
     if (!w->host) {
@@ -251,7 +251,7 @@ int mkdd_guest_scheduler_start(mkdd_gcn_memory *memory,uint32_t entry,size_t sta
     if (sched.bindings || !memory || !entry) return 0;
     sched.memory=memory;sched.stack_bytes=stack_bytes;sched.priority=priority;
     atomic_store(&sched.stopping,0);sched.bindings=mkdd_bindings_create(memory);
-    if (!sched.bindings) { memset(&sched,0,sizeof(sched));return 0; }
+    if (!sched.bindings) { mkdd_boot_log("Worker context allocation failed");memset(&sched,0,sizeof(sched));return 0; }
     GuestWorker *boot=create_worker(0,entry);
     if (!boot) { mkdd_bindings_destroy(sched.bindings);memset(&sched,0,sizeof(sched));return 0; }
     mkdd_guest_set_interrupt_handler(deliver_interrupt);

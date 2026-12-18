@@ -6,6 +6,8 @@ static LightLock log_lock;
 static bool log_lock_ready;
 void mkdd_log_startup_scene(uint32_t address,uint32_t argument) {
     static unsigned samples;
+    static uint32_t last_scene;
+    if(__atomic_exchange_n(&last_scene,address,__ATOMIC_RELAXED)==address)return;
     if (__atomic_fetch_add(&samples,1,__ATOMIC_RELAXED)>=32) return;
     const char *scene;
     switch (address) {

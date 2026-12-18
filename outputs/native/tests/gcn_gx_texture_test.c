@@ -5,6 +5,14 @@
 #include <stdlib.h>
 int main(int argc,char **argv) {
     uint8_t src[128]={0},out[512];
+    for (unsigned i=0;i<128;i++) src[i]=(uint8_t)(i*73u);
+    assert(mkdd_gx_texture_decode(2,16,8,src,sizeof src,out,sizeof out));
+    for (unsigned y=0;y<8;y++) for (unsigned x=0;x<16;x++) {
+        unsigned value=src[((y/4)*2+x/8)*32+(y%4)*8+x%8];
+        size_t pixel=(y*16+x)*4;
+        assert(out[pixel]==(value&15u)*17u && out[pixel+1]==out[pixel] &&
+               out[pixel+2]==out[pixel] && out[pixel+3]==(value>>4)*17u);
+    }
     for (unsigned i=0;i<128;i++) src[i]=(uint8_t)i;
     assert(mkdd_gx_texture_decode(1,16,8,src,sizeof src,out,sizeof out));
     for (unsigned y=0;y<8;y++) for (unsigned x=0;x<16;x++) {

@@ -110,6 +110,16 @@ dest.parent.mkdir(parents=True, exist_ok=True)
 clock_check = '#define IRQ_CHECK() do { if (UNLIKELY(++g_vcount >= g_vlimit)) irq_poll(c); } while (0)'
 if text.count(clock_check) != 1:
     raise ValueError('Unexpected upstream guest clock macro')
+text = text.replace(clock_check, '''
+#if defined(__arm__) || defined(MKDD_TEST_EDGE_CLOCK)
+extern volatile int32_t g_mkdd_edge_budget;
+uint64_t mkdd_guest_edge_count(void);
+void mkdd_guest_advance_edges(uint32_t n);
+#define IRQ_CHECK() do { if (UNLIKELY(--g_mkdd_edge_budget <= 0)) irq_poll(c); } while (0)
+#else
+''' + clock_check + '''
+#endif
+''')
 # The guest scheduler hands execution to one worker at a time. The monitor
 # reads separate atomic samples rather than the hot guest-owned clock.
 text = text.replace('mkdd_recomp_host(', 'mkdd_recomp_host_fast(')
