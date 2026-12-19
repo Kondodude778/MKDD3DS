@@ -16,6 +16,3 @@ The port is experimental. Azahar has reached the title screen, menus, and course
 - **Bottom-screen interface.** The bottom-screen UI was adapted from [WiiDS](https://github.com/Maddex712/WiiDS) by Maddex712 for use on the New Nintendo 3DS. Credit to the WiiDS project and its contributors.
 
 
-## Build 17 prerelease
-
-See [Build 17 and USA companion builder](BUILD-17.md) for the latest changes, measured performance, setup instructions and current limitations.
