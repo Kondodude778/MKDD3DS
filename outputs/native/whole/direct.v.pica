@@ -1,0 +1,121 @@
+.fvec projection[4], modelView[4], uvScale, uvScale1, uvCross
+.bool useMesh, shade, reflection, needNormal, baseReflection, copyUV, regAlpha, regRGB, wide, pointSprite, heatClamp
+.fvec palette[30], normals[30]
+.fvec lamp, diffuse, ambient, material, envS, envT, pixelScale
+.constf k(1.0, 0.00392156862745, 0.0, 0.00001)
+.out pos position
+.out color color
+.out uv texcoord0
+.out uv1 texcoord1
+.proc main
+ mul r6, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10.xy, v2
+ ifu useMesh
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ ifu needNormal
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ .end
+ ifu regAlpha
+ mov r6.w, material.w
+ .end
+ ifu regRGB
+ mov r6.xyz, material
+ .end
+ ifu shade
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ add r9.xyz, ambient, r9
+ min r9.xyz, k.xxx, r9
+ mul r6.xyz, material, r9
+ .end
+ ifu baseReflection
+ dp4 r10.x, envS, r5
+ dp4 r10.y, envT, r5
+ .end
+ ifu reflection
+ dp4 r4.x, envS, r5
+ dp4 r4.y, envT, r5
+ .else
+ ifu copyUV
+ mov r4.xy, v2
+ .else
+ mov r4.xy, v4
+ .end
+ .end
+ .else
+ mov r4.xy, v2
+ dp4 r1.x, modelView[0], r0
+ dp4 r1.y, modelView[1], r0
+ dp4 r1.z, modelView[2], r0
+ dp4 r1.w, modelView[3], r0
+ .end
+ mul r11.xy, uvCross.zw, r4.yx
+ mul r4.xy, uvScale1, r4
+ add r4.xy, r11.xy, r4.xy
+ add uv1.xy, uvScale1.zw, r4.xy
+ dp4 r2.x, projection[0], r1
+ dp4 r2.y, projection[1], r1
+ dp4 r2.z, projection[2], r1
+ dp4 r2.w, projection[3], r1
+ ifu wide
+ ifu pointSprite
+ mov r7.xy, v3
+ .else
+ mov r0.xyz, v3
+ dp4 r3.x, modelView[0], r0
+ dp4 r3.y, modelView[1], r0
+ dp4 r3.z, modelView[2], r0
+ dp4 r3.w, modelView[3], r0
+ dp4 r4.x, projection[0], r3
+ dp4 r4.y, projection[1], r3
+ dp4 r4.w, projection[3], r3
+ mul r5.xy, r4, r2.wwww
+ mul r4.xy, r2, r4.wwww
+ add r5.xy, r5, -r4
+ mul r5.xy, pixelScale, r5
+ mov r5.z, k.z
+ dp3 r7.z, r5, r5
+ max r7.z, k.w, r7.z
+ rsq r7.z, r7.z
+ mul r7.z, r7.zzzz, v3.wwww
+ mov r5.y, -r5.y
+ mul r7.xy, r5.yxxx, r7.zzzz
+ .end
+ mul r7.xy, pixelScale.zwzw, r7
+ mul r7.xy, r7, r2.wwww
+ add r2.xy, r2, r7
+ .end
+ mov pos.x, r2.y
+ mov pos.y, -r2.x
+ mov pos.zw, r2
+ mov color, r6
+ mul r11.xy, uvCross.xy, r10.yx
+ mul r3.xy, uvScale, r10
+ add r3.xy, r11.xy, r3.xy
+ add r3.xy, uvScale.zw, r3.xy
+ ifu heatClamp
+ max r3.xy, pixelScale, r3
+ min r3.xy, pixelScale.zwzw, r3
+ .end
+ mov uv.xy, r3
+ end
+.end
