@@ -1,0 +1,571 @@
+.fvec projection[4], modelView[4], uvScale, uvScale1, uvCross
+.bool projectSecond, useMesh, shade, reflection, needNormal, baseReflection, copyUV, regAlpha, regRGB, wide, pointSprite, heatClamp, vertexMaterial, vertexAmbient, uiThird, positionProjection77
+.fvec palette[30], normals[30]
+.fvec lamp, diffuse, ambient, material, envS, envT, pixelScale, fogCoord, uiRows[2], envQ77, metalST259
+.constf k(1.0, 0.00392156862745, 0.0, 0.00001)
+.constf q156(0.00006103515625, 0.000030517578125, 0.0, 1.0)
+.out pos position
+.out uv texcoord0
+.out uvW texcoord0w.x
+.out uv1 texcoord1
+.out uv2 texcoord2
+.out color color
+.proc main
+ mul r6, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ ifu useMesh
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ ifu needNormal
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ .end
+ ifu regAlpha
+ mov r6.w, material.w
+ .end
+ ifu regRGB
+ mov r6.xyz, material
+ .end
+ ifu shade
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ ifu vertexAmbient
+ add r9.xyz, r6, r9
+ .else
+ add r9.xyz, ambient, r9
+ .end
+ min r9.xyz, k.xxx, r9
+ ifu vertexMaterial
+ mul r6.xyz, r6, r9
+ .else
+ mul r6.xyz, material, r9
+ .end
+ .end
+ ifu baseReflection
+ ifu positionProjection77
+ mov r5.xyz, v3
+ mov r5.w, k.x
+ .end
+ dp4 r10.x, envS, r5
+ dp4 r10.y, envT, r5
+ .end
+ ifu projectSecond
+ ifu positionProjection77
+ mov r5, r0
+ .end
+ dp4 r7.x, envQ77, r5
+ mad r7.x, v5.x, metalST259.w, r7.x
+ .end
+ ifu reflection
+ dp4 r10.z, envS, r5
+ dp4 r10.w, envT, r5
+ .else
+ ifu copyUV
+ mov r10.zw, v2.xyxy
+ .else
+ mov r10.zw, v4.xyxy
+ .end
+ .end
+ ifu projectSecond
+ max r5.z, metalST259.z, r7.x
+ mul r7.xy, metalST259, r5.zz
+ add r10.zw, r10, r7.xyxy
+ ifu copyUV
+ mul r7.xy, r5.zz, v4
+ add r10.zw, r10, r7.xyxy
+ .end
+ .end
+ .else
+ dp4 r1.x, modelView[0], r0
+ dp4 r1.y, modelView[1], r0
+ dp4 r1.z, modelView[2], r0
+ dp4 r1.w, modelView[3], r0
+ .end
+ mul r11, uvCross, r10.yxwz
+ mul r4.xy, uvScale, r10
+ mul r4.zw, uvScale1.xyxy, r10
+ add r4, r11, r4
+ add r9.xy, uvScale1.zw, r4.zw
+ add r10.xy, uvScale.zw, r4
+ dp4 r2.x, projection[0], r1
+ dp4 r2.y, projection[1], r1
+ dp4 r2.z, projection[2], r1
+ dp4 r2.w, projection[3], r1
+ ifu wide
+ ifu pointSprite
+ mov r7.xy, v3
+ .else
+ mov r0.xyz, v3
+ dp4 r3.x, modelView[0], r0
+ dp4 r3.y, modelView[1], r0
+ dp4 r3.z, modelView[2], r0
+ dp4 r3.w, modelView[3], r0
+ dp4 r4.x, projection[0], r3
+ dp4 r4.y, projection[1], r3
+ dp4 r4.w, projection[3], r3
+ mul r5.xy, r4, r2.wwww
+ mul r4.xy, r2, r4.wwww
+ add r5.xy, r5, -r4
+ mul r5.xy, pixelScale, r5
+ mov r5.z, k.z
+ dp3 r7.z, r5, r5
+ max r7.z, k.w, r7.z
+ rsq r7.z, r7.z
+ mul r7.z, r7.zzzz, v3.wwww
+ mov r5.y, -r5.y
+ mul r7.xy, r5.yxxx, r7.zzzz
+ .end
+ mul r7.xy, pixelScale.zwzw, r7
+ mul r7.xy, r7, r2.wwww
+ add r2.xy, r2, r7
+ .end
+ mov r2.x, -r2.x
+ ifu heatClamp
+ max r10.xy, pixelScale, r10
+ min r10.xy, pixelScale.zwzw, r10
+ .end
+ mov r10.zw, k.xxxx
+ ifu useMesh
+ ifu projectSecond
+ mov r11.xy, r10
+ mov r10.xy, r9
+ mov r10.z, r5.z
+ mov r9.xy, r11
+ .end
+ .end
+ ifu uiThird
+ mov r7.xy, v2
+ mov r7.zw, k.zzzx
+ dp4 r15.x, uiRows[0], r7
+ dp4 r15.y, uiRows[1], r7
+ .else
+ mul r7.x, fogCoord.x, r1.z
+ add r15.x, fogCoord.y, r7.x
+ mov r15.y, fogCoord.z
+ .end
+ mov r9.zw, k.zzzx
+ mov r15.zw, k.zzzx
+ mov pos, r2.yxzw
+ mov uv, r10
+ mov uvW, r10.zzzz
+ mov uv1, r9
+ mov uv2, r15
+ mov color, r6
+ end
+mesh152_2:
+ mul color, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_130:
+ mul color.xyz, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ mov color.w, material.w
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_158:
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ mov color.w, material.w
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ add r9.xyz, ambient, r9
+ min r9.xyz, k.xxx, r9
+ mul color.xyz, material, r9
+ dp4 r10.z, envS, r5
+ dp4 r10.w, envT, r5
+ jmpu useMesh, raster152_135
+mesh152_386:
+ mov color, material
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_150:
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov color.w, material.w
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ add r9.xyz, ambient, r9
+ min r9.xyz, k.xxx, r9
+ mul color.xyz, material, r9
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_50:
+ mul color, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ dp4 r10.x, envS, r5
+ dp4 r10.y, envT, r5
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_32950:
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov color.w, material.w
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ add r9.xyz, ambient, r9
+ min r9.xyz, k.xxx, r9
+ mul color.xyz, material, r9
+ mov r7.xyz, v3
+ mov r7.w, k.x
+ dp4 r10.x, envS, r7
+ dp4 r10.y, envT, r7
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_33266:
+ mov color, material
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ mov r7.xyz, v3
+ mov r7.w, k.x
+ dp4 r10.x, envS, r7
+ dp4 r10.y, envT, r7
+ mov r10.zw, v2.xyxy
+ jmpu useMesh, raster152_135
+mesh152_434:
+ mov color, material
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ dp4 r10.x, envS, r5
+ dp4 r10.y, envT, r5
+ mov r10.zw, v4.xyxy
+ jmpu useMesh, raster152_135
+mesh152_498:
+ mov color, material
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ dp4 r10.x, envS, r5
+ dp4 r10.y, envT, r5
+ mov r10.zw, v2.xyxy
+ jmpu useMesh, raster152_135
+mesh152_154:
+ mul color.xyz, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov r5.w, k.x
+ mov color.w, material.w
+ dp4 r10.z, envS, r5
+ dp4 r10.w, envT, r5
+ jmpu useMesh, raster152_135
+mesh152_4118:
+ mul r6, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mov r10, v2.xyxy
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ dp3 r5.x, normals[a0.x], v3
+ dp3 r5.y, normals[a0.x+1], v3
+ dp3 r5.z, normals[a0.x+2], v3
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ add r9.xyz, ambient, r9
+ min r9.xyz, k.xxx, r9
+ mul r6.xyz, r6, r9
+ mov r10.zw, v4.xyxy
+ mov color, r6
+raster152_135:
+ mul r11, uvCross, r10.yxwz
+ mul r4.xy, uvScale, r10
+ mul r4.zw, uvScale1.xyxy, r10
+ add r4, r11, r4
+ add uv1.xy, uvScale1.zw, r4.zw
+ add uv.xy, uvScale.zw, r4
+ dp4 r2.x, projection[0], r1
+ dp4 pos.x, projection[1], r1
+ dp4 pos.z, projection[2], r1
+ dp4 pos.w, projection[3], r1
+ mov pos.y, -r2.x
+ mov uv.zw, k.xxxx
+ mul r7.x, fogCoord.x, r1.z
+ add uv2.x, fogCoord.y, r7.x
+ mov uv2.y, fogCoord.z
+ mov uv1.zw, k.zzzx
+ mov uv2.zw, k.zzzx
+ mov uvW, k.xxxx
+ end
+mesh152_194:
+ mul color.xyz, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ mov color.w, material.w
+ jmpu useMesh, raster152_404
+mesh152_66:
+mesh152_32834:
+ mul color, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+ jmpu useMesh, raster152_404
+mesh152_450:
+ mov color, material
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ mova a0.x, v0.w
+ dp4 r1.x, palette[a0.x], r0
+ dp4 r1.y, palette[a0.x+1], r0
+ dp4 r1.z, palette[a0.x+2], r0
+ mov r1.w, k.x
+raster152_404:
+ mul r11, uvCross, v2.yxyx
+ mul r4.xy, uvScale, v2
+ mul r4.zw, uvScale1.xyxy, v2.xyxy
+ add r4, r11, r4
+ add uv1.xy, uvScale1.zw, r4.zw
+ add uv.xy, uvScale.zw, r4
+ dp4 r2.x, projection[0], r1
+ dp4 pos.x, projection[1], r1
+ dp4 pos.z, projection[2], r1
+ dp4 pos.w, projection[3], r1
+ mov pos.y, -r2.x
+ mov uv.zw, k.xxxx
+ mul r7.x, fogCoord.x, r1.z
+ add uv2.x, fogCoord.y, r7.x
+ mov uv2.y, fogCoord.z
+ mov uv1.zw, k.zzzx
+ mov uv2.zw, k.zzzx
+ mov uvW, k.xxxx
+ end
+packed156_common:
+ mul r10, q156.yyyy, v1.xyxy
+ mul r10, v3.yyyy, r10
+ mova a0.x, v3.x
+ dp4 r1.x, palette[a0.x], v0
+ dp4 r1.y, palette[a0.x+1], v0
+ dp4 r1.z, palette[a0.x+2], v0
+ mov r1.w, k.x
+ mul r14.xyz, q156.xxxx, v2
+ dp3 r5.x, normals[a0.x], r14
+ dp3 r5.y, normals[a0.x+1], r14
+ dp3 r5.z, normals[a0.x+2], r14
+ dp3 r7.x, r5, r5
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r5.xyz, r7.xxx, r5
+ mov color.w, material.w
+ add r8.xyz, lamp, -r1
+ dp3 r7.x, r8, r8
+ max r7.x, k.w, r7.x
+ rsq r7.x, r7.x
+ mul r8.xyz, r7.xxx, r8
+ dp3 r7.x, r5, r8
+ max r7.x, k.z, r7.x
+ mul r9.xyz, diffuse, r7.xxx
+ add r9.xyz, ambient, r9
+ min r9.xyz, k.xxx, r9
+ mul color.xyz, material, r9
+ ifu reflection
+ mov r5.w, k.x
+ dp4 r10.z, envS, r5
+ dp4 r10.w, envT, r5
+ .else
+ mov r10.zw, k.zzzz
+ .end
+ mul r11, uvCross, r10.yxwz
+ mul r4.xy, uvScale, r10
+ mul r4.zw, uvScale1.xyxy, r10
+ add r4, r11, r4
+ add uv1.xy, uvScale1.zw, r4.zw
+ add uv.xy, uvScale.zw, r4
+ dp4 r2.x, projection[0], r1
+ dp4 pos.x, projection[1], r1
+ dp4 pos.z, projection[2], r1
+ dp4 pos.w, projection[3], r1
+ mov pos.y, -r2.x
+ mov uv.zw, k.xxxx
+ mul r7.x, fogCoord.x, r1.z
+ add uv2.x, fogCoord.y, r7.x
+ mov uv2.y, fogCoord.z
+ mov uv1.zw, k.zzzx
+ mov uv2.zw, k.zzzx
+ mov uvW, k.xxxx
+ end
+snow_ordinary:
+ mul color, k.yyyy, v1
+ mov r0.xyz, v0
+ mov r0.w, k.x
+ dp4 r1.x, palette[0], r0
+ dp4 r1.y, palette[1], r0
+ dp4 r1.z, palette[2], r0
+ mov r1.w, k.x
+ mul r7, r1, v0.wwww
+ add r1, r1, r7
+ jmpu useMesh, raster152_404
+ end
+.end

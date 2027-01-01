@@ -1,0 +1,5702 @@
+{
+  "include/Bando/EngineSound.h": [
+    "upstream",
+    "cb97c01b52721ab8b893da82a14cb8318961f9a67e504bb2a7a02ce08f8075e0"
+  ],
+  "include/Inagaki/GameAudioAnimator.h": [
+    "patch",
+    "97e2c8e7b3201cc452672cd40b4ccd5292e4384a69146765fd68a98be82a57b1"
+  ],
+  "include/Inagaki/GameAudioArcLoader.h": [
+    "upstream",
+    "7d3876fdbab351c1de686aad6fb2540da6532ac5c4986300df68c7729b9f46c2"
+  ],
+  "include/Inagaki/GameAudioAudience.h": [
+    "patch",
+    "548c593a225fe45aa772ba4121b3784fa317b24d065df71d345964d0bb98ed94"
+  ],
+  "include/Inagaki/GameAudioCamera.h": [
+    "upstream",
+    "2ca466114f227950c9165674d595048a225be6f8fd644d3cf48b38fe0d39c825"
+  ],
+  "include/Inagaki/GameAudioCommon.h": [
+    "upstream",
+    "52fbb6f8b175cfadbe75228eba55ea7b3b4bd908d699a09c34150daf95328d84"
+  ],
+  "include/Inagaki/GameAudioFxConfig.h": [
+    "upstream",
+    "09b4e5c63ca585128f5edec3c95f338b2f5841972ea7239407b70aa9c481bd21"
+  ],
+  "include/Inagaki/GameAudioHostIO.h": [
+    "upstream",
+    "a4ccaa36119ae0393993786e40daac02a6cefaad183391e7a0f3a0919ad8f571"
+  ],
+  "include/Inagaki/GameAudioMain.h": [
+    "patch",
+    "30d220c82cf14af305e7c9f7fa9ae98ba06e2bec7baf7e458303527ba5fc3499"
+  ],
+  "include/Inagaki/GameAudioMgr.h": [
+    "patch",
+    "15a4c07ddcb5dcc8c2bddc287896dca392013e0e22bb9911d0586eed447a3e5a"
+  ],
+  "include/Inagaki/GameMapSoundMgr.h": [
+    "upstream",
+    "c7e77f26c0361100929fe39cbcd60a2f8a62334339a5379686843cdb0b46a882"
+  ],
+  "include/Inagaki/GameSoundMgr.h": [
+    "patch",
+    "2acf6c60e059a5ba5546e970e59702e8e48999543f8c7850f5594ea5f49fa791"
+  ],
+  "include/Inagaki/GameSoundTable.h": [
+    "patch",
+    "9635046c26799e3a0bf35fe06d2d3dbbc1b60a87f4ad15351876690ac6a5c3d6"
+  ],
+  "include/JSystem/J2D.h": [
+    "upstream",
+    "472f5955a8408c92bb340c183507b484464166cb63dbde707c17c547daa14edc"
+  ],
+  "include/JSystem/J2D/J2DAnimation.h": [
+    "patch",
+    "656d0239bc37db3b5133102dcf9ca954d0ad6fa6f6c0b1d0737216f71b237065"
+  ],
+  "include/JSystem/J2D/J2DAnmLoader.h": [
+    "upstream",
+    "d42e6baf08e0a1866a9a8e59251836c1562bf67164574617047ec0265f84c7b2"
+  ],
+  "include/JSystem/J2D/J2DBloSaver.h": [
+    "upstream",
+    "b9d599bcf46b89f3e4a03bb8164618327bfa0759d472ae3a4fbbdfa9faad4bbe"
+  ],
+  "include/JSystem/J2D/J2DGXColorS10.h": [
+    "upstream",
+    "08243aee46692daa77ded23291b9dc47efaa99294d790e455748cb22b2d0c53e"
+  ],
+  "include/JSystem/J2D/J2DGrafContext.h": [
+    "upstream",
+    "2aabf5f0e8c3fcecd350f38cc6956e3d00b1c1c833141f8c2d0403b6a384d49f"
+  ],
+  "include/JSystem/J2D/J2DInd.h": [
+    "upstream",
+    "ca747ba7f73d8507b5bb471eaecf783f33979acb7e59ed6292a62396ecb21e9c"
+  ],
+  "include/JSystem/J2D/J2DManage.h": [
+    "upstream",
+    "422af2918d568d9f48de55140929e4c5214b3a4428c3a6ea22b59902ad4aab8d"
+  ],
+  "include/JSystem/J2D/J2DMatBlock.h": [
+    "upstream",
+    "b06753bc3f644395e6a1b9a3c1344d1d38d27ef0ab3de98d41fb32c6cdaeabc3"
+  ],
+  "include/JSystem/J2D/J2DMaterial.h": [
+    "upstream",
+    "b19c304e39ddb8cfcd13f2db777d9f043b02b46098c5226d7c9792fcaf93e1c7"
+  ],
+  "include/JSystem/J2D/J2DMaterialFactory.h": [
+    "upstream",
+    "152ea6c7527b9f7f74a96f34d13151a408ffa1dec01675e198bad2b28a4abfa7"
+  ],
+  "include/JSystem/J2D/J2DPane.h": [
+    "patch",
+    "41e9a11305f21843e6b08a1f08850cb199eff35ba910fe41e548e0afe38466a4"
+  ],
+  "include/JSystem/J2D/J2DPicture.h": [
+    "upstream",
+    "1859ba070327974c1db4ce9f5ecc1220deac4f4171b56fe6c3b59fb312aaf937"
+  ],
+  "include/JSystem/J2D/J2DPrint.h": [
+    "upstream",
+    "67745e182e6e29e1b75c540c12f76434168c8e3be3e9405a387c676eae6225c6"
+  ],
+  "include/JSystem/J2D/J2DScreen.h": [
+    "patch",
+    "4455f853f919da5e24ee70d99148b8dcb79a0187780981ccf87875d3855a61fa"
+  ],
+  "include/JSystem/J2D/J2DTevStage.h": [
+    "upstream",
+    "1d946b37d11de642df74ca8a8b6809cc695f5f57276d3521ae111cae12887670"
+  ],
+  "include/JSystem/J2D/J2DTexMtx.h": [
+    "upstream",
+    "6e26653cc6c688ffd3e8a3454aa2c7bb85a23bdb8f441123068ba24a94c3e5bd"
+  ],
+  "include/JSystem/J2D/J2DTypes.h": [
+    "upstream",
+    "11e11a7ec12f263a1498491a637783d084813ad774359c9776b2323d5f8cd3da"
+  ],
+  "include/JSystem/J3D.h": [
+    "upstream",
+    "6648e400161adabc43978d44fcfa68ca86f3a0467f83b519b555f27abbba8826"
+  ],
+  "include/JSystem/J3D/J3DAnmBase.h": [
+    "upstream",
+    "2886a9e5486ac4876abc30f78635c7225ecca6f776b0d2eb44e1ba2e34dae89e"
+  ],
+  "include/JSystem/J3D/J3DAnmCluster.h": [
+    "upstream",
+    "ba9cc693a991c6c38d6d99a7aac91908aa5f80248d69a32ecca7e1c243ddd22c"
+  ],
+  "include/JSystem/J3D/J3DAnmColor.h": [
+    "upstream",
+    "841de9dec1a0eec03255cfa80e93437a0f83727462419d00593593e0c86bb521"
+  ],
+  "include/JSystem/J3D/J3DAnmLoader.h": [
+    "upstream",
+    "b9fae78fb17975f695a966200b6468c4f636ab176a12897f0182095810e5110b"
+  ],
+  "include/JSystem/J3D/J3DAnmTevRegKey.h": [
+    "upstream",
+    "564d9b4245462733147e30365a5baaa3cc854fcfcf8994aee04502720691b3a9"
+  ],
+  "include/JSystem/J3D/J3DAnmTexPattern.h": [
+    "upstream",
+    "1762db032c3549fef8ecdb8bddcee77e5b51477b7ab1071fd60592e5c22855ca"
+  ],
+  "include/JSystem/J3D/J3DAnmTextureSRTKey.h": [
+    "upstream",
+    "5a0dfb756d360f6291caa16516ddbbfca90c3f5b363325fa9cb5b7e5c66f9528"
+  ],
+  "include/JSystem/J3D/J3DAnmTransform.h": [
+    "upstream",
+    "63577e983209df5613fc42bb610dae017fc25dffcb8107b7a5ad1c51d55153fe"
+  ],
+  "include/JSystem/J3D/J3DAnmVisibilityFull.h": [
+    "upstream",
+    "8e5f27f5d2dab715fedbfae55939bd1042973a00bbcb8aacdb1b70558ce7dd4f"
+  ],
+  "include/JSystem/J3D/J3DAnmVtxColor.h": [
+    "upstream",
+    "a9027df432c5db65814f53be48073abe4cd189c601ea4f4ba0dd214cf96ae846"
+  ],
+  "include/JSystem/J3D/J3DCluster.h": [
+    "upstream",
+    "e2a3f8a41a95e0f1c332baeff69621145c9edc15ecf607f30b1567c1013512db"
+  ],
+  "include/JSystem/J3D/J3DClusterLoader.h": [
+    "upstream",
+    "55855cb6fa4af9b9a3947345a54b973caecd9fae4d6281228c4d66d534ffa578"
+  ],
+  "include/JSystem/J3D/J3DColorBlock.h": [
+    "patch",
+    "272185e09187ccf8e1ef33728c25373f50b477e3a9ef7e4425cd7dc1f46fa15d"
+  ],
+  "include/JSystem/J3D/J3DDisplayListObj.h": [
+    "upstream",
+    "577ca2c2fef77d6466a8b1514363b5b4b1458e822c75124137fdc0cdb22f96a2"
+  ],
+  "include/JSystem/J3D/J3DDrawBuffer.h": [
+    "patch",
+    "cde0f911a21773a607563834d250a5afec8ce9657b4f7b30700d8293151208f6"
+  ],
+  "include/JSystem/J3D/J3DDrawMtxData.h": [
+    "upstream",
+    "fa6ccbf5ec459514b67bb502d574b6e9cdcdcb3350b14884e9dbafb79ed59582"
+  ],
+  "include/JSystem/J3D/J3DFileBlock.h": [
+    "upstream",
+    "9dd45f564faefd8bbc1153b24b643369e2e426ea1226a0ed18325368fb2e23b9"
+  ],
+  "include/JSystem/J3D/J3DFrameCtrl.h": [
+    "upstream",
+    "2b82fe42476ae67d103bc67db9485f3fdfc9a0f6343bcaf9676afcef0e176360"
+  ],
+  "include/JSystem/J3D/J3DGD.h": [
+    "upstream",
+    "a22b0ca5639b387a2e05b9dba5de6a7a484251b23229d9f9ea349713a733c6a6"
+  ],
+  "include/JSystem/J3D/J3DGXColor.h": [
+    "upstream",
+    "90a291a3013a8606b57177bd0017d318f56e11232ed833675ed3a2847a7458ec"
+  ],
+  "include/JSystem/J3D/J3DInd.h": [
+    "upstream",
+    "d26c977ceb33294ab2432f40ea4b70a5881a5da9a9369dde4127cd5628806d4f"
+  ],
+  "include/JSystem/J3D/J3DJoint.h": [
+    "upstream",
+    "659615dd1cd0e40cd9d30750a7733605941345bac7d6a3730baeee0c2642d0fc"
+  ],
+  "include/JSystem/J3D/J3DJointBlock.h": [
+    "upstream",
+    "482a73b276df9eeb27f36881102243f6cf5da93fc0838b4b40d640734d4f3cdf"
+  ],
+  "include/JSystem/J3D/J3DJointFactory.h": [
+    "upstream",
+    "164f86044b4d18114c7a58ffa3c993ee91b7d8a7528a7be109cc470ef04193c0"
+  ],
+  "include/JSystem/J3D/J3DJointTree.h": [
+    "upstream",
+    "ca981f3e901b0417c3884dac75b082181c9e7f6a32e3e9f3cdc3c9448e85f79c"
+  ],
+  "include/JSystem/J3D/J3DMaterial.h": [
+    "patch",
+    "1ea5fa608cf5611c352e037415184ce2b94f71ce7921bad6c444ad58a64e9fd0"
+  ],
+  "include/JSystem/J3D/J3DMaterialAnm.h": [
+    "upstream",
+    "2b83be706de2923b894e9797e5f569a2656babb5d2efb4f1a92703e835ef0927"
+  ],
+  "include/JSystem/J3D/J3DMaterialFactory.h": [
+    "upstream",
+    "900cfd9a4c5d8755ef29e46fa74813317fdf84005a90abce3a4afeb12ca2bd2d"
+  ],
+  "include/JSystem/J3D/J3DMath.h": [
+    "upstream",
+    "8575096dd58f20a37f83c745f70bbf55235132aa3e892d49e708b5c4327c2bf9"
+  ],
+  "include/JSystem/J3D/J3DModel.h": [
+    "patch",
+    "f31ec20ea0774163ded9ae0ea4b63ffbb59b999590fd5472a4bb5da8732d7083"
+  ],
+  "include/JSystem/J3D/J3DModelLoader.h": [
+    "upstream",
+    "6ba8094fc417730d816775454b89b53c6a34e88b1b6b236e40c9f6dde451ae08"
+  ],
+  "include/JSystem/J3D/J3DMtxBuffer.h": [
+    "upstream",
+    "3e40d727fc3d1d5192665a5f8df63e839722682cd4d3455fb515e29c0152a247"
+  ],
+  "include/JSystem/J3D/J3DMtxCalc.h": [
+    "upstream",
+    "94be80eefc80d55a44ccda1f30ccf9025da01ba202ac62be13012b0a1f17bc19"
+  ],
+  "include/JSystem/J3D/J3DPE.h": [
+    "patch",
+    "8bb5f911d551114f611ec2263f05c53f3d27dc93520c07e7287790b693368d7b"
+  ],
+  "include/JSystem/J3D/J3DPacket.h": [
+    "patch",
+    "32769caf38bf3a39960ddd5ec82cdb34ef14d5166955f8165eb5157a12802a57"
+  ],
+  "include/JSystem/J3D/J3DShape.h": [
+    "patch",
+    "abef96d12fdaee8a945140d5354d78c428138260d6447174a88bbaf723b2c113"
+  ],
+  "include/JSystem/J3D/J3DShapeFactory.h": [
+    "upstream",
+    "00181f4217d0f4fee77269d18c7683824fe63618f7d1530c747b836e7da47571"
+  ],
+  "include/JSystem/J3D/J3DSkinDeform.h": [
+    "upstream",
+    "bcdf20b4bfc11381035fca7c4c8bbe2775b8968121a95756e81ab5c57cb4a0f5"
+  ],
+  "include/JSystem/J3D/J3DSys.h": [
+    "upstream",
+    "fb41362780d3c707568045118ba070413f39b0beeef02a7c5abeb9e67a1c22ee"
+  ],
+  "include/JSystem/J3D/J3DTevBlock.h": [
+    "patch",
+    "06385cb8dad46d4af98f1c7940fc87fbca2f3b2677a9b67fa7152602617b7cff"
+  ],
+  "include/JSystem/J3D/J3DTexGenBlock.h": [
+    "patch",
+    "791b7e99f122be2049ed3c2a90ab7a340ac82ec04fee4ec5fb30d8b8648f5532"
+  ],
+  "include/JSystem/J3D/J3DTexMtx.h": [
+    "upstream",
+    "3a5c1bbff16b3036a2e45e047b053a68ffef29e972798b8d7f5ad0e5ce079e2e"
+  ],
+  "include/JSystem/J3D/J3DTexture.h": [
+    "upstream",
+    "7ff2b6eb9e573e565640fdfb6f4197156c41836d9eaf35975b05bcdb2251bbd7"
+  ],
+  "include/JSystem/J3D/J3DTransform.h": [
+    "patch",
+    "b0508da2dcb45bb28949188aa61dd85228949b2507741936d8aafc2a6fec097a"
+  ],
+  "include/JSystem/J3D/J3DTypes.h": [
+    "upstream",
+    "fe660b5973674e23ee803bc05b5033bac72f9831b3cf5ece8c1b82398e1e3876"
+  ],
+  "include/JSystem/J3D/J3DVertexBuffer.h": [
+    "upstream",
+    "9c43eeb546c59de138b39ddfff60e6597ec4ad40f460ebc1044fad885c95fb9e"
+  ],
+  "include/JSystem/J3D/J3DVertexData.h": [
+    "upstream",
+    "91bc0e93b6a2b55fd9c3f11cf623d8234e0695fda4d6ca1685d20cac3ae3dc80"
+  ],
+  "include/JSystem/J3D/J3DVtxColorCalc.h": [
+    "upstream",
+    "05addbbdec0bba19b02ac20d943238f7c797f543259f12c9e72f7a73b3f92d2a"
+  ],
+  "include/JSystem/J3DU/J3DU.h": [
+    "upstream",
+    "ff8451a874cfefefac8020a19f72e3df791b3ad4d2d1712222dce6eefde42a8e"
+  ],
+  "include/JSystem/J3DU/J3DUClipper.h": [
+    "upstream",
+    "474cf70d6f2ef36fe8f6e7e35c4a3027fd2c7a974940adf646d010f9c08c5845"
+  ],
+  "include/JSystem/J3DU/J3DUMotion.h": [
+    "upstream",
+    "206a8aea3c758da899e2e7761f2a8f885e08f1211aade9da4b1f7b64cb41f3e7"
+  ],
+  "include/JSystem/J3DU/J3DUMtxCache.h": [
+    "upstream",
+    "73e6970359078db86d2480233e1390bfc30f779d1a6e685815ceda719f5b4de3"
+  ],
+  "include/JSystem/JAudio/Interface/JAIAudible.h": [
+    "upstream",
+    "481a5977bddb8bc27b4a25c6cc7e69bdafb29119947b69c359af2802df132018"
+  ],
+  "include/JSystem/JAudio/Interface/JAIAudience.h": [
+    "upstream",
+    "499e7e8539c5d1e13ccc169f153f635fc52e1b737e4b41aa99faa15d9db24055"
+  ],
+  "include/JSystem/JAudio/Interface/JAISe.h": [
+    "patch",
+    "cf65fb6246f8b17defce41ccfe1f41cd128b994d1534ddd27bbd8a124e7d909c"
+  ],
+  "include/JSystem/JAudio/Interface/JAISeMgr.h": [
+    "upstream",
+    "e5e0fcec53e1348aa441bbc72fb734442420560cc6e0020af8e5b3ea502e76b0"
+  ],
+  "include/JSystem/JAudio/Interface/JAISeq.h": [
+    "upstream",
+    "85b3b316cf8a7d6a64a65c5e2dca71af4670f05ed12d5471f2a0dd1b9c874497"
+  ],
+  "include/JSystem/JAudio/Interface/JAISeqDataMgr.h": [
+    "upstream",
+    "e2c58e71a9aa8776b2850036e6abf90c1ca2608ff0e37a7dbdcffb118041085e"
+  ],
+  "include/JSystem/JAudio/Interface/JAISeqMgr.h": [
+    "upstream",
+    "d60f493fb54c96911c9aad275b55899d07b184edac452f8201a8e77b947024ea"
+  ],
+  "include/JSystem/JAudio/Interface/JAISound.h": [
+    "patch",
+    "41b5152759475880cf7ead4d15904702c9166dd2117eb7ae7426c1ef13cdca4a"
+  ],
+  "include/JSystem/JAudio/Interface/JAISoundHandles.h": [
+    "upstream",
+    "b6a64ef257b2a3748fb2d4b1ca066775b31b716444a7a7db69837bc70e9b8b3c"
+  ],
+  "include/JSystem/JAudio/Interface/JAISoundParams.h": [
+    "upstream",
+    "87d5c8e4569c5e9078d0f5267a4b903f676badda7e8fc39a00c4218a09b1b224"
+  ],
+  "include/JSystem/JAudio/Interface/JAIStream.h": [
+    "upstream",
+    "d1ceb726510fecc11ee179e880a217e9fbb0c0232587b0d0a8f5a055fb90267e"
+  ],
+  "include/JSystem/JAudio/Interface/JAIStreamDataMgr.h": [
+    "upstream",
+    "f0d18bc16bd4ab7abd4a271f9427b221f74343935f10cc21cbafd9d773906ae6"
+  ],
+  "include/JSystem/JAudio/Interface/JAIStreamMgr.h": [
+    "upstream",
+    "56d2c83176aae61268058c0a4e48f091255625cf0fc3288b4ce51f650f8c5595"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch.h": [
+    "upstream",
+    "0856d60e1405ef097a7d3c3a11b49ad7be9b6b29e009b9e3e3f7c4cf9f506818"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch10.h": [
+    "upstream",
+    "58f7dd6badd2f71928034da8612e2da0bfeaa01da27fefc063c1d05ec59d9515"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch11.h": [
+    "upstream",
+    "5634f924f0c9dce612a65c5356f47442cc76a356abb4920c9f1d03c2d1d9f613"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch12.h": [
+    "upstream",
+    "b174983550291edae485835dbe77cfe7b78dce5ba89c3206bed5a8faf54c1343"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch13.h": [
+    "upstream",
+    "08487300e93c34e8a5bb42cee7b09e7d8ea9ad1f01d5501f27baffcd4b261eba"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch14.h": [
+    "upstream",
+    "6c533563bc3d9dd6f05492ea89a2e09883844c38584307de40d04dc5d89b4af8"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch2.h": [
+    "upstream",
+    "4e5caa58d72f3b50a5a150f84a53a228f86566334ba5a968428d525919c2e626"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch3.h": [
+    "upstream",
+    "5cb02420824bbd0b9718c1dd6f9df537e6384fbab34494076246552b9d0692d1"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch4.h": [
+    "upstream",
+    "4912696688f4ad36b77a8ebb5926ca413949feb2d8b467972bf169413a53947c"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch5.h": [
+    "upstream",
+    "5790d7ab4e29420731a2b51ae1358be700543b2848aeddd9f22d9c2ffdb03a3f"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch6.h": [
+    "upstream",
+    "a84522f82e9dc5cc68c6be554ce45d0fb14940250e8602d88171db83c51c26ed"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch7.h": [
+    "upstream",
+    "1b48c673ce3797e0f11fec4c508698321186cfe00f40433d30f5c559b415938c"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch8.h": [
+    "upstream",
+    "8e00a683028f177e61936945594491b3f9e3eb7e13643c6613468b6c36e92aab"
+  ],
+  "include/JSystem/JAudio/JASFakeMatch9.h": [
+    "upstream",
+    "f82c23e82cbccf7a5e8822b49c5964d47e3e7b7c350d6424405c8679052ea5f2"
+  ],
+  "include/JSystem/JAudio/JAUAudience.h": [
+    "upstream",
+    "dcd9a65495672cc6530ab23962b7beef5e3a52aea3c0ef9f5e73da327ed318bb"
+  ],
+  "include/JSystem/JAudio/JAUAudioArchive.h": [
+    "patch",
+    "c3b30f663896bf1689e746226e57a96dfac5b6b238894b46c8002775bb46f08d"
+  ],
+  "include/JSystem/JAudio/JAUAudioMgr.h": [
+    "upstream",
+    "969a89342774eb29c89448ba2666a42ea41bd34137bdd702804e1b5b904e2116"
+  ],
+  "include/JSystem/JAudio/JAUBankTable.h": [
+    "upstream",
+    "ee1f81434e66d9d2d314b2aa1e4d2e375e0c51eea94293fe1162caaa3ab40ec5"
+  ],
+  "include/JSystem/JAudio/JAUClusterSound.h": [
+    "upstream",
+    "02f42fd5cb23420634200c90b345f6551b78df116b7968c9832394741b5d3e90"
+  ],
+  "include/JSystem/JAudio/JAUInitializer.h": [
+    "upstream",
+    "02b504b2269b88e012bb92b6be63b47e2f719f6dbcdfd27b2c6ed80ad7bdedbc"
+  ],
+  "include/JSystem/JAudio/JAUSectionHeap.h": [
+    "upstream",
+    "f08a881e7526c12d9f755699092b04c60a1a3b722e29164918a2135783e9135e"
+  ],
+  "include/JSystem/JAudio/JAUSeqCollection.h": [
+    "upstream",
+    "d5f70e06065f7136c655764167496576c3a67ee8602ed68444f47d77b418745c"
+  ],
+  "include/JSystem/JAudio/JAUSeqDataBlockMgr.h": [
+    "upstream",
+    "4fd08dad6b6e8f9aca081e9525d2a210fd99372ddded8613db594fea14c099c9"
+  ],
+  "include/JSystem/JAudio/JAUSoundAnimator.h": [
+    "upstream",
+    "21dfc81cedd52c39f1ddc2c51600b31192ff23be61d16c6bdc460dc663baae80"
+  ],
+  "include/JSystem/JAudio/JAUSoundMgr.h": [
+    "upstream",
+    "593659852aa8f974939d9752385e95973a8024f606e239a664ebb354450756ee"
+  ],
+  "include/JSystem/JAudio/JAUSoundObject.h": [
+    "upstream",
+    "cb61d4872b60cd4c1e16fbee8ebfd3840c5bbf0df9b4f837cfd685698b594b37"
+  ],
+  "include/JSystem/JAudio/JAUSoundTable.h": [
+    "patch",
+    "1fac15779f9907b36604de2dd4b1b0526564afca5ba1bf4ebf682d906c3dc7d5"
+  ],
+  "include/JSystem/JAudio/JAUStreamFileTable.h": [
+    "upstream",
+    "3c756790805004e6c6c76d39d138aadd2b998c7e5c221924988d1a3cb0e84d1e"
+  ],
+  "include/JSystem/JAudio/System/JASAramStream.h": [
+    "upstream",
+    "24d2f79131fe963fa62919140f3bfaeb5355266be2d1454036530da2ba4bd8a6"
+  ],
+  "include/JSystem/JAudio/System/JASAudioReseter.h": [
+    "upstream",
+    "4df255ccd5fb09d2a28fb5986c5042f043cd34eb5e48c711a0b74d23ebed0c39"
+  ],
+  "include/JSystem/JAudio/System/JASAudioThread.h": [
+    "upstream",
+    "facdda0780f942be85534d809f84ac5a9b66d44f95d6632b830221416faf6b03"
+  ],
+  "include/JSystem/JAudio/System/JASBNKParser.h": [
+    "upstream",
+    "871981915ea1dc76dba31c838816c822498bb358a89e13d0fb7077da154205b2"
+  ],
+  "include/JSystem/JAudio/System/JASBank.h": [
+    "upstream",
+    "407af7b07f6c2b2a818799f11b9d54600d46082fde99264002ad2b8d7a8bc8b3"
+  ],
+  "include/JSystem/JAudio/System/JASBankList.h": [
+    "upstream",
+    "de6d25f403cd21fd8ffe411b7280dec32be2150eff72891e5f40ba16a4923fa1"
+  ],
+  "include/JSystem/JAudio/System/JASBankTable.h": [
+    "upstream",
+    "ce26948624fee66c127219679af6a6c555d1d131235bf4a17f9552269aa90368"
+  ],
+  "include/JSystem/JAudio/System/JASCalc.h": [
+    "upstream",
+    "2f194bc0c0466365c9f9021a7793438a908c68c2314b788d666f10c8d2411478"
+  ],
+  "include/JSystem/JAudio/System/JASCallback.h": [
+    "upstream",
+    "1e4aa8b039f6923c4c81bcd8356bea22fc834fa21a3d5a09b6875dedee9e295f"
+  ],
+  "include/JSystem/JAudio/System/JASChannel.h": [
+    "patch",
+    "1644bf3c8e977caec8553bb65e2a8887582c380afd21ecb14df9412d44bc98b1"
+  ],
+  "include/JSystem/JAudio/System/JASCmdStack.h": [
+    "upstream",
+    "3a3837111b57c4d420de5c07471c81ff3de945923b55af6af85e460c333ceab0"
+  ],
+  "include/JSystem/JAudio/System/JASCriticalSection.h": [
+    "upstream",
+    "a04cc1296d91998eb369e875aaa4ea7df2e137d898fbd975b7c8834a008cf73a"
+  ],
+  "include/JSystem/JAudio/System/JASDisposer.h": [
+    "upstream",
+    "f3078a0242135f49d9e3fe9e5f40ea795cf5ef89092c495efda9936602fa3b14"
+  ],
+  "include/JSystem/JAudio/System/JASDriver.h": [
+    "upstream",
+    "6dfd3efa23ba0371bf141bfc2381a418fb946839204c078d2ea93532ee8e8ebf"
+  ],
+  "include/JSystem/JAudio/System/JASDrumSet.h": [
+    "upstream",
+    "6dd330dd44abac584a285ff7f1766b609c23168150bb9aa14375c5239e1e7852"
+  ],
+  "include/JSystem/JAudio/System/JASDsp.h": [
+    "upstream",
+    "9208cd0eadd1b2c0c70e7a2e8e7caa5b360a6ab89e3e78e4b2a6f7d0d59c27a5"
+  ],
+  "include/JSystem/JAudio/System/JASDvd.h": [
+    "upstream",
+    "f9a21ea4243dbfed3c4691db65b0c6f7b7933b5493d7cecbe4657a1841e6c581"
+  ],
+  "include/JSystem/JAudio/System/JASGadget.h": [
+    "upstream",
+    "ebffed64288cfd1022cb071a0f28f166a9dbc4642ba27638985fbeda942f92ee"
+  ],
+  "include/JSystem/JAudio/System/JASHeap.h": [
+    "upstream",
+    "5898b4e0d7904c62ac8f9c4006cef7a0fda6b5fafab504a3b6a29c7ded552d11"
+  ],
+  "include/JSystem/JAudio/System/JASHeapCtrl.h": [
+    "patch",
+    "c5018452006cc5d7a8848045586d1afa20b0e63a7752ceaab38e782bdc66cbe8"
+  ],
+  "include/JSystem/JAudio/System/JASInst.h": [
+    "upstream",
+    "23c7cbde31de8a029566362400a5cd2087a6342c8cce46a509a4c9318c06566a"
+  ],
+  "include/JSystem/JAudio/System/JASKernel.h": [
+    "upstream",
+    "d2d3f6980a5fd2c51ebf4a8a51e5fade15342d2244f99a04008ff50ce4822fb5"
+  ],
+  "include/JSystem/JAudio/System/JASLfo.h": [
+    "upstream",
+    "c3ba1763ae9af863d7241c4bbcfaeb436f147a5630fbe35c95f19d15526f6420"
+  ],
+  "include/JSystem/JAudio/System/JASMutex.h": [
+    "upstream",
+    "dd18311b62919b2a2730536e4fc6a312e98d06bfd590566b7ac125ba36578b46"
+  ],
+  "include/JSystem/JAudio/System/JASOscillator.h": [
+    "upstream",
+    "522be403d6928ff004b7075335eba59539a6969e287adef2405bc27360328fe5"
+  ],
+  "include/JSystem/JAudio/System/JASProbe.h": [
+    "upstream",
+    "03da1bbca55ba0b625cca85ce2b23a2e18f8d795032742bf69defd9f5da1d42b"
+  ],
+  "include/JSystem/JAudio/System/JASRegisterParam.h": [
+    "upstream",
+    "1022e633f69c7b15a5a3b6793f264d6cb672c10d267e8976a324638ed7fae298"
+  ],
+  "include/JSystem/JAudio/System/JASReport.h": [
+    "upstream",
+    "3dde0a9cff0d48f46dab4ca0dc0d3d86536c231b65d9d80ff0a7b878aa75cdc5"
+  ],
+  "include/JSystem/JAudio/System/JASResArcLoader.h": [
+    "upstream",
+    "d6198c1858926194c6aa7750ca2128b1fe07f7287e56ba1d045c8d7476ede49d"
+  ],
+  "include/JSystem/JAudio/System/JASSeqCtrl.h": [
+    "upstream",
+    "01246d5eb8d674ee4508cb1e4388d6a72651306e886bb3f83b0bb0d10f9a6ea1"
+  ],
+  "include/JSystem/JAudio/System/JASSeqParser.h": [
+    "upstream",
+    "0c02f5cf7ab8335848158df13fef5158fa506fe5f0a4be1e9f23816f28634440"
+  ],
+  "include/JSystem/JAudio/System/JASSeqReader.h": [
+    "patch",
+    "df7c7b88a0c36506020aca46e075ae2affd4beede9b1b83e240f75de4ea3863d"
+  ],
+  "include/JSystem/JAudio/System/JASSoundParams.h": [
+    "upstream",
+    "6bc0d1ad38d3c77bbbd6a14bb558f0889beadb2bf136a7fc1d67dff7de3146ed"
+  ],
+  "include/JSystem/JAudio/System/JASTaskThread.h": [
+    "upstream",
+    "1c1a070f01ddb7434070dbea9db5a5ace60c4129f9a744a037feadc389c10b8b"
+  ],
+  "include/JSystem/JAudio/System/JASTrack.h": [
+    "patch",
+    "a80a52993b64e3091086ae33d48debae1cb656be6f857d727a8b50a3ce75bae3"
+  ],
+  "include/JSystem/JAudio/System/JASWSParser.h": [
+    "upstream",
+    "c4c00aa9ecf63bb4ea33c3bbb6de32db604420099351cbff0749122127c93d16"
+  ],
+  "include/JSystem/JAudio/System/JASWaveArcLoader.h": [
+    "upstream",
+    "e8f0f07b7e8d9be5f2eb52b1fcca1879863f59c9ff9b7d7ee0137fe6c20e4fd4"
+  ],
+  "include/JSystem/JAudio/System/JASWaveBank.h": [
+    "upstream",
+    "df96f5fcbf3fc5468261ef14b7ca5def435ae489b10dfc2bdb5b160802895c34"
+  ],
+  "include/JSystem/JAudio/System/JASWaveInfo.h": [
+    "upstream",
+    "0198be759b89b273ccb3e3b2a44664118cfa9e5dd99cf6567bcf3f66aacfa395"
+  ],
+  "include/JSystem/JAudio/dsp.h": [
+    "upstream",
+    "c6268252cee984790fcd4b1e3544703e1f3447c3f2871df7417b0c16f98ef6a7"
+  ],
+  "include/JSystem/JBlockType.h": [
+    "upstream",
+    "89751713cacbab5931436f2109feca31843c36c11c19be05755a60806433c9ef"
+  ],
+  "include/JSystem/JFramework.h": [
+    "upstream",
+    "0f11dffe2e31936356796fe6a9301feb58cfdc4957416610c81ce0d63bc536fc"
+  ],
+  "include/JSystem/JFramework/JFWDisplay.h": [
+    "upstream",
+    "5af8d7d688f63325e899515c7208d40ba64f97e3dd60bafa86843be1600fc91a"
+  ],
+  "include/JSystem/JFramework/JFWSystem.h": [
+    "upstream",
+    "abb19e0527c8761947a2cc6f80dacdd4102bbfc760ae3e0e7d817583915414ed"
+  ],
+  "include/JSystem/JGadget/define.h": [
+    "upstream",
+    "0841c7a9a480d3e9145177d4fe28e4b8ef4d0538782df759fce81fce87060335"
+  ],
+  "include/JSystem/JGadget/hashcode.h": [
+    "upstream",
+    "4251f164b10baf96fe4867a2aa9ce4f98bc2bd74348b0c8c3c467476c8c3ed08"
+  ],
+  "include/JSystem/JGadget/linklist.h": [
+    "upstream",
+    "549f4f960589a144b6d99ccf421fecd0654be75499b974e9e79647021388ebac"
+  ],
+  "include/JSystem/JGadget/std-list.h": [
+    "upstream",
+    "6918c0c26c154240a3569f96df87e37b845c6c6733aa2644b002060ae8b7d0b0"
+  ],
+  "include/JSystem/JGadget/std-memory.h": [
+    "upstream",
+    "a86594f3ef46106af808c3066cf8f4650bcfbc2b3b16453d58fa474fda6b4def"
+  ],
+  "include/JSystem/JGeometry.h": [
+    "upstream",
+    "76d8039306304016378561abb004d87beed7e98dddb2cb7b360f5e92553dfdbe"
+  ],
+  "include/JSystem/JGeometry/Box.h": [
+    "upstream",
+    "ca3ec1773ad732e379de4220f15803c15aaf6c3adec1a72277b2425caba39fcf"
+  ],
+  "include/JSystem/JGeometry/Matrix.h": [
+    "patch",
+    "f32e4814712b445777b947200b732330dc5f6d2cb0116d6f3345e658703f41b1"
+  ],
+  "include/JSystem/JGeometry/Quat.h": [
+    "patch",
+    "2576b3ce8e691fc1c554289501bcc5399625d355e65cac0d31a46140117d82d6"
+  ],
+  "include/JSystem/JGeometry/Util.h": [
+    "patch",
+    "0c4bbec40434be45f3c39a7db957e17f1afab7cfcad81f1a2eb6942a5c3598c8"
+  ],
+  "include/JSystem/JGeometry/Vec.h": [
+    "patch",
+    "da8dc4bb1d1502b8b07485317978ea3449ff0480f9cfdf53b1a7f55ae0fbce1e"
+  ],
+  "include/JSystem/JKernel.h": [
+    "upstream",
+    "79b74a134cfd360c05d2b98c10c29242899eb146c9b4ef7548579d0540e7317a"
+  ],
+  "include/JSystem/JKernel/JKRAram.h": [
+    "upstream",
+    "14678f1b72c6e18e9fe1728b9ba7e998e271c96a0805b252ebcf1fe10c90df14"
+  ],
+  "include/JSystem/JKernel/JKRAramPiece.h": [
+    "upstream",
+    "34029a3d5fe1595262ee90305c8ad117f8b84574ef57203f8e3112a6efb750d2"
+  ],
+  "include/JSystem/JKernel/JKRArchive.h": [
+    "upstream",
+    "a4ff0a79927a7252481692df3547e309fb6539feb55322158a88b1077ec809c6"
+  ],
+  "include/JSystem/JKernel/JKRAssertHeap.h": [
+    "upstream",
+    "c1a5e4b30eb3fc75b411a9c2822ff0dee9762344d17c67c8dfd76340a65a8253"
+  ],
+  "include/JSystem/JKernel/JKRCompression.h": [
+    "upstream",
+    "2a165c696cec911b0cb2ed7c83fbd5fc06624f58f2d759dc9c03011a54ca0f78"
+  ],
+  "include/JSystem/JKernel/JKRDecomp.h": [
+    "upstream",
+    "d3c289fedaa72e06b559be6d54597019eabf15e2d10bac61f2a3d4907b898dda"
+  ],
+  "include/JSystem/JKernel/JKRDisposer.h": [
+    "upstream",
+    "4e8c42dcf8589686512f076543a9a7a790cf9a12b2850a17024f76e7a7d85dc4"
+  ],
+  "include/JSystem/JKernel/JKRDvdAramRipper.h": [
+    "upstream",
+    "3b8ce6a9808afb71b5ab5d868b8cba4d3b73ebec43cc6f51602a6eeb40c90ca0"
+  ],
+  "include/JSystem/JKernel/JKRDvdFile.h": [
+    "upstream",
+    "8aeb12620df40c8ea2d1aaaf5e731cb0e157739adb587686e1f3c882dcb04638"
+  ],
+  "include/JSystem/JKernel/JKRDvdRipper.h": [
+    "upstream",
+    "7ff74389dcf0959f9ca45e1e137afa60f8dfc4ed24aa01b3ebb4f6ab9bca6caf"
+  ],
+  "include/JSystem/JKernel/JKRExpHeap.h": [
+    "upstream",
+    "7c3f442a49de10d4dd254a6d785ea5e09399bb85da53755ce81261a4ffc97b66"
+  ],
+  "include/JSystem/JKernel/JKRFile.h": [
+    "upstream",
+    "f6572d9d635ea93c516d897bfad8b3347f36ee6d5aa7f3d303ba8d1d58073876"
+  ],
+  "include/JSystem/JKernel/JKRFileCache.h": [
+    "upstream",
+    "d6aae0b0772d9f9a74124ae4ceb952c91319e603c570c811fe08d4d00ee176ef"
+  ],
+  "include/JSystem/JKernel/JKRFileFinder.h": [
+    "upstream",
+    "0c5a382a7e9e3e89b2df0650b36fe5645349554cb1e2c5d7fb958742b662d496"
+  ],
+  "include/JSystem/JKernel/JKRFileLoader.h": [
+    "upstream",
+    "98a049c4320617cc7deb1b110991c7be0ddbf8795d900feb476af08783cb05aa"
+  ],
+  "include/JSystem/JKernel/JKRHeap.h": [
+    "upstream",
+    "f7a7b22cd1b0cfc4b4f32ec902cf1b33118b04d124d3655c8760d228ff55b516"
+  ],
+  "include/JSystem/JKernel/JKRThread.h": [
+    "upstream",
+    "a6c40e2ff7e65e6727e95fde45521ef1cefc88b9c678d3036afdab2f93293e63"
+  ],
+  "include/JSystem/JMath/Inline.h": [
+    "patch",
+    "2f8a34c8fa26d2af756a7736c7f5ea637411b0427dbd8029c565df411faa5e48"
+  ],
+  "include/JSystem/JMath/JMath.h": [
+    "patch",
+    "49de0653ab5e88ce791ba9a8e8910cd0030b3c168bfc2bde2799f2cce1eef5b8"
+  ],
+  "include/JSystem/JORReflexible.h": [
+    "upstream",
+    "51bcf43d6cd0f0f7d750289ebcb0a98c6513a3a0a5a689e5a241ee46f7bf0a4a"
+  ],
+  "include/JSystem/JParticle/JPABlock.h": [
+    "upstream",
+    "42a5e9bcdb7a1bc6dd8362fe873e2f02b14885c9645f03a249d102748e131ab4"
+  ],
+  "include/JSystem/JParticle/JPAEmitter.h": [
+    "upstream",
+    "12d31e68dedc83de8c26826abd6de2d7a23621fb580d6f929ade5c8904bb06fe"
+  ],
+  "include/JSystem/JParticle/JPAField.h": [
+    "upstream",
+    "d7fbec678af79a4b772c43e8904ffd5c272fa77942eee06730f2c57b4108432f"
+  ],
+  "include/JSystem/JParticle/JPAList.h": [
+    "upstream",
+    "f476b72463cb8776b12dda6d947dcfdc3707e12dc72ab247a77d29ae9cf89dfa"
+  ],
+  "include/JSystem/JParticle/JPAMath.h": [
+    "upstream",
+    "2b09509c957d2d4fac224abda5d36f6de2e15403e14fa21db6382b882fa31423"
+  ],
+  "include/JSystem/JParticle/JPAResource.h": [
+    "upstream",
+    "9303086b487790e9ea63ff07b0a77d859475bf309396496043ce53726e413995"
+  ],
+  "include/JSystem/JParticle/JPAShape.h": [
+    "upstream",
+    "3ca9e928940dba2f462e2b3db94cb97e8ca74b5092a67ab49e10834391893754"
+  ],
+  "include/JSystem/JParticle/JPATexture.h": [
+    "upstream",
+    "4484c1946ca09b619c592973e1142d447a54c40315ebbbb8b19ad42b3cdef546"
+  ],
+  "include/JSystem/JSupport.h": [
+    "upstream",
+    "5b2da35579d62573cda2419ec8fcba4fa39180b0134de18a8e6710bd8adef5d6"
+  ],
+  "include/JSystem/JSupport/JSUList.h": [
+    "patch",
+    "f7c877ec0e5419d3369d90de89b4a9cc9d586245c3306889565cb7fa109b3d56"
+  ],
+  "include/JSystem/JSupport/JSUStream.h": [
+    "upstream",
+    "b516d8eb1ffd3a85e9c198816858f58e2e75b29f71685ae95080de1f118f4cef"
+  ],
+  "include/JSystem/JUtility.h": [
+    "upstream",
+    "438699cb0300dfdfc31d5e86c38c08db3f4af5ce557630614985b53f4def7115"
+  ],
+  "include/JSystem/JUtility/JUTAssert.h": [
+    "patch",
+    "126de0b153a01a37833164c2dd7051388a1c05a06ef4aa73666541495ab8b644"
+  ],
+  "include/JSystem/JUtility/JUTConsole.h": [
+    "upstream",
+    "56c00836d76ab5bcc6901e17c927e9b5a9fc457513a78eed0e8dbff159ea4e23"
+  ],
+  "include/JSystem/JUtility/JUTDbPrint.h": [
+    "upstream",
+    "0c82e8b0dcc72dc1d2f39189482ba50ccedcf4e4d8a63463f6c19ba211c15162"
+  ],
+  "include/JSystem/JUtility/JUTDbg.h": [
+    "upstream",
+    "7cf287eb63b3710e0168895de9626ca170e776e736ae827d3a117bf1378a64d1"
+  ],
+  "include/JSystem/JUtility/JUTDirectFile.h": [
+    "upstream",
+    "fee16a9abb0c05fa4300f15df51fb31313b3ad702a19ca7b43472eacf6aaecb5"
+  ],
+  "include/JSystem/JUtility/JUTDirectPrint.h": [
+    "upstream",
+    "0c4832eecebe42bdb25098d5fb564ede29556f9da11868e00d8fe67feedc7c16"
+  ],
+  "include/JSystem/JUtility/JUTException.h": [
+    "upstream",
+    "85f4da69f37213e883b18880a1008ad0b96d80d849782d385be73850428ba9d5"
+  ],
+  "include/JSystem/JUtility/JUTExternalFB.h": [
+    "upstream",
+    "28dadc6d2628c61fa8f03c946bf4c2f15bfe002801131675d14f9115fe3aad14"
+  ],
+  "include/JSystem/JUtility/JUTFader.h": [
+    "upstream",
+    "fb8b31f35cfcc59c49d2ef7a8431a2e337faa46028467d3b96d8e0620bcd64d1"
+  ],
+  "include/JSystem/JUtility/JUTFont.h": [
+    "patch",
+    "3ae70e3d71660ae00441770e2150b6bc1ee73e4d617613d684ae51bca5cd5e03"
+  ],
+  "include/JSystem/JUtility/JUTGamePad.h": [
+    "upstream",
+    "820ec8375b5c9e922acbfa7d3abfa68d92fe2673016930a5bc9fabd1f07354c0"
+  ],
+  "include/JSystem/JUtility/JUTGraphFifo.h": [
+    "upstream",
+    "2fe4186c751d743961fe745731a226eb8100a2e6fb2cb34e40e0a2741f376f05"
+  ],
+  "include/JSystem/JUtility/JUTNameTab.h": [
+    "upstream",
+    "a4a2283a0be185eac8ef42ef533a58ef7232084d69a4fce7f0dcd9e21789d56e"
+  ],
+  "include/JSystem/JUtility/JUTPalette.h": [
+    "upstream",
+    "1c728705c69c3845847e95adcd67a1d0ba861df8065b68e8f9a2aa06c8678556"
+  ],
+  "include/JSystem/JUtility/JUTProcBar.h": [
+    "upstream",
+    "f3632b903b6497a0eca37e27c82f477072ab6031a01fcc77cc1dd5195ba5200c"
+  ],
+  "include/JSystem/JUtility/JUTResource.h": [
+    "upstream",
+    "39763ea1ab370481b35253321c26e82ce9145c8b6d6b84d8a360863573e1519f"
+  ],
+  "include/JSystem/JUtility/JUTTexture.h": [
+    "upstream",
+    "6f4e50353da1909b6115100f90a5c71f1e4e216e73894d6e667922d30200f787"
+  ],
+  "include/JSystem/JUtility/JUTVideo.h": [
+    "upstream",
+    "6fa4c2eed5722e57f853125c76babe2cc7aee8f2f6c8fac7495d68ef48884d94"
+  ],
+  "include/JSystem/JUtility/JUTXfb.h": [
+    "upstream",
+    "9d5323dcd6fbba463e0eab793b6add1e7c6323f8d3cf6c28538b74c33541fdd3"
+  ],
+  "include/JSystem/JUtility/TColor.h": [
+    "patch",
+    "a5f9914b1cb33ec7225ade70db2b8f92428817395588d19f411e9e011732f93f"
+  ],
+  "include/JSystem/Logitech/Wheels.h": [
+    "upstream",
+    "9e5cd5740944bccefe4a66db6c3bae1e49b8df27198da43e9963d21fcd0d322a"
+  ],
+  "include/JSystem/ResTIMG.h": [
+    "patch",
+    "000c83f59d86ba2b15839f87464a40ef8b6e9cc434036e37e22e69d3bc7026a3"
+  ],
+  "include/JSystem/ResTLUT.h": [
+    "upstream",
+    "898763c761a960447b398714cca08d337427f55e33f3ed4261202b0b6cc888e5"
+  ],
+  "include/Kameda/BattleName2D.h": [
+    "upstream",
+    "fd964a21121d5828d7ffb58944dc206ca4b7137d78b7d99b9719b52535b2e5e6"
+  ],
+  "include/Kameda/BombStart2D.h": [
+    "upstream",
+    "8a80a551783ab566488084e0c45b4c2f4a3cfd9879d1e04175836ba868b92a77"
+  ],
+  "include/Kameda/CanNotSaveG2D.h": [
+    "upstream",
+    "6b1c228651b9f1c7df961bcf7beb6bce9f1920afa54906f2af3ba5c6aa1e6144"
+  ],
+  "include/Kameda/CharacterSelect3D.h": [
+    "patch",
+    "b96d2ee377bc0197d26dff792c0799e4017908352c0b2e4acff8def4673a7ffc"
+  ],
+  "include/Kameda/CourseName2D.h": [
+    "upstream",
+    "50a6159a05ce311c55a5773fc75085e98ea18148537d745f978fe81d06865d5a"
+  ],
+  "include/Kameda/Cup2D.h": [
+    "upstream",
+    "63417a447a61b89a2f848e8157cc59b660a10cd7f5e2e14f8dbf1c8b96e576d9"
+  ],
+  "include/Kameda/Demo2D.h": [
+    "upstream",
+    "a795ded7a10da50e0026ead222ab662d0844c04e94ec755b2fe38939b9fef1e1"
+  ],
+  "include/Kameda/Fade.h": [
+    "upstream",
+    "9979c722d0200a562d67815e37d34e1d2daa530167d53d97c8675e333e01c59c"
+  ],
+  "include/Kameda/Go2D.h": [
+    "upstream",
+    "d023383ca72e642f92eadbe519c3e47776aca2484cfad24ea03593249617aee1"
+  ],
+  "include/Kameda/Go3212D.h": [
+    "upstream",
+    "f425898904f46fb741f36258fe7238d5d0b7df57681cd0ca37a2b98b0b171666"
+  ],
+  "include/Kameda/Goal2D.h": [
+    "patch",
+    "e5f81fec0d2f52a2b411dd2f3f636259ad36b7d5ed6dcb962669cf0bd0d5ec07"
+  ],
+  "include/Kameda/J2DManager.h": [
+    "upstream",
+    "4b102c781576b5b915c190548809c8b8e5c450d06c986cfcc93845cc273cc8a6"
+  ],
+  "include/Kameda/K2DPicture.h": [
+    "upstream",
+    "77e18d3dabc918ccc89a2649ac08b5199566b4f05b3d3b5fa8852076802bf384"
+  ],
+  "include/Kameda/LANNum2D.h": [
+    "upstream",
+    "4ed0474127b3e1dadfa6a6d667acf586446f7bf752f408d032f2c949e81e2d38"
+  ],
+  "include/Kameda/LANResult2D.h": [
+    "upstream",
+    "d26077654d29c60bdea0c8f91a60efbfafa524cd90f257ce1f771e1703591d74"
+  ],
+  "include/Kameda/LapGhost2D.h": [
+    "upstream",
+    "bb690569eb50d133b5ecf0e6e8a309cee2f3815db9160da21b3d0ad9eb4ff27b"
+  ],
+  "include/Kameda/Mario.h": [
+    "upstream",
+    "1bc57bb2cc4d729785c7deb83026f3f821ce31740d6118ff557e0189da24f0ff"
+  ],
+  "include/Kameda/Motor.h": [
+    "upstream",
+    "119a5722111b8ca3c5724dd388c5ef98e20726ebcf42776888918db783986aa7"
+  ],
+  "include/Kameda/MotorManager.h": [
+    "upstream",
+    "fae1bab965781217f2e9848e696de20aa6ed0bcdfa7ea622194febe2de72bd98"
+  ],
+  "include/Kameda/Pause2D.h": [
+    "upstream",
+    "75763f2a9074e33c0f211f11ef3e7b3f8744be46f077c43d74786b29af9665ef"
+  ],
+  "include/Kameda/PauseManager.h": [
+    "upstream",
+    "b18992c1730cfc750bc2b3d5feeeaa883cb0548b18ce4d6328ecfc19c4ff5d6d"
+  ],
+  "include/Kameda/PreRace2D.h": [
+    "patch",
+    "3e8ee99569bb9a1cd03c66c18b3b4bf45bff8e95359b32e07c59892de25693e8"
+  ],
+  "include/Kameda/PrintDvdError.h": [
+    "upstream",
+    "cc25142c8270df2093ebe9cd26754fdedf4e7851abc5e7b07ab50f307a0b90ba"
+  ],
+  "include/Kameda/PrintMemoryCard.h": [
+    "patch",
+    "5590826d6d6947e9e448c87d35b2155be1ee1b15d0c44af77bc3103daa444244"
+  ],
+  "include/Kameda/PrintProgressive.h": [
+    "upstream",
+    "e0da2d9e453c1d330449d185fd104e4c5bb8465ec5004154d5f2e47ce6e8228d"
+  ],
+  "include/Kameda/PrintWindow.h": [
+    "upstream",
+    "7895453820df6f806c46106abdd2e3f2d32b6f1a6f6f001fac44386b128864e2"
+  ],
+  "include/Kameda/Race2D.h": [
+    "upstream",
+    "6f13b36e97bd07983691cc3b66d27596a60d25be775bc679e7c4dca2aba10f2e"
+  ],
+  "include/Kameda/ReadPrintMessage.h": [
+    "upstream",
+    "1304e7c7ca37a203a5498df1cbbb546a94ee40f43dd68aff6ca0c6166dcb5973"
+  ],
+  "include/Kameda/Result2D.h": [
+    "upstream",
+    "00beffce4266257a3ad84c1789594661b8a65582ce8c967eff47e737c01c5d02"
+  ],
+  "include/Kameda/Scene.h": [
+    "upstream",
+    "ca8f667dc1232c9975d54981f3ac4529f2aaea408e1d9e2c032f36e01e45662b"
+  ],
+  "include/Kameda/SceneApp.h": [
+    "upstream",
+    "cdf3a27e4d1e13dce3ddead0024b1254b3d9b28fd10264279d4d0789195f2728"
+  ],
+  "include/Kameda/SceneCourseSelect.h": [
+    "upstream",
+    "2bf94835b634e334ee505bde0a028555242d8d4fba7acba2ef1ef1c4b31d27e6"
+  ],
+  "include/Kameda/SceneFactory.h": [
+    "upstream",
+    "312c99ca4d3e485ce2bb0435a0e3f0088d008844d7d00eba0ff9e5016b994d2d"
+  ],
+  "include/Kameda/SceneGhostLoadSave.h": [
+    "upstream",
+    "1a4528b49206a828b21821f58b9116a2760ae82e8e1724dac68b52877598dc57"
+  ],
+  "include/Kameda/SceneLanEntry.h": [
+    "upstream",
+    "a7ef3d1734c490f34a5c7648f590456154dcfc7f24949266600366157f9c6ee8"
+  ],
+  "include/Kameda/SceneMap.h": [
+    "upstream",
+    "31d538da7b31b6444ea44008535bf6e348debb639fbec791d6526fda7ea08b61"
+  ],
+  "include/Kameda/SceneMapSelect.h": [
+    "upstream",
+    "47cbf4447f94f790ca050a1aa6a9bb31efa84fcb0541c12a29c97cf53d993605"
+  ],
+  "include/Kameda/SceneMenu.h": [
+    "patch",
+    "af0b8656f60d1d887e48d45e0e9a2e54f838eb764f1e00c70971bd2ceeffae0d"
+  ],
+  "include/Kameda/SceneOption.h": [
+    "upstream",
+    "b167e151861be1a5157b8c62247821cb5f3b6add0114c8fcadc617eedfc36196"
+  ],
+  "include/Kameda/SceneRecord.h": [
+    "upstream",
+    "2319682fe9098125cd6159397694567d009648eebfd31bc77bd1268b88053850"
+  ],
+  "include/Kameda/SceneTitle.h": [
+    "upstream",
+    "1dc8662bec73757e04e700afb5e9266712161e8997092bc00625373490e73777"
+  ],
+  "include/Kameda/SequenceInfo.h": [
+    "patch",
+    "2b95733916ec3e16c215e849cc249bab2a8a950f7401284dae93d5d396d59bc6"
+  ],
+  "include/Kameda/Task.h": [
+    "upstream",
+    "52b174ecef265a966463c349e8e29972298804741e7327888ef7d35f47b5d688"
+  ],
+  "include/Kameda/WipeManager.h": [
+    "patch",
+    "5f9a9cb4c548249ad861ae28be6e44b9abe5f6270a69c72c7c42de02e6428d2b"
+  ],
+  "include/Kaneshige/Blurscreen.h": [
+    "upstream",
+    "2119399f4c429eeda5547cb03dd1da833980b741433742706742743595836414"
+  ],
+  "include/Kaneshige/CenterLine.h": [
+    "upstream",
+    "eea6b57829cdb413d61b3b8539b98936c8aebfcbc45228f907cf4396187e675f"
+  ],
+  "include/Kaneshige/Course/AIPath.h": [
+    "upstream",
+    "fc525250fb0e7457b7d6f88ea80ac45be180072f53b7fce6a0e0f25a21e4f942"
+  ],
+  "include/Kaneshige/Course/Course.h": [
+    "patch",
+    "9582e0d61337b59dc39f7a362b311f0f05ecece305f00b1d9300d4488100977e"
+  ],
+  "include/Kaneshige/Course/CrsArea.h": [
+    "upstream",
+    "15f61847a22c3ca961022ff0fa7373ba9c967e2740654faaf2673414a55fd47e"
+  ],
+  "include/Kaneshige/Course/CrsData.h": [
+    "patch",
+    "7354e4582017890600a295d8b657a4b8de10e66228eb1e5b88a2b8fdbf6393ed"
+  ],
+  "include/Kaneshige/Course/CrsGround.h": [
+    "patch",
+    "25c587fc2a4622201842c38c456b8a1e69ec995d0dabdf7e94a6354d84659cb5"
+  ],
+  "include/Kaneshige/DarkAnmMgr.h": [
+    "upstream",
+    "07a565db57f9a64f009487018041b0b5a5f46d12ba7c5b5b4ba82a3c52c94de8"
+  ],
+  "include/Kaneshige/DemoTimeKeeper.h": [
+    "upstream",
+    "f45b65cb2323360096e6342397aa35a9387679263d005e37df3bc6cf77fe3f3c"
+  ],
+  "include/Kaneshige/DrawBuffer.h": [
+    "patch",
+    "0c2e782cfe55131fc3e96a0ad971858d2f999bb5919068d12ec01d99b55c243c"
+  ],
+  "include/Kaneshige/ExModel.h": [
+    "patch",
+    "105325c9f3c7ca5d4eb92727e1de8661af0012b6d3bfa5592c32a5af345d56b0"
+  ],
+  "include/Kaneshige/GhostScreen.h": [
+    "upstream",
+    "f178c8f57f004d828cedc66de1506d67f46f1b5706f42de75c559b1ae4c18efc"
+  ],
+  "include/Kaneshige/HioMgr.h": [
+    "upstream",
+    "18f3c1ebb63833cc219f2af7033a120637a45abbab2d47a6eb1312b72c136ecc"
+  ],
+  "include/Kaneshige/JugemPoint.h": [
+    "upstream",
+    "1ec7733d4c0109a7a01b1e81a3a6a44a5a4535f02c35ecc5c2676b333ca70b41"
+  ],
+  "include/Kaneshige/KartChecker.h": [
+    "patch",
+    "949cee186941ca7dacb13be62dd1e94460f089966ee22a38817b0ab4e6e03160"
+  ],
+  "include/Kaneshige/KartChkUsrPage.h": [
+    "upstream",
+    "6e802b936dff09dc0788d69437b909ae8fb4324a45902af29f056aaee6e2796d"
+  ],
+  "include/Kaneshige/KartDrawer.h": [
+    "patch",
+    "6291489a94cd0c07bc65dcf500d9932a05a17709aa01a7ab4b35187bcccc8a65"
+  ],
+  "include/Kaneshige/KartInfo.h": [
+    "patch",
+    "df9dd84290acc4bd44a755b9f3dd2faadac3259c5facfdc55b743ed200f37e6d"
+  ],
+  "include/Kaneshige/KartLoader.h": [
+    "upstream",
+    "ce24a3288ad397f2df3d51702f9ef5a69de0c889a5c2027b8ea4456602b87c5d"
+  ],
+  "include/Kaneshige/KartMotion.h": [
+    "upstream",
+    "1eeef75623e5796794a2b97bc7cfbea8521e6dae41fcf0f46e9245a8469d402d"
+  ],
+  "include/Kaneshige/KartMtx.h": [
+    "upstream",
+    "cd627b411936a5f419e23b8cfc4ee02ed6f8dbdb8911d677c459410efcbd5a5d"
+  ],
+  "include/Kaneshige/LightMgr.h": [
+    "patch",
+    "2dfe4b5262e2534a071e9f3038c81f323a72d908a5cd940b02f96215bd6f8651"
+  ],
+  "include/Kaneshige/MaskScreen.h": [
+    "upstream",
+    "e2696bda235ed912d656001b5fd2456df28072e9cdb5230134f5e74886334ae6"
+  ],
+  "include/Kaneshige/MdlViewer.h": [
+    "upstream",
+    "0b0b8d8d9faa75e461ff99d1a16c3dabb80a0ee7d9a72e4ee712d0383b218ba5"
+  ],
+  "include/Kaneshige/MenuLight.h": [
+    "upstream",
+    "5f9b1e4fa5ee02e47a156ef26df726da37cca6a76f2ccff32de7d72fee3318c6"
+  ],
+  "include/Kaneshige/Movie/MovieApp.h": [
+    "upstream",
+    "9fb084a3d40b13cfa67ae40726c6257323e3f081e50f008476e4ec97349cbdb4"
+  ],
+  "include/Kaneshige/Movie/MoviePlayer.h": [
+    "upstream",
+    "8dbe4907db6ae6678557d416dbf98ff8f263456b1add011703c52780fc5a2430"
+  ],
+  "include/Kaneshige/Movie/THPDraw.h": [
+    "upstream",
+    "27aa4d49e6c77cb66dd453f0d85a4d64bfa2096c323bb072a530ba8425affe22"
+  ],
+  "include/Kaneshige/Objects/GeoAirJet.h": [
+    "upstream",
+    "3cc0d3acbf363cc122cf171d61c9fe75462d7cfd91837ac9fc1a509b5e7891c0"
+  ],
+  "include/Kaneshige/Objects/GeoBombCar.h": [
+    "upstream",
+    "8ac89732fe38c086a2da041c9e2ee68b43eae8fe4578ad25c84e0f00a28e55c2"
+  ],
+  "include/Kaneshige/Objects/GeoBus.h": [
+    "upstream",
+    "000bc9ecff7d1cb7a5ec09b9cb8736e55e09f7b0f681cea50507b03abbdfdf9e"
+  ],
+  "include/Kaneshige/Objects/GeoCannon.h": [
+    "patch",
+    "2eda5336754456a708c06cf1e6ea1f23327fe68eeb94191315c44986d67f3ef5"
+  ],
+  "include/Kaneshige/Objects/GeoCar.h": [
+    "patch",
+    "4017f58d4820dce222a08bcc69af046bdefbac0695b0c3676d51d9242f1bac1a"
+  ],
+  "include/Kaneshige/Objects/GeoCarShadow.h": [
+    "upstream",
+    "e555552491aa4ac45a9e8da7ea9d923d63e8de73de4ded6e59cc65d2d72b070e"
+  ],
+  "include/Kaneshige/Objects/GeoDkCloud.h": [
+    "upstream",
+    "d77b05956656940861195a4674c582485f8e7f65bc4c11236e8ef24783161d8e"
+  ],
+  "include/Kaneshige/Objects/GeoHanaBody.h": [
+    "upstream",
+    "21ee62b12c4d2f178ee00f7f566889836eadbfb4ebe19304f815f9f588369abb"
+  ],
+  "include/Kaneshige/Objects/GeoHanaCar.h": [
+    "upstream",
+    "ca26cd1f589dda5e3e5a448a454e9a56691831aa5a3baeb12d72f12e94a4b196"
+  ],
+  "include/Kaneshige/Objects/GeoItemCar.h": [
+    "upstream",
+    "4e2670b24755db2238f40b142c5c85fa3d269f260a518aa7e9883d01fbb9684e"
+  ],
+  "include/Kaneshige/Objects/GeoItemGen.h": [
+    "upstream",
+    "fd456acd7b5de95fb2d3126b535e5e93cbbb02706d0494cfd32574683ffc3279"
+  ],
+  "include/Kaneshige/Objects/GeoKinoCar.h": [
+    "upstream",
+    "b837b64e9a18d570455bfb3654ec2047587d8515599ef46e3250c21789c67f30"
+  ],
+  "include/Kaneshige/Objects/GeoKinojii.h": [
+    "upstream",
+    "7b3d063063bb39d246201b38f46a790a0904ae00063cd6617720d474271fc39a"
+  ],
+  "include/Kaneshige/Objects/GeoKuriCar.h": [
+    "upstream",
+    "bf28627fc18c2ad02ee65d708268fc2d48cf1e257d7732ff6172506143df5c5b"
+  ],
+  "include/Kaneshige/Objects/GeoKuribo.h": [
+    "upstream",
+    "ac8feaf283e6879d2ca4de732ca45f95c9117135c5d0ea829415041d267f4a47"
+  ],
+  "include/Kaneshige/Objects/GeoNormCar.h": [
+    "upstream",
+    "16686a63c55f06dbf8a408f70a782782c67ba1843f0dd89234ac112bd5eb992d"
+  ],
+  "include/Kaneshige/Objects/GeoPuller.h": [
+    "patch",
+    "543f7f1b2a8b849ae92ec469beb302e38825a2417fde5152640c4d4b43e353d3"
+  ],
+  "include/Kaneshige/Objects/GeoRabbitMark.h": [
+    "patch",
+    "bd0e5f83a95603988e4d1e0acb7b68e3c014692984a9902277080371193e34e6"
+  ],
+  "include/Kaneshige/Objects/GeoShimmer.h": [
+    "patch",
+    "bbc897516c9948a733e7f3aed82c85c1b4afa80e62b772931f61723a3ca9ecd0"
+  ],
+  "include/Kaneshige/Objects/GeoShine.h": [
+    "upstream",
+    "97f37d4a6e4a269af8d71d9d504424ea0d5feb4178d757b3236b97b04a9107f8"
+  ],
+  "include/Kaneshige/Objects/GeoSignal.h": [
+    "patch",
+    "91a0a07708f0f43f5e6a9ebd5c37be8f92336a3ee4bab90989dd63960a3b4750"
+  ],
+  "include/Kaneshige/Objects/GeoSoundGen.h": [
+    "upstream",
+    "e210bed26292f96ae8b71b9b828745ea26cedd56ecebabd7b2bc575ae6b8e9e9"
+  ],
+  "include/Kaneshige/Objects/GeoSplash.h": [
+    "patch",
+    "42d5ef2de9d5e063b07f453f933351375aa02efcc4e5bcd23fc6e7761f6488d9"
+  ],
+  "include/Kaneshige/Objects/GeoStartLine.h": [
+    "patch",
+    "4228346b19232fa3ba8a8e118a0efca5bb61da38455e2704851d713ebae4e640"
+  ],
+  "include/Kaneshige/Objects/GeoTideSensor.h": [
+    "upstream",
+    "d098049d1dd852daaf4eaae9a38b67af6deb7e558489c7fdb80e1135216a1e5f"
+  ],
+  "include/Kaneshige/Objects/GeoTruck.h": [
+    "upstream",
+    "01aa533e4d04755615cc1d35be69c977d3400a15950ef33c3c2eaf7c55330b0c"
+  ],
+  "include/Kaneshige/Objects/GeoVision.h": [
+    "upstream",
+    "8572ef9dda79788a05d4d92ca843adcef90dfb9ddd30abb05fe7d6116603c8f1"
+  ],
+  "include/Kaneshige/Objects/GeoWater.h": [
+    "patch",
+    "7ad22a623a2830f0b052cf1434dffc3f3079e4360cdf4f220498d628cb1393de"
+  ],
+  "include/Kaneshige/RaceBGMPlayer.h": [
+    "upstream",
+    "4f860bbaeb7eed28c68e8a8e104e22eebe821e52e853a9c661efb5509cf7d972"
+  ],
+  "include/Kaneshige/RaceDirector.h": [
+    "upstream",
+    "d06f5187c703fc49af881f4f5da7645af6a8ee9153acc74e2f57f5c231bd5abb"
+  ],
+  "include/Kaneshige/RaceDrawer.h": [
+    "patch",
+    "70532d295111429e7b4305b20394f94e36426a4edaabab712c68ecef6009e18f"
+  ],
+  "include/Kaneshige/RaceInfo.h": [
+    "upstream",
+    "b721e19c7adb524f9b3256197facc65233d98e807f49e55a03715b377fec65ce"
+  ],
+  "include/Kaneshige/RaceLight.h": [
+    "upstream",
+    "73d2be4399d414755c06057a83ac7b9b7d2a7001c658c7b37998022df19dda89"
+  ],
+  "include/Kaneshige/RaceMgr.h": [
+    "upstream",
+    "914d64cc57d2ee8affdc0c3b8958d48356913609fa1575ae7ec4ebdfb58a5fb3"
+  ],
+  "include/Kaneshige/RaceTime.h": [
+    "upstream",
+    "7ab8e7105eee64145847ab9aa6bd87c391c9a01b79613924c9d27623c24f87e0"
+  ],
+  "include/Kaneshige/RaceUsrPage.h": [
+    "upstream",
+    "996ec2b8f0e5501ff554dc6c798da0cf449c86a057967fd6c98632c9d9e51dc4"
+  ],
+  "include/Kaneshige/ScrnShot.h": [
+    "upstream",
+    "bec0fd43e6bc82b90a75cbc2d9e7ab7a104bf1368d14e4fcd8e1120ef004da23"
+  ],
+  "include/Kaneshige/ShapePktControl.h": [
+    "upstream",
+    "47699d8090bee8b174f5819478bbbfbd95d8b35d7de772c8650f65f82ae5284c"
+  ],
+  "include/Kaneshige/ShimmerScreen.h": [
+    "upstream",
+    "7353946a10d37bf96c23c463436868370becbc6f336042293d149112ecffc0dd"
+  ],
+  "include/Kaneshige/SimpleDrawer.h": [
+    "upstream",
+    "1b25a940644affb1fea8493b7fa59e25c2b62594915843b9201b0c9ddf3073f5"
+  ],
+  "include/Kaneshige/SysDebug.h": [
+    "patch",
+    "9275ddfd8f11ae05b807d3d007ce505c12dd16cfc4248a384291d64611e44c23"
+  ],
+  "include/Kaneshige/THP/THPAudioDecode.h": [
+    "upstream",
+    "ca8a307ba41788591ef2de83fdb03ba46fb667474bbe03c69d232640b3436deb"
+  ],
+  "include/Kaneshige/THP/THPBuffer.h": [
+    "upstream",
+    "414556b8981623e7df1946fb4721a464d100f767ab27becec49f8c9cadf91ee9"
+  ],
+  "include/Kaneshige/THP/THPFile.h": [
+    "upstream",
+    "e610c415346c72e952bf0f75ec8853acbb8bf7dc7b7a06bc6130d7fb196db82f"
+  ],
+  "include/Kaneshige/THP/THPInfo.h": [
+    "upstream",
+    "52850f0687a26903330bf23581184f6704748bf74f786618f86ef57ea1f1a5eb"
+  ],
+  "include/Kaneshige/THP/THPPlayer.h": [
+    "patch",
+    "d91fa0d483da0f3157dafa35844a9773ac2925aba307d4ecc4ea48a9f6d56a9f"
+  ],
+  "include/Kaneshige/THP/THPRead.h": [
+    "upstream",
+    "e594a4b7d3628a600df2ff9d62387f872208582de25ba3a90339ed9f98953c75"
+  ],
+  "include/Kaneshige/THP/THPVideoDecode.h": [
+    "upstream",
+    "8b0e54524cebdb232649f6bf6afa94c3956db3d8daf8d745b8a4ba375e66485a"
+  ],
+  "include/Kaneshige/TexLODControl.h": [
+    "upstream",
+    "57190308638220f1530de0f20e7e3ae70c57e4c56f638f5bfec5a2fd1b47703b"
+  ],
+  "include/Kaneshige/ViewCtrlModel.h": [
+    "upstream",
+    "cb9fe03f6cbc848621482159e17a1e41a831a58ada677c9e929b84f8940e02f6"
+  ],
+  "include/Kawano/PrintPal.h": [
+    "patch",
+    "660afcce7fe42bd0a11977b5459eaa56c3b76dcaa272c5114f28ac5029d18930"
+  ],
+  "include/Kawano/SceneTitleLine.h": [
+    "upstream",
+    "b5ff174bbff81f8b9438f4ebeadfb12bd8ff9038ed58e3864f073010c8ceddf5"
+  ],
+  "include/Kawano/StaffRoll2D.h": [
+    "upstream",
+    "eee40f5ae6e0d2040312add49f076bfc8666439cf0c122076d09da1102ae4631"
+  ],
+  "include/Kawano/accessory.h": [
+    "upstream",
+    "cd32a34e063024c113035c5dcaf5ae859ee77682299f2e33ace33d9229d75c1e"
+  ],
+  "include/Kawano/driver.h": [
+    "patch",
+    "a5d5603e3d6039e17dd81b234a5236ad7c21f61f270776831622b9d01f45508a"
+  ],
+  "include/Kawano/driverMgr.h": [
+    "upstream",
+    "c2ce02509f94e941603bc04f45a73f4a44d04f1d720061850e07c2b049a24168"
+  ],
+  "include/Kawano/driverObj.h": [
+    "upstream",
+    "918d8a39cf4a4b11c4eb1c1f99edeb2d62e9f4c98852ec6626b586723d1daff1"
+  ],
+  "include/Kawano/feeling.h": [
+    "upstream",
+    "eb2aea63f43281d2b71fc99725c9d32ef65085a5e2b83df585460498bd4effee"
+  ],
+  "include/Kawano/osage.h": [
+    "upstream",
+    "de00c32d2e51813d5e8b5daf3210222b091ba223fed4c709829417681d23df78"
+  ],
+  "include/Osako/AppMgr.h": [
+    "patch",
+    "9cf2c6030031d222230881d6c6238aa8d9748c21eb33bc189eb94e774e00e8c4"
+  ],
+  "include/Osako/Award2D.h": [
+    "upstream",
+    "8bca5624624b315918d17de75b4395b396c85737648e1a2824892d759fc502bf"
+  ],
+  "include/Osako/AwardApp.h": [
+    "upstream",
+    "80c15f01313c19a291059a7642105d12574af57905be49863942c191dd1b9ef2"
+  ],
+  "include/Osako/BBAMgr.h": [
+    "upstream",
+    "ed135ae969b764eeb7db31aed227a24942cb6b50792e53e45bca8ea2aa7dc09e"
+  ],
+  "include/Osako/CardAgent.h": [
+    "upstream",
+    "4dfc48a0581ef32713986a5768f0fbcda44625dface411f99df301545509bc71"
+  ],
+  "include/Osako/CardMgr.h": [
+    "upstream",
+    "7e9b92005bc4b83fdd26b73293359abaf07cd03a0ee0b1d4ce52b7e3886729e1"
+  ],
+  "include/Osako/ErrorViewApp.h": [
+    "upstream",
+    "7f8aed0fe3e3c142027edbeb7d3ca820041491bdf191887e31b38058b71e65ba"
+  ],
+  "include/Osako/FontMgr.h": [
+    "upstream",
+    "c0cb87208bec1a59abb1c58f2724c4df2186cf3291ec9ba57cdd5bea98761051"
+  ],
+  "include/Osako/ForceEffectMgr.h": [
+    "upstream",
+    "e85ab987439839617dec622ced537e324664ed86656998936a01310a600f1710"
+  ],
+  "include/Osako/GIRecord.h": [
+    "patch",
+    "4ce97e7e0d7122d1692c04999217a1e644d758ae5daa5c5ac985f8daea27d4aa"
+  ],
+  "include/Osako/GPRecord.h": [
+    "upstream",
+    "a3e998750ca1080887573c6bd515b5376918952babc9a72a0da8b91a4bada60e"
+  ],
+  "include/Osako/GameApp.h": [
+    "upstream",
+    "ec006dd263775ae2491437f35673d85bf619dcebfbfe11589e980c410e55657c"
+  ],
+  "include/Osako/GhostFile.h": [
+    "upstream",
+    "427c7b855a4c6ec138ceb9efb733e507d363594bc125f0aae42273ce7b17b7a3"
+  ],
+  "include/Osako/Kart2DCommon.h": [
+    "patch",
+    "29dc23d421394395e14d38d914b184de148f0ce7b44139e9f17f6ffa2c2e3af3"
+  ],
+  "include/Osako/KartPadData.h": [
+    "upstream",
+    "df9a1f3365a25331f0956da5825a60eedaa85ca548e8dcf2579c322f6c5f32fb"
+  ],
+  "include/Osako/KartPadRecord.h": [
+    "upstream",
+    "c6b5441b64e02880e07daf0d48b2a2bc14a76691ec80ea6f46addc1d8003806d"
+  ],
+  "include/Osako/LANEntry.h": [
+    "patch",
+    "02d1482d93bb26e7b67fdbd773f03c1bd521cba420f16b3ba26f11a425b2a870"
+  ],
+  "include/Osako/LANPlayInfo.h": [
+    "upstream",
+    "cfa81906bfe0e7780d5fd28b0f6ea1e20a75b3822f496f30cb7f9d6978e19932"
+  ],
+  "include/Osako/LANSelectMode.h": [
+    "patch",
+    "15119167928d37af26f9d4837ea5a92c51201b4489088251db07a94565310daf"
+  ],
+  "include/Osako/LANTitle.h": [
+    "patch",
+    "837ef5ddc5d873081c68a2a5520fe1f6a052dfe93200cefdc373af541a211c93"
+  ],
+  "include/Osako/LogoApp.h": [
+    "upstream",
+    "3e0c0a230b5ec6baf6c95ce4b247740049118f1bad951874a8df6bbc8799a9a2"
+  ],
+  "include/Osako/MainMenuApp.h": [
+    "upstream",
+    "ac6422888b2bdd193003da4a333a54b87f374a1f0ed7178ddad7ca073df989a8"
+  ],
+  "include/Osako/MapSelectApp.h": [
+    "upstream",
+    "09652ff2d6d6e0351658047566fc86afa4041429bbb83f626169ca76d4c60bd0"
+  ],
+  "include/Osako/MenuBackground.h": [
+    "patch",
+    "e324a331f2307e8f261906a30c79b062c4ecbbd9974f120443656ae1a87308cf"
+  ],
+  "include/Osako/MenuTitleLine.h": [
+    "upstream",
+    "f88c3906c36f77a6d0d6c4444a38fbe89c1504d556e560dfec8486cf4ef49e4e"
+  ],
+  "include/Osako/NameEntryHelper.h": [
+    "upstream",
+    "6b1fdddf21e2ccb083edc8339a245addb9189275c0d3d8aa219f6d3eea04d8bc"
+  ],
+  "include/Osako/NetGameMgr.h": [
+    "upstream",
+    "ac5329bf209851858c722baa6d4b6d8762e0b352de5b6c2acbed891e28962b76"
+  ],
+  "include/Osako/NetGateApp.h": [
+    "upstream",
+    "dca98ed30611d5fe1bfd5a36b66dd5aff2c6c636c000546c80804d6ecea5ccb4"
+  ],
+  "include/Osako/PadMgr.h": [
+    "upstream",
+    "25006d0846f5a0f272aab568d905478bab7e6c36b1b47a5435329587720da0ff"
+  ],
+  "include/Osako/PadRecorder.h": [
+    "upstream",
+    "fea261db51927440e85b535755b0aeb5ca77a732c4856e6bb322f2311f3f12d1"
+  ],
+  "include/Osako/PlayerSelectApp.h": [
+    "upstream",
+    "ac06698022a320f0ea3e5da19c8c6057cf74def6ca534a9205823284d8ebf260"
+  ],
+  "include/Osako/PrintApp.h": [
+    "upstream",
+    "85e2944d85692fd6468e6d77fdf0fed2251d750e141a7a475b4304005c75145c"
+  ],
+  "include/Osako/RaceApp.h": [
+    "upstream",
+    "78ffae398a44598d3fd2ddf64e820344eec5006240616ba487ed227e55fab792"
+  ],
+  "include/Osako/ResMgr.h": [
+    "upstream",
+    "d12339a27edb4b940aaf9016fa134d8bd364ef3570615925e0e8a89b713a59ac"
+  ],
+  "include/Osako/ResetAgent.h": [
+    "upstream",
+    "32052114eabb716b1233fe969a4c8ce6b8ff5b6e39805db41cd3afb149171e80"
+  ],
+  "include/Osako/SaveFile.h": [
+    "upstream",
+    "ed3dfced256e3ed52f114815e316c18ba9b3acf6b9a408138b681bae0b6f5cc6"
+  ],
+  "include/Osako/SequenceApp.h": [
+    "patch",
+    "bfa8ee157116fa4502ed1308633ba63fceecf18ebddeef043a68dc8a8d4ee8bc"
+  ],
+  "include/Osako/SystemFile.h": [
+    "upstream",
+    "b0455a0a9c30b861f7f2d7803ff20581d58760dda30dc90ac863febcec20b3bd"
+  ],
+  "include/Osako/SystemRecord.h": [
+    "upstream",
+    "c74f587b046edb6b4874b15c1d7e8f9eb85ff989933df435a8752cc925997cb6"
+  ],
+  "include/Osako/TARecord.h": [
+    "patch",
+    "b976640dedae712aaf1a2b3bb58829fb00a01cf74862efe9445f7105f94f6933"
+  ],
+  "include/Osako/TestViewApp.h": [
+    "upstream",
+    "77e660d91cce1f9464ae8be91aaf87c342d715e44ec373b5d0e71a62d4607620"
+  ],
+  "include/Osako/animator.h": [
+    "upstream",
+    "f9d0912e0baefa9df1b0a00be1f03a509ed5f24487487e7e6ddf83e865e37eb3"
+  ],
+  "include/Osako/clock.h": [
+    "upstream",
+    "9af91ec298cc42151ec1f6c30d965878b0e7883881332ce3414676001fbbdac1"
+  ],
+  "include/Osako/kartPad.h": [
+    "upstream",
+    "d543b5cc64d1aa1158b81c26d2d65af2a58ba2bd877893bb63f58a3787f67648"
+  ],
+  "include/Osako/password.h": [
+    "upstream",
+    "b83c8c599b2a7b943a1f1025179532086998c119ec4f96f23bdfbd7e7aabb955"
+  ],
+  "include/Osako/screenshot.h": [
+    "upstream",
+    "740a0887ffae1edb53efdf006429382b04bd24c556bfd737103d857c3b5f8a8d"
+  ],
+  "include/Osako/shadowMgr.h": [
+    "upstream",
+    "975c88081e55e7673cdbef2378fc5f709023df3bc00144035d85867fada0dfe2"
+  ],
+  "include/Osako/shadowModel.h": [
+    "upstream",
+    "0d27a5c980e7ed9915034517f78f43ae2dcb668709f26491a8613f117cd6ed1f"
+  ],
+  "include/Osako/shadowScr.h": [
+    "upstream",
+    "5749109d1b0e53b613c338de9bc411565e0b28df716099731f670501bfa2d3c7"
+  ],
+  "include/Osako/system.h": [
+    "upstream",
+    "3696825665e4f6164cbba8d8e4bc24cb5fe80d204b5e0ad0fe53281559f4b747"
+  ],
+  "include/Osako/systemData.h": [
+    "upstream",
+    "177602d8edd3a5157991a721529387ddc4fdde578853a01be5f65f6b0653db69"
+  ],
+  "include/Osako/testApp.h": [
+    "upstream",
+    "e1e8a8e4e896f21ffa83f2aeb248e87b889ad6bc5b80904952428c992e411235"
+  ],
+  "include/Sato/AnmController.h": [
+    "upstream",
+    "16e2e147966db1ce8e048767fc9ab5ee4a66a1e3b4c6d76a18e0b9894f1c17a7"
+  ],
+  "include/Sato/EffectScreen.h": [
+    "upstream",
+    "87f25ee2af56e41881771e15cc5cefe753e3a2aeb3ffc074e2de8baf24fced7f"
+  ],
+  "include/Sato/GeographyObj.h": [
+    "patch",
+    "617af9a0a3603df562f40293434822e34035d863c301a3fe50ce77a34c0d1e49"
+  ],
+  "include/Sato/GeographyObjMgr.h": [
+    "patch",
+    "07939d7be03c36e819b188edc1512da77edbda826b2a18bb735fb86db3e323f0"
+  ],
+  "include/Sato/ItemBanana.h": [
+    "patch",
+    "f4595449fb5bbe9be0913014c5df11923cdea78cc790fbb926748275d4baaf9d"
+  ],
+  "include/Sato/ItemBomb.h": [
+    "patch",
+    "7f63daa7f94fe296762b894ff8e60cde85460ca21299ba65149cdb30d8a54f3a"
+  ],
+  "include/Sato/ItemFlyTurtle.h": [
+    "upstream",
+    "2ce4c821df73e0b06534c028f0b7d9b6fa93b1d17cf115dc609133ff4092649d"
+  ],
+  "include/Sato/ItemHeart.h": [
+    "upstream",
+    "31d6c81b26d866e12e524bc87e33a32dd3c617857d4d5bd1a46122bc14af5531"
+  ],
+  "include/Sato/ItemKinoko.h": [
+    "upstream",
+    "844f5e83d80f43ef4e4647bd7f2a361eb14730fb24d89d77408afa477ff0655a"
+  ],
+  "include/Sato/ItemObj.h": [
+    "patch",
+    "9c186a1f7b54506de268dc3d6154cf38f1a6f51186326b6b7da2e9b634bbf153"
+  ],
+  "include/Sato/ItemObjMgr.h": [
+    "upstream",
+    "d036163ebd160e7758302d3fdd9ea9b5abcfd24d4a5877723ca1cb092155f8b2"
+  ],
+  "include/Sato/ItemStar.h": [
+    "upstream",
+    "e3a771756561600d46ec64cfcc4d3d9f8923ca40e2608f7a6e0cc02df41953ec"
+  ],
+  "include/Sato/ItemSuccession.h": [
+    "patch",
+    "ce98b4ed19f3241ccf1a6c51cafa718493e35ff9c104f51a07df0fe1987279d1"
+  ],
+  "include/Sato/ItemThunder.h": [
+    "patch",
+    "ac1dc4aa30996ed07e32dc4922824a5096b2ae91ef5e0d3a6c76bdd542c40604"
+  ],
+  "include/Sato/ItemTurtle.h": [
+    "upstream",
+    "05d5611bd6bb1472cc3fafca64abbca8c0db4fbf43f4eb2a1be13cb41499db68"
+  ],
+  "include/Sato/ItemWanWan.h": [
+    "patch",
+    "583d5e1bd7eb39fb3ff850daed32a246cd2a56add11a67182913b54c915d9d50"
+  ],
+  "include/Sato/ItemYoshiEgg.h": [
+    "upstream",
+    "d20b3643798f070a730f8f13c9dc77652999cddc32939f553f3c5f89113807b3"
+  ],
+  "include/Sato/J3DAnmObject.h": [
+    "patch",
+    "10cf11467aba011e3499b6c9a8095d78a03c0c439700658e517305f9fd0fc363"
+  ],
+  "include/Sato/J3DEfctHeart.h": [
+    "upstream",
+    "ecfae054a7c5a1ceb228751bb08482042dc151ff179b36b92c1af4110611731e"
+  ],
+  "include/Sato/J3DEffectMgr.h": [
+    "patch",
+    "49d600076c87eb1d6276beadf6ab04703238c08a3e8a9cc9a33dc27f0c8f6825"
+  ],
+  "include/Sato/JPEffectMgr.h": [
+    "patch",
+    "c38df3a82800f0092858c947a5c482feae6ab34b97ca7ec509d474471243fa2a"
+  ],
+  "include/Sato/JPEffectPerformer.h": [
+    "upstream",
+    "be0f5b4bf6c8d1bfca2304e6ae35761744efcb8adc51688cbd7b538138e3712a"
+  ],
+  "include/Sato/NeckCtrl.h": [
+    "upstream",
+    "375fea7756aa75b590c0cf5583d613aaa1bbba0bf2c452334e6a165d1779aefa"
+  ],
+  "include/Sato/ObjCollision.h": [
+    "upstream",
+    "85443857bc38be1f37ed3bada432af2fd02487cfcd3e1f870f0a52e971305126"
+  ],
+  "include/Sato/ObjUtility.h": [
+    "upstream",
+    "c797ffdeae9dd0e7586819abea154d7060cfdb87fc18b57647fa2df38ae0c391"
+  ],
+  "include/Sato/Objects/GeoItemBox.h": [
+    "patch",
+    "1d3891c4e8e786a0fcf1d0a408fc2f429d37403315275ce05424ba1a314d15dc"
+  ],
+  "include/Sato/Objects/GeoJumpNarrow.h": [
+    "upstream",
+    "d8eb64aa9d8a6fcf6c53036140fb73e975ec0151a4aa231c30e3be79b59041fb"
+  ],
+  "include/Sato/Objects/GeoObjPathMove.h": [
+    "upstream",
+    "7e40768fc5a7aa230bbc481009958022b6c8e190d6d057f6f79dd7b8a2f48361"
+  ],
+  "include/Sato/Objects/GeoRFlower.h": [
+    "patch",
+    "db37ce4c67caed1787eba263ffb2a9e3a8798457b6f7d4a77ef9527349b4b1c5"
+  ],
+  "include/Sato/Objects/GeoTree.h": [
+    "upstream",
+    "374437048b33f36f53ad90fadd5356e2b50e53751cfd42b023293add2a0bfb4c"
+  ],
+  "include/Sato/RivalBodyCtrl.h": [
+    "upstream",
+    "ac536402686f961848234dab2fbc33b36e52c34d8e7f4ff5eab4c7a479606126"
+  ],
+  "include/Sato/RivalCtrlBase.h": [
+    "upstream",
+    "9a92358529e410c9c1452f7e0411192e0085b76033b96f623980cf8c15659ead"
+  ],
+  "include/Sato/RivalItemCtrl.h": [
+    "upstream",
+    "d2221a21fd10cc9fa0db8fadb7d79e4a8b1ffccc50414d948e313ca8eb1eb319"
+  ],
+  "include/Sato/RivalKart.h": [
+    "upstream",
+    "0e82a7ba7ee0964986383428c41827ca441db359d23a47069a770d642df41a92"
+  ],
+  "include/Sato/RivalSpeedCtrl.h": [
+    "upstream",
+    "ce7842723612e58bf651aa38cd133aa97452ac9da5f17306711c281c4ee35bf5"
+  ],
+  "include/Sato/StateObserver.h": [
+    "upstream",
+    "a8141faa2a6e6eb333c37fe313b8a8e964f27c29332312b80d00d7119373bac8"
+  ],
+  "include/Sato/StringObj.h": [
+    "patch",
+    "a7f5ef1a5356f495b2c6314dd9bbfe5800728b7bbe16b7f9c54fc6833d9752ca"
+  ],
+  "include/Sato/stEfctWeed.h": [
+    "upstream",
+    "ef12d1926dab5ee2054774aa762a32f16bef094c11357c1738bd0e6f9b4c0bdb"
+  ],
+  "include/Sato/stEffectMgr.h": [
+    "upstream",
+    "758f3410cb0a20541857629c630f2bb00a60cc06a6c19760dec359362e9427db"
+  ],
+  "include/Sato/stEmitter.h": [
+    "upstream",
+    "924fa83f60ccb790dafa9c7b15475e94d27dce029ba9e5cc857eeed7f36e4906"
+  ],
+  "include/Sato/stMath.h": [
+    "upstream",
+    "6be50221ceec8eed892ec407a6a0ee5606d966cb401ea5c8f64267976f936125"
+  ],
+  "include/Shiraiwa/AnmPlayer.h": [
+    "upstream",
+    "452c4bd4b8fe5e775dba762af825b780f72fc4581dffb690a6d38d1217a01405"
+  ],
+  "include/Shiraiwa/Balloon.h": [
+    "patch",
+    "e822d975997637d2113f50c4344830a1ba6b61a02b142c28742afa953b8f5ec8"
+  ],
+  "include/Shiraiwa/Coord3D.h": [
+    "patch",
+    "da9ae064ab956acb091798da4e87cf21e71476b8a9a21acb68319b76fd4cc33a"
+  ],
+  "include/Shiraiwa/Interp.h": [
+    "upstream",
+    "751a51574c70fda809763d0f278530840ece8482ec6567c4ed73e23bd6eb60ed"
+  ],
+  "include/Shiraiwa/JugemHeadItem.h": [
+    "upstream",
+    "ec66a069fdcfae1d8870c4a94bfe561cf4ce023eb2048b126a4bc205cb559fe1"
+  ],
+  "include/Shiraiwa/JugemItem.h": [
+    "upstream",
+    "e356f241b800e8c43dd5110fe19d8286b4448130c50ce8d8157d41fa24e4e8f7"
+  ],
+  "include/Shiraiwa/JugemMain.h": [
+    "patch",
+    "07242a43dde629431f319f02b9f0c58f552e5399a7e0cb152422e1d07432d016"
+  ],
+  "include/Shiraiwa/JugemRodItem.h": [
+    "upstream",
+    "ed5e0246023c8d3f9b10e9dc131f9ed1a55c035ca6bd272c89d29d749a9c7944"
+  ],
+  "include/Shiraiwa/LensFlare.h": [
+    "patch",
+    "0e08e29416281480537869c511db1351a872ffb67db2c3e2b510291c0bb05dac"
+  ],
+  "include/Shiraiwa/Objects/MapObjAntLion.h": [
+    "patch",
+    "2b7a8ad18a7e9c50231315ec0203dfcad8b579a9cdf7e35c8253c8e447db9487"
+  ],
+  "include/Shiraiwa/Objects/MapObjAward.h": [
+    "upstream",
+    "e9f37af89c268d4306a35cc6becbdbaf047085913038c9befc30fabb18545e7d"
+  ],
+  "include/Shiraiwa/Objects/MapObjDemoObj.h": [
+    "upstream",
+    "274fa15bcfd169b188aee61b425ec23b304e34f61a510ea567c4caa80e33e221"
+  ],
+  "include/Shiraiwa/Objects/MapObjHanabi.h": [
+    "patch",
+    "37f6ad8670fdb9c153cf773d8fd0e79395b84fc98c10ec99e5a1f9e84f5c1399"
+  ],
+  "include/Shiraiwa/Objects/MapObjHioNode.h": [
+    "upstream",
+    "d8f0e2ea54b2fac8ef9ca2a17da210470be57855284f794d5fa40196c84cfbc3"
+  ],
+  "include/Shiraiwa/Objects/MapObjIceBlock.h": [
+    "upstream",
+    "82b10be970f51ac3df2361dc3cb715b232a3bd99c22962a951a0f98d9f177492"
+  ],
+  "include/Shiraiwa/Objects/MapObjPool.h": [
+    "patch",
+    "a7a8f67fd8c4c92ca05d3de4d7ea60fb5707bd8de74b3f965dfed745c458d8fd"
+  ],
+  "include/Shiraiwa/Objects/MapObjWanwan.h": [
+    "upstream",
+    "dad732690e901a080113cae25572914b0b575f592c251698e7f77ba5f2680bc7"
+  ],
+  "include/Shiraiwa/SecretScene.h": [
+    "upstream",
+    "470fd831b3ba1483f67c64f3e3372f5295b042c071b50ef2daf0eb8eb9b17c1a"
+  ],
+  "include/Shiraiwa/SiUtil.h": [
+    "upstream",
+    "8a68f064d81fabf0a2b0f82ffc00c6b7a717b1c6bf6c514bd52bb2aafb305964"
+  ],
+  "include/Shiraiwa/TKartThrower.h": [
+    "patch",
+    "6df21363102a08fffd696c7d37a345d8715f1dbbcd85d7361d3b66724e5f8885"
+  ],
+  "include/Shiraiwa/Wipe.h": [
+    "upstream",
+    "61126cf9b291cda1b6a790cff69d585153bc5eb5233dda04f92f5214a33e7bea"
+  ],
+  "include/Shiraiwa/ZCaptureMgr.h": [
+    "patch",
+    "f0cd8f627b91aac3765d30a30d8529f141a0b4e4537e5a846a3ff3e0814123a7"
+  ],
+  "include/Yamamoto/KartAnime.h": [
+    "upstream",
+    "51b15e4224afc6b8cb8463ac028cd8b29714a0a8170f3c3d4c96b1cbbf263b92"
+  ],
+  "include/Yamamoto/KartAnt.h": [
+    "upstream",
+    "0d844b012abee9d8a0cb11d8f1fe23030de76f2055b1ac00bd910e63bac91460"
+  ],
+  "include/Yamamoto/KartAppendix.h": [
+    "upstream",
+    "4220f677a1b356186d52b62bdc7b08a68afb798ec67d55bb2c21f2890ca68d8e"
+  ],
+  "include/Yamamoto/KartCannon.h": [
+    "upstream",
+    "9f5a7880d95731e18640b31892d439a26915222372789da86fc121e586a1cfcf"
+  ],
+  "include/Yamamoto/KartCheck.h": [
+    "upstream",
+    "884fda044098be9befafbe8ec9595fada9f2ea19c1dcc7aaa926fcd7ebd7fac9"
+  ],
+  "include/Yamamoto/KartCrash.h": [
+    "upstream",
+    "e2ecc58ae5e0fdb49bab839c58e03c029f5289e80547358f03782112cfbc40c0"
+  ],
+  "include/Yamamoto/KartDamage.h": [
+    "patch",
+    "4efe3573dc65d5aec0c5b72df810ae34c581899e00a98c2a26f3f3ef3eed48bd"
+  ],
+  "include/Yamamoto/KartDemoCam.h": [
+    "patch",
+    "bea1329661fd4d57a779269ec4060c5b582c2f49287a51f22534286011f1f164"
+  ],
+  "include/Yamamoto/KartDisp.h": [
+    "upstream",
+    "33b6208092a5e9ca8d6ab3b1915ecce0548a5301c58bbf118f220a38978beb90"
+  ],
+  "include/Yamamoto/KartDossin.h": [
+    "upstream",
+    "072cc373fd7c5984234e823d371b567ba556fc50a05d85ee64e51c4f6f514b06"
+  ],
+  "include/Yamamoto/KartGame.h": [
+    "patch",
+    "82efb888f1c1e3e275846b513d607981428c8a6ec67ac7d92230bcfeab992d9d"
+  ],
+  "include/Yamamoto/KartHandle.h": [
+    "upstream",
+    "14b97468fda490adeeaff7d367dc16e62d5f4618ec6d3f00be3e70a34d70c4bc"
+  ],
+  "include/Yamamoto/KartItem.h": [
+    "patch",
+    "133a3f75a670592ad010d0bb51efeb3b41ede98dc88aec1f3947a3c20503a553"
+  ],
+  "include/Yamamoto/KartMat.h": [
+    "upstream",
+    "fb6cbfa8f5435261ffffe2ec74bef1ff9f2890429c41c5d944aed05e081e2312"
+  ],
+  "include/Yamamoto/KartMath.h": [
+    "upstream",
+    "6d12ce307d82ab45cfbc0fe4a1f211edf6d6f8444ace7963b5e3331fbec0e79e"
+  ],
+  "include/Yamamoto/KartPerCam.h": [
+    "upstream",
+    "521aa67f9335c1dabb143ad60fd4b4cf94b8a7c8a4f08afbef4dcb74d5487f43"
+  ],
+  "include/Yamamoto/KartPipe.h": [
+    "upstream",
+    "f49b966c6845c72ea6bfbbc8949a4e03240547d105ef98ac27cfc7101eeaebcc"
+  ],
+  "include/Yamamoto/KartRescue.h": [
+    "patch",
+    "a9270843b4aa87e571efec8af910f934dd81ecf4e5c7aeed55bdb0b3097ed18d"
+  ],
+  "include/Yamamoto/KartScene.h": [
+    "upstream",
+    "d70c66f16d16ce674fa0ec1395cd67fe6afb7bd73232903045bb03eb37ef328b"
+  ],
+  "include/Yamamoto/KartSound.h": [
+    "upstream",
+    "bd251d6e559852b3200bb39665663f86e4ef610b979e743e01e5283dd9eaeed1"
+  ],
+  "include/Yamamoto/KartStar.h": [
+    "upstream",
+    "90b1d3c58737d3a4f659b0c75ad2688a4c3bcc875d8116d789ae2ef3cdda416a"
+  ],
+  "include/Yamamoto/KartStrat.h": [
+    "upstream",
+    "bb6caa2f50d3a1ef720d39c1e786b2d0979478ba44a6423b32ddcf8f60d678da"
+  ],
+  "include/Yamamoto/KartTarget.h": [
+    "upstream",
+    "189f0cae564a633a2416c84e09da83fef3aaa68a68b95d632fa05c4768e215c2"
+  ],
+  "include/Yamamoto/KartThunder.h": [
+    "upstream",
+    "602e7beea7446bfb1690cb710594fcaf5d36b6aa2af8d2a3cd0992b37a08de0e"
+  ],
+  "include/Yamamoto/KartTire.h": [
+    "upstream",
+    "afa806b17798eadab75214a9085b296d0bd06c5e000a0c1e9829d1d545023933"
+  ],
+  "include/Yamamoto/KartTumble.h": [
+    "upstream",
+    "b162e2dd462c81d5ec4ffdf20963c47fcc6917ecc6ce21e588cf6fb225990b8d"
+  ],
+  "include/Yamamoto/KartVec.h": [
+    "upstream",
+    "f81d8fc8c4528b51edf48353f4aa3a3b9291b330f765def51e6786963a8038be"
+  ],
+  "include/Yamamoto/kartBody.h": [
+    "upstream",
+    "959b12c477df3ee9a50481d522e7687e1bf0d2556d36c62e4294d7374b485e35"
+  ],
+  "include/Yamamoto/kartCamera.h": [
+    "upstream",
+    "0d85d4ee77090c88099d361f3a1d34e95f17cb5918244dd2a3ff8b23428f37ee"
+  ],
+  "include/Yamamoto/kartCtrl.h": [
+    "upstream",
+    "c1be4952075c4b67b529cd798444579d7d8c9474579354c5f3f2943e9234781d"
+  ],
+  "include/Yamamoto/kartLine.h": [
+    "upstream",
+    "efd2cde2c97aed73d40fed50bed80605a6dc8b3e9dce34001d1f36ed54ddd4ff"
+  ],
+  "include/Yamamoto/kartPad.h": [
+    "upstream",
+    "218b6fe56917a99f59b51f5ca9df2e3f3af86f3f0de534fba409a5968c9c25f9"
+  ],
+  "include/Yamamoto/kartParams.h": [
+    "upstream",
+    "166e968e1f859c5ab3c9bb03af4d5cfb4d132ef7fe452c54986145f8d49dfa90"
+  ],
+  "include/Yamamoto/kartSus.h": [
+    "patch",
+    "bd097435faea0abd8e115f050a7cd87a40c896ab4b578bcdc5cfb86a7c7d6799"
+  ],
+  "include/copy_format.h": [
+    "port",
+    "26a2982a0a07ef5171cf0e23ab580d10dc151df8758e0fd1323e27b924842b83"
+  ],
+  "include/decoder.inc": [
+    "port",
+    "997a08ff9f2368be2bc386857d192642d1c0804eb3bb3258a92be3167aef4672"
+  ],
+  "include/direct.h": [
+    "port",
+    "e0cbd57b8515618acfefb19298a14f32f1ec70463c90322f55f1649ef2d93598"
+  ],
+  "include/dolphin/CARDPriv.h": [
+    "upstream",
+    "750d5c9cdb7ca21eed01e7ad1940b962ccb1b5581786a5a17f45bcbc3e275428"
+  ],
+  "include/dolphin/DVDPriv.h": [
+    "upstream",
+    "36681a30fbe720640254b3fe3ab83f9469468f54f0a993e81446b0358f117ee4"
+  ],
+  "include/dolphin/OSRtcPriv.h": [
+    "upstream",
+    "b54edcf7abc1d93d7ef753a282505e94730ba75df6b3e086d7c1c3050b45e618"
+  ],
+  "include/dolphin/ai.h": [
+    "upstream",
+    "9932ad64cbe35bbb838725ece01e8fa6e88c0b3c7bb9e24aecbee37af532b4fa"
+  ],
+  "include/dolphin/ar/ar.h": [
+    "upstream",
+    "f22e0f3ecba5fde73985e459d4b04cbc72743337c808e0a28861c80a7e5b8ec0"
+  ],
+  "include/dolphin/ar/arq.h": [
+    "upstream",
+    "182e002c454fe70da2e3e819211de8b01a49e7c2e3ac443c908b127650635f98"
+  ],
+  "include/dolphin/base.h": [
+    "upstream",
+    "671c8f57e363471c5d2910090aea1927d6d56582dd2e78a94d4ac33bb4b7dc4c"
+  ],
+  "include/dolphin/base/PPCArch.h": [
+    "upstream",
+    "877d5b07bdaf8bb3ebdcc7b628707a62623eafa04321799356c3ad1ca039d0dc"
+  ],
+  "include/dolphin/card.h": [
+    "upstream",
+    "1859d8f336954109332cf500072390dfbf6daaf042c01714d0389c888c3f33c9"
+  ],
+  "include/dolphin/db.h": [
+    "upstream",
+    "4c37d3b20ac5fc74f4f65854e45ccdae5b4f6f47fcb9f82c8b1cb504e03a95d2"
+  ],
+  "include/dolphin/dsp.h": [
+    "upstream",
+    "9d0cd4e0a09f2bea07e103dbf99af49b8de306497cf0da4ce1f1dd61f2d66b22"
+  ],
+  "include/dolphin/dvd.h": [
+    "upstream",
+    "84ae4ef6a0fa814c4599250f22bf3e22ec0f5241df267ab911b3f34d3a9603a6"
+  ],
+  "include/dolphin/dvd/dvd.h": [
+    "upstream",
+    "d1d5485b385aa0b5eec51934ead4d249796a9cc2cbca2d65a3a1040d11fa5f6d"
+  ],
+  "include/dolphin/dvd/dvdfs.h": [
+    "upstream",
+    "5eef7dd02979cc101ce2372d12e468f0b3c802e0b1027bd969e3dc5a902392d3"
+  ],
+  "include/dolphin/dvd/dvdlow.h": [
+    "upstream",
+    "3051d26dd095f390104dbd5e9df721813517f9ec51363af04a46f90e0b92c1f4"
+  ],
+  "include/dolphin/dvd/dvdqueue.h": [
+    "upstream",
+    "4b5f398c529736b49e8e5189ffa7873dd84edbb3648fb7c1069a8d2b4f4f2294"
+  ],
+  "include/dolphin/eth/eth.h": [
+    "upstream",
+    "ee8716a6fa8efef244ebfa1c801107140e6020f803ca4aaa5932eb64da3e4493"
+  ],
+  "include/dolphin/eth/hashfunc.c": [
+    "upstream",
+    "bed91dba03aa9eaf1d3944e42374f4a77234fac01941cdabc2aac9d3ee47c4fa"
+  ],
+  "include/dolphin/exi.h": [
+    "upstream",
+    "8ae56a9f52faec414a5ef72e62930d5be712102f728b10eab554c243d4fef3f3"
+  ],
+  "include/dolphin/gd.h": [
+    "upstream",
+    "4b2367ed04b42fcc945c47240e912648424c9c8fd0aaa2b8e31bf943c3ed8800"
+  ],
+  "include/dolphin/gx.h": [
+    "upstream",
+    "532f37ac0d10b7d7db6499f1e061a63ee7697d548c5024454ae818f4d126371c"
+  ],
+  "include/dolphin/gx/GXBump.h": [
+    "upstream",
+    "d0adfded70145bf221be2d9a6f4064a2c24610eb0fd17a2eadf803adb51c341a"
+  ],
+  "include/dolphin/gx/GXCommandList.h": [
+    "upstream",
+    "c83dd4be20875e2e4f2558969ee3a9436467ee9fca91e8c635dc58a330a00ea4"
+  ],
+  "include/dolphin/gx/GXCull.h": [
+    "upstream",
+    "457b9305aa62e40ebd980132b43be313da91022b73ff69206706874b9cc120e7"
+  ],
+  "include/dolphin/gx/GXDispList.h": [
+    "upstream",
+    "0ee3285fc21b2971cb520654ed2dd05b995c4aab645bfdc1cfb15ade6fc76fa3"
+  ],
+  "include/dolphin/gx/GXDraw.h": [
+    "upstream",
+    "d2dae5d80ae8b99b90bceff11cfecad1219618d00645ef09c474a69473eb5421"
+  ],
+  "include/dolphin/gx/GXEnum.h": [
+    "upstream",
+    "306e2984484220062c7c8ca22be0624a7b381093b415c08b70fd911810422e0e"
+  ],
+  "include/dolphin/gx/GXFifo.h": [
+    "upstream",
+    "5e55d24dde087f333df1ed4554578f0c87b1e7d9e173a9fb94f91fdb48eacec1"
+  ],
+  "include/dolphin/gx/GXFrameBuffer.h": [
+    "upstream",
+    "d5bd8772a78a8c2e225c5b4688ef07da0b6c665102dc52bd17c781873eff4400"
+  ],
+  "include/dolphin/gx/GXGeometry.h": [
+    "upstream",
+    "35e7425fe1a0c8a386b456ad9d1903fe46633ced628362b8f1624586f3dec0cc"
+  ],
+  "include/dolphin/gx/GXGet.h": [
+    "upstream",
+    "f30b4fd6ba87601e35d1dc3b59978e1367e7197c24fe3f518476fb05c0044411"
+  ],
+  "include/dolphin/gx/GXLighting.h": [
+    "upstream",
+    "1288adb4cf209cb2c76977b0783c7a669f78fe89650c0cb6dd4039891b21a152"
+  ],
+  "include/dolphin/gx/GXManage.h": [
+    "upstream",
+    "0cb64a2517a84e2aed66a35ade14dbeaed359161a99d7b090ce14401da6215a7"
+  ],
+  "include/dolphin/gx/GXMisc.h": [
+    "upstream",
+    "27012d234eca9c20607b185333c707d92d9b54c91755721f4b67a669d3b3c4e7"
+  ],
+  "include/dolphin/gx/GXPerf.h": [
+    "upstream",
+    "2bf412362855903df5f503c0016ce40507249cae1d5c9460e5b43d32fd015d28"
+  ],
+  "include/dolphin/gx/GXPixel.h": [
+    "upstream",
+    "e3dd8c99728d77119a8c648f07758375eea4e49ae68848aadad5e4f4fc80f341"
+  ],
+  "include/dolphin/gx/GXPriv.h": [
+    "upstream",
+    "98bde842dab1cfbc941292cce2586c3a4fe8ff62144572eafa38ef912d9ece25"
+  ],
+  "include/dolphin/gx/GXStruct.h": [
+    "upstream",
+    "5735b0ec595bc2ef65d63302d644e66283b293feb86bb1945931de11d1e5c216"
+  ],
+  "include/dolphin/gx/GXTev.h": [
+    "upstream",
+    "199812c323053f5a1edaa49ff2816b1439e4b027257bf0b943cfd66d639106ba"
+  ],
+  "include/dolphin/gx/GXTexture.h": [
+    "upstream",
+    "ce382998a67d56faef7f9173f4c584b8b48a5314fdfd42fa6b4b7629af5bb398"
+  ],
+  "include/dolphin/gx/GXTransform.h": [
+    "upstream",
+    "6c62a958ba68e6c8e5b97839b64550a04b7e6734fff4476a58175b0f13ed03ec"
+  ],
+  "include/dolphin/gx/GXVert.h": [
+    "patch",
+    "0087146e1644e28da5633e055e870a285e1853491ba05ae426ee67da02982b37"
+  ],
+  "include/dolphin/hio.h": [
+    "upstream",
+    "e2ea451c1d67fbac88e1f9616cbb8c40470150f509eab7dedae49c5d1844187c"
+  ],
+  "include/dolphin/hw_regs.h": [
+    "upstream",
+    "2f92c3d4ee9321531e12bd8159aafad3f47accd927119444b1b3baab35e87a19"
+  ],
+  "include/dolphin/ip/ip.h": [
+    "upstream",
+    "f49d83c28e326b38553842714af58460a4aacb113c70809653dbd85750907685"
+  ],
+  "include/dolphin/lg.h": [
+    "upstream",
+    "e4b2dd45c49278f893a9d8e211d2846ae310d1d175158f45c327035b57215d58"
+  ],
+  "include/dolphin/md5.h": [
+    "upstream",
+    "e550087c26b2bc319fde5ad67acbd8986fcaf94b2a721f4d3d067ae612d13c01"
+  ],
+  "include/dolphin/mtx.h": [
+    "upstream",
+    "fdb223636acd55d40dd9527e647973c4c7c2b1cc94893566cb415f55077917d4"
+  ],
+  "include/dolphin/os.h": [
+    "patch",
+    "2566621ac30b5848dbe71791d9920b1ae7c7ed1ee7132a0a13ba6c88655aa8f1"
+  ],
+  "include/dolphin/os/OSAlarm.h": [
+    "upstream",
+    "d349c18a1996d115d84c80568dadba480bc8bbd3cbef3b77897f1cb7673d2fb9"
+  ],
+  "include/dolphin/os/OSAlloc.h": [
+    "upstream",
+    "c214c748080a3c1defa844ed36458618285e86752e1083bb25d49ec70145dde5"
+  ],
+  "include/dolphin/os/OSArena.h": [
+    "upstream",
+    "99ee361d98dcb6ccaf79b427dcfd303b2dae71b79452c0f3ca280eefdb108255"
+  ],
+  "include/dolphin/os/OSBootInfo.h": [
+    "upstream",
+    "88275ea4eda9fe4481c4f3b6c2d87e9afd750808c00bfff5c204a4e183c27d57"
+  ],
+  "include/dolphin/os/OSCache.h": [
+    "upstream",
+    "86cc2eb609970e97342bb3e84ec0ae490a456148b47afdf82c3f2a4f3bd5f59b"
+  ],
+  "include/dolphin/os/OSContext.h": [
+    "upstream",
+    "2c9edc28d1731e2b586eda371401edd2a5d4bf98f9e40d6f7b129c117c70450e"
+  ],
+  "include/dolphin/os/OSError.h": [
+    "upstream",
+    "cf6a92e847df85545b13faa5c9363d48ebdb29222d30c46d3a4026de5757e4f8"
+  ],
+  "include/dolphin/os/OSException.h": [
+    "upstream",
+    "f913d86128d3841366a8b96d2ffda71ae8103f5c5a70904f9543412b1f867ff1"
+  ],
+  "include/dolphin/os/OSExpansion.h": [
+    "upstream",
+    "2e346517200bec46d1222006bc30188ff4ec9c5cdbd2dfcf4c2077bee25ed639"
+  ],
+  "include/dolphin/os/OSFastCast.h": [
+    "patch",
+    "65036c4a1fe17b0112b47c52569421ce4f94efba5337e27870359a8a9ff31bb2"
+  ],
+  "include/dolphin/os/OSFont.h": [
+    "upstream",
+    "640bd1d12338d58fea579159cf43ffd1fc7d8c26699cab113a62bf377695ba21"
+  ],
+  "include/dolphin/os/OSFst.h": [
+    "upstream",
+    "40d3824718739ecb13711c4de4aa653d2444fe470d9c098ee6a35bedb8734799"
+  ],
+  "include/dolphin/os/OSInterrupt.h": [
+    "upstream",
+    "af06a289f76c77b03a830ac0044573fa028f8005f6a89d46445f7dff636b149a"
+  ],
+  "include/dolphin/os/OSMemory.h": [
+    "upstream",
+    "87d50559b4716067fc02c34e4007364bb0a781db069886f433caacff1bee0621"
+  ],
+  "include/dolphin/os/OSMessage.h": [
+    "upstream",
+    "e6734589b4eac70beb2c2771da52fbf87e28b5d77e130f1eda3c6315688ee34c"
+  ],
+  "include/dolphin/os/OSModule.h": [
+    "upstream",
+    "bfc191e92d240445f7100a919dcb0c80fa0184837aa8ef77af93bc494c0f9e8b"
+  ],
+  "include/dolphin/os/OSMutex.h": [
+    "upstream",
+    "701c8e15683b9177fe7b14603d088bebcdce283a153a901401a39816d8a62ba2"
+  ],
+  "include/dolphin/os/OSPriv.h": [
+    "upstream",
+    "109f8d4730e4b0d65020280f192530f1a8b21ad073d6c6d30cee336f748a65e5"
+  ],
+  "include/dolphin/os/OSReset.h": [
+    "upstream",
+    "df32dab8d7129eecf99e351f7c4d3046957b19b2e0ec55367823f59b944a2221"
+  ],
+  "include/dolphin/os/OSResetSW.h": [
+    "upstream",
+    "547e02dba42ca51e3238288c59aacfc82dcff2d0b49ed2981526cdf2b9ebc45f"
+  ],
+  "include/dolphin/os/OSSerial.h": [
+    "upstream",
+    "534c3d6ebc8d61ce216871ef4c44a82dc1470210b04bc84b60ba3c5192991749"
+  ],
+  "include/dolphin/os/OSThread.h": [
+    "upstream",
+    "fd5ddd290506778919a4d7cd4707c9d933d20173e191d8273ce7e1ee0290c3cc"
+  ],
+  "include/dolphin/os/OSTime.h": [
+    "upstream",
+    "cce6d7e9d0b118ee3a0383fedede70cf65207de8044a8f4d14d5e52095069b41"
+  ],
+  "include/dolphin/os/init/__start.h": [
+    "upstream",
+    "e4a4ab3e2c079c979493ef3780f098d8fee5357c048d773f2114c12148fd4806"
+  ],
+  "include/dolphin/pad.h": [
+    "upstream",
+    "1005e851c131f716283ef614846b561cb6ef0758d3518a9138aa0f9e9fb45df3"
+  ],
+  "include/dolphin/sipriv.h": [
+    "upstream",
+    "534c18cf4ef09df7b71ea5f04c3c631485723b9081654fce05361e7de6b90bb9"
+  ],
+  "include/dolphin/tcp/tcp.h": [
+    "upstream",
+    "9cdbfc680bac3e78d199fa3fc736f8c2d4557cde96379aa70bcd86326f232cbe"
+  ],
+  "include/dolphin/thp.h": [
+    "upstream",
+    "d068e0e3d87d5e53e2ce4b77591f1208fd8df84a2c883ca9b418f05ffdf9db50"
+  ],
+  "include/dolphin/types.h": [
+    "upstream",
+    "161b62e3daabb5ed7fd0324135aaaf673c6b777a3ce1afa26eb54dba85d6cd5b"
+  ],
+  "include/dolphin/vi.h": [
+    "patch",
+    "9acc1c4a37c55071c854b7582e328cc36ef4c4f202092355f4134fefdbd1e26c"
+  ],
+  "include/flare_state.h": [
+    "port",
+    "559d188355a292d8aa44589d4fa8ff617b3459e1e90c526e03fa703353279f35"
+  ],
+  "include/kartEnums.h": [
+    "upstream",
+    "b500fcf8c931d29467bce123b3491ba4c5ca92e262a14e3b76eaf3af1674f2fc"
+  ],
+  "include/kartLocale.h": [
+    "upstream",
+    "66e1782590bb75c1f0548babda11b9a14c3e2e01d604596dfa261b25ad6b76a2"
+  ],
+  "include/macros.h": [
+    "patch",
+    "b253b4ec2183206389e6cc53fdeed1ebb52eb5d13c35efcfcbbd8247ce3bd33a"
+  ],
+  "include/material.h": [
+    "port",
+    "9c148acc16ba6c47b508779f59b19e8889d6d1540115493305d756b3fbc4c5a9"
+  ],
+  "include/mathHelper.h": [
+    "upstream",
+    "04729daf378f52a540485ae71808389569a29fb76314b9b6724b780a695faeee"
+  ],
+  "include/mesh.h": [
+    "port",
+    "1180296a4838dff291f279ea2b8fda596ab06a80c54e8c3ebb41751efc2f628e"
+  ],
+  "include/mkdd_texture_tiles.h": [
+    "port",
+    "4608b60ecd3040aba8b870da4f2062c3f0c901d7097f067715c7b88ddf28c251"
+  ],
+  "include/model_asset.h": [
+    "port",
+    "6446c9b740d2f442e414dcbafc402821e508f0f4e2e137ee986f1e2f2b43c487"
+  ],
+  "include/pal_ast.h": [
+    "port",
+    "af86ec2f60baba3dcbd6344dd9307196b0001920d7bae2c4c964658cac30eaa6"
+  ],
+  "include/position_projection77.h": [
+    "port",
+    "cd0148ecbb3c33be0551a56cdd81ad3ec0e35215015de43c258f46c40f15aa5a"
+  ],
+  "include/raster.h": [
+    "port",
+    "4d71d3df51a5da6cc80168ef3de58e65603fbe984db3da6ff8fbe1965181fd79"
+  ],
+  "include/skeleton.h": [
+    "port",
+    "08239d8ed8e070389d289875a65cb3a93515093bd1c22539c6b4a8ed8030b68f"
+  ],
+  "include/std/bitset.h": [
+    "upstream",
+    "b1991a1d256a4b7ce7829f833f7a3a5ab2f7552b394e52a2a3fbf5e805d42a51"
+  ],
+  "include/std/math.h": [
+    "upstream",
+    "d3eb5067659cff2042f79a9bad49d7ba545c3cbfd4d0fe001e43fa8b70293285"
+  ],
+  "include/teststring.h": [
+    "port",
+    "f0dc884c7d72fdf7904a18e05d256a1cd6da8654b261f58e1b2e2f2a29b5fe26"
+  ],
+  "include/texture.h": [
+    "port",
+    "7d0d224a90ea77ecee0ad5f274274b4ffd3c558c2401e672fd8c34649b1424da"
+  ],
+  "include/texture_srt.h": [
+    "port",
+    "a404184e7e50cd51566fb71ead0c2a57a5f2b0690fbf9817afaacabcb325cd74"
+  ],
+  "include/traffic_project.h": [
+    "port",
+    "12dfa81a2f959a85dd634c3eea1c61f1cb8e2c4ce946cb34a82b0c009c0f6851"
+  ],
+  "include/types.h": [
+    "upstream",
+    "1ec1667f27998c724d9fc93c3a9e20f657936495bfd6c841d9a7b75424e617aa"
+  ],
+  "libs/JSystem/J2DGraph/J2DAnimation.cpp": [
+    "upstream",
+    "7cee4728ac6eea68fbc13e40c28fee556da53c0ea7a85ce5b5e20ca7093b6bb4"
+  ],
+  "libs/JSystem/J2DGraph/J2DAnmLoader.cpp": [
+    "patch",
+    "0fd5b81f1160607009000b65269c4982d20df0b7bef1cdd0d57a2e5cbd6e1eb5"
+  ],
+  "libs/JSystem/J2DGraph/J2DBloSaver.cpp": [
+    "upstream",
+    "1d5158a36668a47671f26ca048fe47348c604e97fbeb9826fc7bdfb5b3d05cb6"
+  ],
+  "libs/JSystem/J2DGraph/J2DGrafContext.cpp": [
+    "upstream",
+    "9e0cc17838e373937535c6f546bce8cf267b68fa0f3bb9ae25f0349b43bc36a4"
+  ],
+  "libs/JSystem/J2DGraph/J2DManage.cpp": [
+    "upstream",
+    "f8b6b4d6bf50f8fb7cce0e2ded4e6eb97638c7636ce46b7ab77f9e627f6eead9"
+  ],
+  "libs/JSystem/J2DGraph/J2DMatBlock.cpp": [
+    "upstream",
+    "39080233586f826a0cbc75b7f6d592f69f8e6425c18d6ab3d1f986142dc7165c"
+  ],
+  "libs/JSystem/J2DGraph/J2DMaterial.cpp": [
+    "upstream",
+    "a1cb6adc2ad9a7dbe0e58210ea594f91e63dc51cde09370121a91e8ceb86055b"
+  ],
+  "libs/JSystem/J2DGraph/J2DMaterialFactory.cpp": [
+    "upstream",
+    "90eaaeceed1c0ff1df66427339093f18a3d0eee1cc588c64396bb2fda0212037"
+  ],
+  "libs/JSystem/J2DGraph/J2DOrthoGraph.cpp": [
+    "upstream",
+    "d607e7141bf7f4a78ce2c57acce7b3992e5e50527bff92da1df3c75cc623293f"
+  ],
+  "libs/JSystem/J2DGraph/J2DPane.cpp": [
+    "patch",
+    "9be7aa6f17ddfbf575339b8c7cbccee34b3b1c8fb6d61db9482ec953d0a151e1"
+  ],
+  "libs/JSystem/J2DGraph/J2DPerspGraph.cpp": [
+    "upstream",
+    "ea3befa5a683cd8a5b22747d9850bff2e61083db16062a6a1e1e3270eba56d8d"
+  ],
+  "libs/JSystem/J2DGraph/J2DPicture.cpp": [
+    "patch",
+    "58b2b1ba28e621b8b67a7b47637e6beebf39b66ce9038ace67c225c1f1304e85"
+  ],
+  "libs/JSystem/J2DGraph/J2DPictureEx.cpp": [
+    "patch",
+    "7ca26c36d9026b905985516725d8dd4ff52f6a91495923edb48c7bb0f6707c5e"
+  ],
+  "libs/JSystem/J2DGraph/J2DPrint.cpp": [
+    "patch",
+    "0dd942875e457778075fdfc2b1898932af6e1429043d040b53a6828919189865"
+  ],
+  "libs/JSystem/J2DGraph/J2DScreen.cpp": [
+    "patch",
+    "5a5dec6c8d87c6bb54c3a626ffd524bca06951f235c89469e96803880fbfbb58"
+  ],
+  "libs/JSystem/J2DGraph/J2DTevs.cpp": [
+    "upstream",
+    "3b5979132afc1cd5932d2845fc14b7c083fd11a2ee03638faf3aefee0d02624a"
+  ],
+  "libs/JSystem/J2DGraph/J2DTextBox.cpp": [
+    "upstream",
+    "f817f50ee0b4d948e999e6d4a785fb2330e5801685f94b4f446cd22f9a8e9046"
+  ],
+  "libs/JSystem/J2DGraph/J2DTextBoxEx.cpp": [
+    "patch",
+    "97b3b4fabdc22a688e97be23ac8760f74cda49f6217d5a9eeeb4149a6a0fc1a6"
+  ],
+  "libs/JSystem/J2DGraph/J2DWindow.cpp": [
+    "upstream",
+    "a0f45da45f3a32365b004a1e7b04447d9f5b19adfa5aa92193174365b011bb8c"
+  ],
+  "libs/JSystem/J2DGraph/J2DWindowEx.cpp": [
+    "upstream",
+    "c5fcfa9a39312d038be914227c9a3268fd14c161e4c93724c229ad69453cd99a"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DAnimation.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DCluster.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DJoint.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DJointTree.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DMaterialAnm.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DMaterialAttach.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DModel.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DModelData.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DMtxBuffer.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DShapeTable.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphAnimator/J3DSkinDeform.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DDrawBuffer.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DGD.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DMatBlock.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DMaterial.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DPacket.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DShape.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DShapeDraw.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DShapeMtx.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DStruct.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DSys.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DTevs.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DTexture.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DTransform.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphBase/J3DVertex.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DAnmLoader.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DBinaryFormat.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DClusterLoader.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DJointFactory.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DMaterialFactory.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DMaterialFactory_v21.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DModelLoader.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DModelLoaderCalcSize.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DModelSaver.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3D/GraphLoader/J3DShapeFactory.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3DU/J3DUClipper.cpp": [
+    "patch",
+    "7c5ea336c5de5ac841d065b7003269f27bd49584e9bc1cec5afc758499ad9192"
+  ],
+  "libs/JSystem/J3DU/J3DUDL.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3DU/J3DUMotion.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/J3DU/J3DUPerf.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/JAudio/Interface/JAIAudible.cpp": [
+    "upstream",
+    "a458aedf08e53a5d9ead86efde9a723de793ad5ee58549890a6d1ecbcbce2b70"
+  ],
+  "libs/JSystem/JAudio/Interface/JAIAudience.cpp": [
+    "patch",
+    "511d188dac51d6bbf03a487bf732abb9c3504014ac69cd378af2264ae38324c0"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISe.cpp": [
+    "patch",
+    "c8ac2110a18f49c4ffcae142304a12ad27c326e7b5a475f901feaa4d1a66e118"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISeMgr.cpp": [
+    "patch",
+    "d32d5aba93ba7c8142e8e9526fd72b67ad5a89af16fbfbd2313c6534b2463e3d"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISeq.cpp": [
+    "upstream",
+    "b5856468145f2f50e683595f3813ed76cf72c597e75220053407cba2d255bb2f"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISeqDataMgr.cpp": [
+    "upstream",
+    "2ae463dcc633446538d5c3d911d921f766a6d42061ac2d14a5670e9063ef22f3"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISeqMgr.cpp": [
+    "upstream",
+    "61a3f59514d8f7ace59d03b16184f0fe69b7e97336a5296c4e6350a1659b9ccb"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISound.cpp": [
+    "upstream",
+    "52ebd13ed728ea485e0af41d8150f65493b29cc0996ffe75bde00ce7b446c102"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISoundChild.cpp": [
+    "upstream",
+    "ed1f4e326fd0a36af0a8c6935b600d1012ca0d8e1a882d5d6eee2cc11264598a"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISoundHandles.cpp": [
+    "upstream",
+    "17705ae34ce185f99705beb2a0cdaa1d64aa4d48db6bd24fadb437f1ca7b2dac"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISoundInfo.cpp": [
+    "upstream",
+    "f82fff063ef54197d7e922264f6cdde439f91491e86235edc20cf1b92043a527"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISoundParams.cpp": [
+    "upstream",
+    "a9f41e69ce53649e02f7831f1b7001d39e461688cdab16dc4108d61052d3e6be"
+  ],
+  "libs/JSystem/JAudio/Interface/JAISoundStarter.cpp": [
+    "upstream",
+    "fb93e77b8c219a2d77b646b0b532e46d3160ff370b19f76f25ad5cfd056b5bed"
+  ],
+  "libs/JSystem/JAudio/Interface/JAIStream.cpp": [
+    "patch",
+    "0faa8d920a8a7bd16a5a72dcae92c045c86d1a043ebc634c0f0cc5a94b91efde"
+  ],
+  "libs/JSystem/JAudio/Interface/JAIStreamDataMgr.cpp": [
+    "upstream",
+    "8119a89525b46d42d1b7101962ffa76f839e2df5fe03c1b223c3597f94372ec2"
+  ],
+  "libs/JSystem/JAudio/Interface/JAIStreamMgr.cpp": [
+    "upstream",
+    "4d251c19cfa9ee12f841123e796e19ed5ee02ae8400006ae9fffd553d387179e"
+  ],
+  "libs/JSystem/JAudio/System/JASAiCtrl.cpp": [
+    "upstream",
+    "f4d9fdeba524bc7cc2251a8d6b1ced88e48e6d9961a4c8f38f3324b092a94b94"
+  ],
+  "libs/JSystem/JAudio/System/JASAramStream.cpp": [
+    "upstream",
+    "2aea3a70fefd7627c72d1ea87460add0c1c9050457af1b615eb46804a608fea0"
+  ],
+  "libs/JSystem/JAudio/System/JASAudioReseter.cpp": [
+    "upstream",
+    "40ea2d6800477da58d2e9f72d58cfc37d05612a02ab37090bd6417a9536c1443"
+  ],
+  "libs/JSystem/JAudio/System/JASAudioThread.cpp": [
+    "upstream",
+    "468c67b1dfaac40b736d57acdcee8ed807343e719b2f31cc0927f3a496498d99"
+  ],
+  "libs/JSystem/JAudio/System/JASBNKParser.cpp": [
+    "upstream",
+    "0b9958b11ed7828e9e2dd766e38e504409b3b5b050352bddb522fd1919a16bc9"
+  ],
+  "libs/JSystem/JAudio/System/JASBank.cpp": [
+    "upstream",
+    "641765eb86360f263b82a1540d54488453571136f98b546a3bb640cd7a9e9f2e"
+  ],
+  "libs/JSystem/JAudio/System/JASBasicBank.cpp": [
+    "upstream",
+    "a81b759b92e86b923c70f8d53efaad9a7cff58e9faae66435a38c519682d3665"
+  ],
+  "libs/JSystem/JAudio/System/JASBasicInst.cpp": [
+    "upstream",
+    "64808e054f26266ba4ebbc3428c7272a2e416ec70bb6afa4a897a7392bec8626"
+  ],
+  "libs/JSystem/JAudio/System/JASBasicWaveBank.cpp": [
+    "upstream",
+    "94ecb603fe5735458f63dad65b2e9dac1a72114af853e5ea55fd8b5d318adb18"
+  ],
+  "libs/JSystem/JAudio/System/JASCalc.cpp": [
+    "patch",
+    "f9ec826f536cb2c5118741396ff85ed5bebe40624d3b1a09b08a56cd75241fb0"
+  ],
+  "libs/JSystem/JAudio/System/JASCallback.cpp": [
+    "upstream",
+    "899bf108105e75bbd9888a66baef4e5557397bc50e950f28a248b6d85db13fef"
+  ],
+  "libs/JSystem/JAudio/System/JASChannel.cpp": [
+    "patch",
+    "3989034bc8115bd5dd1e1e6cd3fba37168b3eb8ed545106e4077f29c18d1a3a7"
+  ],
+  "libs/JSystem/JAudio/System/JASCmdStack.cpp": [
+    "upstream",
+    "0f030fc52ea2304333edca39d6aa1ef9d10b0341b4d731f1626894d8d66a9e08"
+  ],
+  "libs/JSystem/JAudio/System/JASDSPChannel.cpp": [
+    "upstream",
+    "81a548eeb0bd06a6509dfd4bf91a919025364eeebc249e92f70837f64ef8afc0"
+  ],
+  "libs/JSystem/JAudio/System/JASDSPInterface.cpp": [
+    "patch",
+    "429bc2ea2184dfc80ebc4b3b24626384a905bb4ca37ea7432008c3c84dca692d"
+  ],
+  "libs/JSystem/JAudio/System/JASDriverIF.cpp": [
+    "upstream",
+    "2040370bd0072dd3c348c991731035b3216844f5d5e561fc10948d1dbce28ce8"
+  ],
+  "libs/JSystem/JAudio/System/JASDrumSet.cpp": [
+    "upstream",
+    "3bc896f178ceefd155397cab241603ae274aa43c2719e93bf7bb8cb99323e8e0"
+  ],
+  "libs/JSystem/JAudio/System/JASDvdThread.cpp": [
+    "upstream",
+    "8465c2983f0dc0dbfed519eab260278ab3f48b1a1ab897fbc9f4e05ca56aab71"
+  ],
+  "libs/JSystem/JAudio/System/JASHeapCtrl.cpp": [
+    "patch",
+    "acabbe59beb70e9e27f38f5437f2463af1a8ac07af6db3025f2a46b2e1a4f421"
+  ],
+  "libs/JSystem/JAudio/System/JASInstRand.cpp": [
+    "upstream",
+    "7e972f4452a9a1253de7caff3bf9771fa53bc7f9350c5a67d48c20d8887359ab"
+  ],
+  "libs/JSystem/JAudio/System/JASInstSense.cpp": [
+    "upstream",
+    "a0b184607dd5088f3fc531e41e13108664ee945acaaaa0dea3029e36054e05c6"
+  ],
+  "libs/JSystem/JAudio/System/JASLfo.cpp": [
+    "upstream",
+    "d0248c586c8c4590224b7360e38eb3c80cd0c5e37c6875823724a0642d10e9df"
+  ],
+  "libs/JSystem/JAudio/System/JASOscillator.cpp": [
+    "upstream",
+    "f488a873f84eac596e1ff25771a4c8c4b29247c96e8a6f902380c1cff54fdd19"
+  ],
+  "libs/JSystem/JAudio/System/JASProbe.cpp": [
+    "upstream",
+    "4fac76d9c76c76950103a3625d9b4d27844047fa9537b92600f2557f109a4980"
+  ],
+  "libs/JSystem/JAudio/System/JASRegisterParam.cpp": [
+    "upstream",
+    "e5a33215fbe4c3d1e7c6041b02269f6c8554bc9e4ccc99b383adb3b13976a6da"
+  ],
+  "libs/JSystem/JAudio/System/JASReport.cpp": [
+    "upstream",
+    "7f0ba4a21971ef807ca5d84d7dd0af5de9952f42d5768729ec64457583d78506"
+  ],
+  "libs/JSystem/JAudio/System/JASResArcLoader.cpp": [
+    "upstream",
+    "568a032259e1dc2b6cd0cd4e0a26ee69195dc60e6919b55711cad289608096f6"
+  ],
+  "libs/JSystem/JAudio/System/JASSeqCtrl.cpp": [
+    "upstream",
+    "9e74b8bfc29e7376aeb840332e5879056213f08312128f642032e0e954896b37"
+  ],
+  "libs/JSystem/JAudio/System/JASSeqParser.cpp": [
+    "patch",
+    "aee8dc4c8fcaabe1652217dc0224760bd9bf78a8dd132c79c4d2eed8e6f2d800"
+  ],
+  "libs/JSystem/JAudio/System/JASSeqReader.cpp": [
+    "upstream",
+    "e4ffe7402e7b331ab88b9294b2fd252969dc7cd2cb5dcc04118086a714763b52"
+  ],
+  "libs/JSystem/JAudio/System/JASSimpleWaveBank.cpp": [
+    "upstream",
+    "7bc95d0ffa050cbf858763463749bde9c77ee0163d13ca23117f87d594ce7ef2"
+  ],
+  "libs/JSystem/JAudio/System/JASSoundParams.cpp": [
+    "upstream",
+    "20659ec24a8a08e767a054a872c75edf8eb20137886be242a76349de2b94bf2a"
+  ],
+  "libs/JSystem/JAudio/System/JASTaskThread.cpp": [
+    "upstream",
+    "4f35d9eabb6ab5eafe0e5e53a270809f14cc4aa762d82fbc4185139fafc45db8"
+  ],
+  "libs/JSystem/JAudio/System/JASTrack.cpp": [
+    "patch",
+    "29ccaade68ca9c3c0069fc5c437d25011e0c9e1f2a27a8371ab193a38b9c1f4a"
+  ],
+  "libs/JSystem/JAudio/System/JASTrackPort.cpp": [
+    "upstream",
+    "82ecdad339b1cfc9d9e5cd9545c9aeb89a6100589d39748cfd42c825ef8186b1"
+  ],
+  "libs/JSystem/JAudio/System/JASWSParser.cpp": [
+    "upstream",
+    "7456059e028fda45750a9a981897a1f4016b146425274c1947d85a076f12ab07"
+  ],
+  "libs/JSystem/JAudio/System/JASWaveArcLoader.cpp": [
+    "upstream",
+    "de3eb78acd40587589d82b5ddd319a49d999a09979767b5f7dee8899a577b0ce"
+  ],
+  "libs/JSystem/JAudio/System/JASWaveBank.cpp": [
+    "upstream",
+    "d0f0db35d12da436118c742a0ee1f767ba45e1edd39aba1fc64050625782b26d"
+  ],
+  "libs/JSystem/JAudio/Task/dspproc.c": [
+    "upstream",
+    "55ce9de7737576f549f8ca77ff2f69546fcce6e76b1168186de183d1d4df2e17"
+  ],
+  "libs/JSystem/JAudio/Task/dsptask.c": [
+    "upstream",
+    "2af00fb524fabde2071959b322e85a3f27fc564d997d5bb7f6f9a9190d43eff5"
+  ],
+  "libs/JSystem/JAudio/Task/osdsp.c": [
+    "upstream",
+    "5c1b6e5441afef4329b8629fef84d19b40ab972077678fdd918db16133f30072"
+  ],
+  "libs/JSystem/JAudio/Task/osdsp_task.c": [
+    "upstream",
+    "c35b42ea7a79f6bc3c871ae3ca1b22fcaf4bb300e20339e414df679f110a11f2"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUAudience.cpp": [
+    "upstream",
+    "fa94ed20c65d7a766db6b6b7ce7fea1b67311d953151006f98d9453c8532d76c"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUAudioArcInterpreter.cpp": [
+    "upstream",
+    "836fc40b1aa6888856a640bb72bb93a4a5a2fc721d2e079c62b486ab7b5fe42f"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUAudioArcLoader.cpp": [
+    "upstream",
+    "bbb5d80d05b47f6f24c076fda8fe1ae4fbd13e8cc37b3718832ed68346e5703d"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUAudioMgr.cpp": [
+    "upstream",
+    "726069e88ff5b75dc44b6c056034df398a4f683a8b67ce4498f1fdb401882364"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUBankTable.cpp": [
+    "upstream",
+    "e8c6fadd0a6a6f378deb3f8f454f28fd69a928609b0f1dbf8b604bd296f0f1d8"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUClusterSound.cpp": [
+    "upstream",
+    "f81759bdc357a0e155f7a1b7158e3c584f4823702392a5a14b57236590cf7d9c"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUInitializer.cpp": [
+    "upstream",
+    "f031a239f56ca5e792c5ee46579d66e3423932e9ef1a83e56b3e11fd8b29dac1"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSectionHeap.cpp": [
+    "upstream",
+    "d799ac939c26d6e4d192de9c5c49a6f02cbcd397896298d227978aaf221d62f5"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSeqCollection.cpp": [
+    "patch",
+    "311710924ac32b4c56a47d92d9156dc9acfb574aa3d15f58c29bc1738ba20236"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSeqDataBlockMgr.cpp": [
+    "upstream",
+    "adacb44c202425343656e637a1aa2988c0da2085d6cb1b7d5275cf0c6e58064b"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSoundAnimator.cpp": [
+    "upstream",
+    "20901f0a46fb594daa00461247e7db1af573cc9278090ac6055bf396896227f0"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSoundMgr.cpp": [
+    "upstream",
+    "a2315158cb22c81a46b2385e2f12a44a07f88dfa84f2759b1105f743d976acaa"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSoundObject.cpp": [
+    "upstream",
+    "8858ddb34379d43b9f1d73079796d54fdda1906322cb55398e03a4442a4efe21"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUSoundTable.cpp": [
+    "upstream",
+    "367d2309328b4d3795790763f4a36683d69665f120867dbf71b1ca226aeb041c"
+  ],
+  "libs/JSystem/JAudio/Utility/JAUStreamFileTable.cpp": [
+    "upstream",
+    "81a4833cb95157f5bb32173c9695fed48d2990db5127163925bd7bdd0b275663"
+  ],
+  "libs/JSystem/JFramework/JFWDisplay.cpp": [
+    "patch",
+    "cb7accb0834f857ad13b7ec9ec667d2306a7fc4f69e56d0c15b145b562a6fb53"
+  ],
+  "libs/JSystem/JFramework/JFWSystem.cpp": [
+    "upstream",
+    "dd1c54e2d845e1eacd181d8cf8c09160b1ded8fd1973fb25e04df02d8ea8bcf4"
+  ],
+  "libs/JSystem/JGadget/hashcode.cpp": [
+    "upstream",
+    "981ebac9731f924c79865542c4f25af9e790b27198db0f68e8a6010dbdd81a1e"
+  ],
+  "libs/JSystem/JGadget/linklist.cpp": [
+    "upstream",
+    "c49a2632773720fbe569ec831423fbdb8527a32579992bd27f5c0f746eb2e65a"
+  ],
+  "libs/JSystem/JKernel/JKRAram.cpp": [
+    "patch",
+    "5f49b09e0087f71d5c6ff7ece41e43ae88d44152e0f8c6aa195c87354c6bb92a"
+  ],
+  "libs/JSystem/JKernel/JKRAramArchive.cpp": [
+    "patch",
+    "5fcfa913b2d6d00a485d5d8f0eb290b8cde62462774996e790d33f3eddab26cc"
+  ],
+  "libs/JSystem/JKernel/JKRAramBlock.cpp": [
+    "upstream",
+    "5b7043f05f74126d4a2003cc3ff7466be2f33f8ef2dad97c727d364d56de4c48"
+  ],
+  "libs/JSystem/JKernel/JKRAramHeap.cpp": [
+    "upstream",
+    "3871663519120b8583a7f60bec76f4e6b58ffc06a8230fcadd5cab35fc894757"
+  ],
+  "libs/JSystem/JKernel/JKRAramPiece.cpp": [
+    "patch",
+    "589e128f4c7b9db81ca2188bd0ddac4f1c91ac79dca9329085ab5fb3fd185bd0"
+  ],
+  "libs/JSystem/JKernel/JKRAramStream.cpp": [
+    "patch",
+    "95d4bfcd097ec37bd4ad30f72dc2846651223ba727502a1a395b26b67dac8ee3"
+  ],
+  "libs/JSystem/JKernel/JKRArchivePri.cpp": [
+    "upstream",
+    "ef449eb83a371be5a0c02a82bd7617fe014ed3b7804dbb3e7f506b48745798ad"
+  ],
+  "libs/JSystem/JKernel/JKRArchivePub.cpp": [
+    "patch",
+    "ea31d30fcde322581ce47be2f1dabfcc44d7116143cf43c588aa30c065a7dfa5"
+  ],
+  "libs/JSystem/JKernel/JKRAssertHeap.cpp": [
+    "upstream",
+    "49a06ff18d15b8f9fb65c093c1778f763cc0b577879004126cb0539a44fafb70"
+  ],
+  "libs/JSystem/JKernel/JKRCompArchive.cpp": [
+    "upstream",
+    "3c96de3594b6ae928016eb973995d24432631ff093c14e809fb32e7f18a82d91"
+  ],
+  "libs/JSystem/JKernel/JKRDecomp.cpp": [
+    "patch",
+    "d8603b52aaf19a8702474508704db1fedfb56f969a90ced5123a711796a11bed"
+  ],
+  "libs/JSystem/JKernel/JKRDisposer.cpp": [
+    "upstream",
+    "b5276c1bc4dfa448efc35bfc3315e0e5c72ba87bdcd1892d982c2692bf98bbdc"
+  ],
+  "libs/JSystem/JKernel/JKRDvdAramRipper.cpp": [
+    "upstream",
+    "69da3cf83c25ad44103f1811c28a6a539578dfa71a18042810395f5ad31e49e2"
+  ],
+  "libs/JSystem/JKernel/JKRDvdArchive.cpp": [
+    "upstream",
+    "2ca4347eb3e77f1edb6e587e26d91f7dfc4799c16cfef111358119ac33c4fd18"
+  ],
+  "libs/JSystem/JKernel/JKRDvdFile.cpp": [
+    "patch",
+    "3febdfc7d5e1c2ea03e2348d789fe1786d1152ef4c54588f6cf67d77547e6b3d"
+  ],
+  "libs/JSystem/JKernel/JKRDvdRipper.cpp": [
+    "upstream",
+    "e44f8083eb76dc01038b2b199730edfa258f911275483a7f9b1f4c175609fe91"
+  ],
+  "libs/JSystem/JKernel/JKRExpHeap.cpp": [
+    "patch",
+    "b7da48a160cf6c09eb510739a214750c5b7d13a3c0d3fe0bc7ca79cf0c26f06d"
+  ],
+  "libs/JSystem/JKernel/JKRFile.cpp": [
+    "upstream",
+    "15148f1155ad2599a2bc9422eca1be7cf4678592b00af05bc3780f520272e378"
+  ],
+  "libs/JSystem/JKernel/JKRFileCache.cpp": [
+    "upstream",
+    "e6b888f39b5f1e5d54a887a7966a14b3e3ab2f28ee06b18b1fe5b4f1ee12a08a"
+  ],
+  "libs/JSystem/JKernel/JKRFileFinder.cpp": [
+    "upstream",
+    "165a8b26409c5eb0edc27a2e8b7ea507892a71071f5873cbacd7024508a38bb5"
+  ],
+  "libs/JSystem/JKernel/JKRFileLoader.cpp": [
+    "upstream",
+    "d6e68055e48175172d9f459efd16d14aeb21f4263230fed6f1f4e7cbe7bcba2e"
+  ],
+  "libs/JSystem/JKernel/JKRHeap.cpp": [
+    "patch",
+    "09ab47104fb9b8f1d0d83a17ea1a8df4197309b644426880d739864e5508509d"
+  ],
+  "libs/JSystem/JKernel/JKRMemArchive.cpp": [
+    "patch",
+    "410ae7c62080925899adfcc3434380836a31c22f4d67e653ee97f9535653eaf8"
+  ],
+  "libs/JSystem/JKernel/JKRSolidHeap.cpp": [
+    "patch",
+    "402b30a420e62610813181144a62d0fb62c9ec1d5f427eba1c7ba09b4158ac06"
+  ],
+  "libs/JSystem/JKernel/JKRThread.cpp": [
+    "patch",
+    "3e20e34a99b352eb33af2c4ad4d6617a33590afda96a36b97a8275bd267cbb84"
+  ],
+  "libs/JSystem/JMath/JMATrigonometric.cpp": [
+    "upstream",
+    "632fd347228254356dd661ea761e4d83db7a45858d7d89d5526f11feeed05f0f"
+  ],
+  "libs/JSystem/JMath/JMath.cpp": [
+    "patch",
+    "da23bd203eff70419873a1faa6596187ee8a340d9fa032e00c4804e7f51e2799"
+  ],
+  "libs/JSystem/JMath/random.cpp": [
+    "upstream",
+    "b25fa96ee7658fdf36e5ff808f488d3af30c1c81490844f11576e134906348ae"
+  ],
+  "libs/JSystem/JParticle/JPABaseShape.cpp": [
+    "patch",
+    "57e1d9b748b3544ba94c9155ddfdd3624e4c31994bf5ed34472a9e959894d36d"
+  ],
+  "libs/JSystem/JParticle/JPAChildShape.cpp": [
+    "upstream",
+    "9e41ecd8bfc9f9e11147255e08728caf687c83be0d9b74b476afeeef2051cd4b"
+  ],
+  "libs/JSystem/JParticle/JPADynamicsBlock.cpp": [
+    "upstream",
+    "4c662f7e17d31374fdf0468584ef25d536c5a1edc812993debdafa3a62c10486"
+  ],
+  "libs/JSystem/JParticle/JPAEmitter.cpp": [
+    "upstream",
+    "f3d1008c1966a6407a314ac5a3d71b057de0d31d994d2322629ff741cdc5c818"
+  ],
+  "libs/JSystem/JParticle/JPAEmitterManager.cpp": [
+    "patch",
+    "8492088061835cf38b83baf0619ed58c54b5c2e15aa541f96c348782c0f02382"
+  ],
+  "libs/JSystem/JParticle/JPAExTexShape.cpp": [
+    "upstream",
+    "7bf3d770ee6da4007155a96555a61fe86fa14bfc4cd2898c1e56e769e8e295fc"
+  ],
+  "libs/JSystem/JParticle/JPAExtraShape.cpp": [
+    "upstream",
+    "03aedeae89d66a66b83273b08d27cf33b55ccf726bde16f4bbde0ef41730ac3a"
+  ],
+  "libs/JSystem/JParticle/JPAFieldBlock.cpp": [
+    "upstream",
+    "02e8fe3d690f1d65f00bd057e56c45ec443ceef9144b9034e2ca9e97c573751b"
+  ],
+  "libs/JSystem/JParticle/JPAKeyBlock.cpp": [
+    "upstream",
+    "4ee0294a283c165a0757f5409ad812c0ea866dd4d44d4c834939e106f4d9aeb7"
+  ],
+  "libs/JSystem/JParticle/JPAMath.cpp": [
+    "upstream",
+    "ee0e01159956905ee417d6fb9d99e9488d5e167ba85a411283ea99f4f9e2d27b"
+  ],
+  "libs/JSystem/JParticle/JPAParticle.cpp": [
+    "patch",
+    "0d7971699163fef8b2276e9915e83b5166cdc1cb9737bda6014937b4bc73e96a"
+  ],
+  "libs/JSystem/JParticle/JPAResource.cpp": [
+    "patch",
+    "ea53734e84975484fed8609c2420d5914700444c47bf8c9e192e82da82ff497d"
+  ],
+  "libs/JSystem/JParticle/JPAResourceLoader.cpp": [
+    "upstream",
+    "135d38bb1f3bb82a826962588838248ae4d74c6c8421665d0f313ccc7577a3b8"
+  ],
+  "libs/JSystem/JParticle/JPAResourceManager.cpp": [
+    "upstream",
+    "bc072dd3ee91739b6a10314841d9a0b74a766ec63f2f35329faee2b10b2f3b00"
+  ],
+  "libs/JSystem/JParticle/JPATexture.cpp": [
+    "upstream",
+    "cc1a0527d55bfcdf21ed71b98020008004ea25d6e6c765e558904884be29768f"
+  ],
+  "libs/JSystem/JSupport/JSUFileStream.cpp": [
+    "upstream",
+    "cf9cb2156ec4f8177d16926e9a91313f6895653a8787090be4c29f202f63bccc"
+  ],
+  "libs/JSystem/JSupport/JSUInputStream.cpp": [
+    "upstream",
+    "69a61d6754097ad7ab11330503c5f0a476f5f23dd364502137d6013cab49c7b6"
+  ],
+  "libs/JSystem/JSupport/JSUList.cpp": [
+    "upstream",
+    "5b8b42f7b445474e0c03fb93303be1df1e53d82425298ddf5e8b286baf95889f"
+  ],
+  "libs/JSystem/JSupport/JSUMemoryStream.cpp": [
+    "upstream",
+    "6ae9f94f922d2038726a32d7188af07d3522fa50875784679c15461e96a0b7e1"
+  ],
+  "libs/JSystem/JSupport/JSUOutputStream.cpp": [
+    "upstream",
+    "de7022fa722a464f7ef558458cae0c888008a37caf1208f77201b69aba444ec8"
+  ],
+  "libs/JSystem/JUtility/JUTAssert.cpp": [
+    "upstream",
+    "730b9a4ee63e69a79584f98fd1207e3acf8eae7b56adc644f521b56380655d02"
+  ],
+  "libs/JSystem/JUtility/JUTConsole.cpp": [
+    "upstream",
+    "14e23c75620c4431691593a7acc426db9ab8abbe00b62b4ce6c2ae02856b4108"
+  ],
+  "libs/JSystem/JUtility/JUTDbPrint.cpp": [
+    "patch",
+    "95ab90bb774dab4b26d5cc78d179233c3dd2040ea824ac3a9a81010aa07f0c53"
+  ],
+  "libs/JSystem/JUtility/JUTDirectFile.cpp": [
+    "upstream",
+    "9e86b6725ebba878f694af3dbebe2a48ddd76bcbd5a43235f218c934dfd711ab"
+  ],
+  "libs/JSystem/JUtility/JUTDirectPrint.cpp": [
+    "upstream",
+    "98be3d38cf6a9857002dd1ec2d1a34f4c99a18cb306ef704217c9734b960565d"
+  ],
+  "libs/JSystem/JUtility/JUTException.cpp": [
+    "patch",
+    "b8498442f8cfd1ca46a3d7dd2651e0908926cf7fb96b4ff92b6489365c88b0c6"
+  ],
+  "libs/JSystem/JUtility/JUTFader.cpp": [
+    "patch",
+    "10ea5b2de22f731c6b91ad6380605c6f284b0967cdb006f2b7f19377d7c04720"
+  ],
+  "libs/JSystem/JUtility/JUTFont.cpp": [
+    "upstream",
+    "5bf4c72fc5dd4a2cbd586e7c89c9bb198f1b32ab146aa1692e71689bd12b7357"
+  ],
+  "libs/JSystem/JUtility/JUTGamePad.cpp": [
+    "patch",
+    "e6e0f76b3ca6acaaf2e65402eddf489506f67bc277773230df31e75ceaaaf886"
+  ],
+  "libs/JSystem/JUtility/JUTGraphFifo.cpp": [
+    "upstream",
+    "9d0dbec36e916d46b89538199a39842e36337aee485ca8675da8d51af40b788b"
+  ],
+  "libs/JSystem/JUtility/JUTNameTab.cpp": [
+    "upstream",
+    "5bb3f017b39cf1af1cde7a8cad68e812eb3e93b1e91eb9dd1bdeac5c3cd32255"
+  ],
+  "libs/JSystem/JUtility/JUTPalette.cpp": [
+    "upstream",
+    "512df6f8aabca354de35d12addc89bd44c5971478f05163aeacf27a6d7d28a68"
+  ],
+  "libs/JSystem/JUtility/JUTProcBar.cpp": [
+    "upstream",
+    "70d082773ecb89a36e3aa4a4519141b2b15a4a6da96e85a79ef05a2869d5eb26"
+  ],
+  "libs/JSystem/JUtility/JUTResFont.cpp": [
+    "patch",
+    "c8036fb5694804a44073cdcfcc3630a53fd70f551481958863d1d670ece48b8a"
+  ],
+  "libs/JSystem/JUtility/JUTResource.cpp": [
+    "upstream",
+    "b30edb8883497ca9ffcd243b8972fb92a19d00f9866b849c99bae73318f5a690"
+  ],
+  "libs/JSystem/JUtility/JUTTexture.cpp": [
+    "upstream",
+    "fffcac32d3955231ba8f3ac404f689d23b23de1b04ea8015a643a38632560f8b"
+  ],
+  "libs/JSystem/JUtility/JUTVideo.cpp": [
+    "patch",
+    "f92a096a791a9abf5c88d81fe2dd1c308bad3ce8f0bc2b7546ba1864ccd1796d"
+  ],
+  "libs/JSystem/JUtility/JUTXfb.cpp": [
+    "upstream",
+    "d1efadd76ed55e8a035253038d7b573ed0a25bb4da6bdc11412b5e07afeefbbe"
+  ],
+  "libs/JSystem/Logitech/Conditon.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/Logitech/Constant.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/Logitech/Force.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/Logitech/LGWheels.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/Logitech/Periodic.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/Logitech/Ramp.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/JSystem/Logitech/Wheels.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/FILE_POS.h": [
+    "upstream",
+    "97e2de6cc6488612cf195488238772ee575648125d0e0a8f7d8ed544984b538b"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/abort_exit.h": [
+    "upstream",
+    "55676bd15067cbb5cfa72a45f17c86bb5b5164432b71008c4b7fd46a071668c2"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/alloc.h": [
+    "upstream",
+    "e46fcbd4e6ad507eae0df6f3ac9f478ce8f8337667b3f46abebd5933322bb0d3"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/ansi_files.h": [
+    "upstream",
+    "c29bfc6f05bf746478e86aeda6c9593074166ce1bd4f748c97852bf06bce87c6"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/ansi_fp.h": [
+    "upstream",
+    "d7f75354b80136c94f759e193bf49bbddcbcf74b27509aa8ce629f803f10d0dd"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/ansi_params.h": [
+    "upstream",
+    "43e4574520c16a4a48a17cbcf9288e34c9fc298a72767b76646a7b30ae45607d"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/arith.h": [
+    "upstream",
+    "e13dc0354cbb8962aee739215c3e8ed5931a07b278f21ec99c42ce8908352682"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/bsearch.h": [
+    "upstream",
+    "4b7dec1694def9232d51ffcda347f9e1b4a861879b07df06745f4dee3377b891"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/critical_regions.h": [
+    "upstream",
+    "74dfabf21a0a7f8267f1aa93a30d7d3953924493ced83bea704a10b61534a164"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/ctype_api.h": [
+    "upstream",
+    "b36269312b490cf233a3a25d246915b130a26c28e370ba06d3523faac017cc61"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/direct_io.h": [
+    "upstream",
+    "a48c4456d5f0f3bf47b350fa00520b213e64cb4c790447456dc22166f38cc98c"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/file_io.h": [
+    "upstream",
+    "f12e57f02d346fc5222ccd186056127bf43b1ab844f64b72baf034f936fc3bcb"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/file_struc.h": [
+    "upstream",
+    "eee88a02a57b4218419dc9cecf70223c836c49d371cec40b7e37cdd4ac3fd0e5"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/locale_api.h": [
+    "upstream",
+    "8199ead81fb477998fce0457094ec0707418f2d77a10118b69271196691f00fd"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/math_api.h": [
+    "upstream",
+    "e9dfbfa1dc4c4e1ff572ffdddc57c09eeb303ab38e3cdfbdbdda9ae786e7336d"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/mbstring.h": [
+    "upstream",
+    "f7071f39059174d406da75c5d877a05013c0e3d88b512be8113b9e364eae0aa8"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/mem_funcs.h": [
+    "upstream",
+    "40998897f94c48e400e5dd6f8a90948cedb33118f5d82189b80320189c6fe451"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/misc_io.h": [
+    "upstream",
+    "0d6a52fc853d0d881a023e9343237459cf766e45e05e6868df6fda0316e8c8b8"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/printf.h": [
+    "upstream",
+    "a3e314cd7fd5f5dc8bc2df173bbd67bf1ea644320c95c419a31f4c5d54846bb1"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/rand.h": [
+    "upstream",
+    "c6acac5bdec23a0e1f1e8efe4bc4c8a007ac2558f21368ba87be513e6744da99"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/scanf.h": [
+    "upstream",
+    "0fb9408dd1a685c5af9bb948cd8059e51e663dacd6df79a465fb4cbed0334fd3"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/secure_error.h": [
+    "upstream",
+    "f1fdd6a49f859d6af285743aad1e90371b5cfd7f98c63ac321cf876e60b38539"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/signal.h": [
+    "upstream",
+    "80f77a756363c51f2bc8bb408292748810ca53e0d501a7f8bee43210d2cf6b83"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/stdio_api.h": [
+    "upstream",
+    "b0790815bfe5c7b976484fae8f56f3128032c151eabc22ea861dc8f565abfaf9"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/strtold.h": [
+    "upstream",
+    "8cb486e93a49aa2215f437c54fc14fe177007bd80dc411672fb336a4056fad1b"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/strtoul.h": [
+    "upstream",
+    "3b5811dcb0e2cae36c5c9de547d79c8a66ac02424b27c7a44ee39903b4ed0fee"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/MSL_Common/wchar_io.h": [
+    "upstream",
+    "4c4795f2122d4ec362710c6d7e2af05f6b9ace4f95f961044bd96aaa445c6f01"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MSL_C/PPC_EABI/math_ppc.h": [
+    "upstream",
+    "c1ce8184296914de489224465c4f08c73b2cd53b7132f94d176ab61278cb9ba8"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MetroTRK/custconn/CircleBuffer.h": [
+    "upstream",
+    "76e699041a6280907802e26cf133c014d62881328ed69d4965c0334ced0f46e5"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MetroTRK/custconn/cc_gdev.h": [
+    "upstream",
+    "f8d33e6d3646febb718850fa9c9efb685d080c06b05a77b510b3a4d4f7729e8d"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MetroTRK/dispatch.h": [
+    "upstream",
+    "17b96723631b99a0a2d84cc97444266b42147af376e29d5508369f1faaa08650"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MetroTRK/dolphin_trk.h": [
+    "upstream",
+    "fd99a52b9d21b6724862f53d8da37cfdb8755f8b35841ba905f419396c40626c"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MetroTRK/target_options.h": [
+    "upstream",
+    "a6bfc406352282a389c4ed84da41cc0a8ec32e19ba101c527ccd8595fc8c3365"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/MetroTRK/trk.h": [
+    "upstream",
+    "56aebc45b519f2072f9bd04ce773d71e5b96b97d69f1f2b37ee81f782865ff22"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h": [
+    "upstream",
+    "a09a1f0060afab367c5574cf4f66aefd1253ab28d9e2d8b5a0ea7b5c2fc48bf6"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/MWCPlusPlusLib.h": [
+    "upstream",
+    "fe6291faa10ef23cbbf4df4c7e61a22e55623397da14d348b3c2f5f9e4567c2d"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/NMWException.h": [
+    "upstream",
+    "e73ec18eb51fc1e3f99ad15e44fd78a5ffb2dfc1f07d7eb2a23d44d3f054e4bb"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/__init_cpp_exceptions.h": [
+    "upstream",
+    "379764fa210122b12229a5881305a31594f7815e99d4de07b7ce85f9c9b32916"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/__mem.h": [
+    "upstream",
+    "2c9bb77415d1c4e2bc055af5138c56ddeebde65e5b3082565626c7ddc3698cd7"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h": [
+    "upstream",
+    "e9d16846e32b2a06c0a42da7c181f8f604b059d614bc0ffcb1d33b3c2a68990d"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/__va_arg.h": [
+    "upstream",
+    "283f90e011166cb6857b5d79f2f02647b158f3e6d635c4e00d57a03291317683"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/global_destructor_chain.h": [
+    "upstream",
+    "7374f9feb4d37efcd420683cb57f46ddff6944f09cf613cf49951467aa7b14bc"
+  ],
+  "libs/PowerPC_EABI_Support/include/PowerPC_EABI_Support/Runtime/runtime.h": [
+    "upstream",
+    "b73700b5e23efaebcb2b6b1e2277e663e9abec473100d21f188df6c80a4c593b"
+  ],
+  "libs/PowerPC_EABI_Support/include/algorithm": [
+    "upstream",
+    "1a635fe03de30a1206e41130c5b32cf0c2247d40a884050bcb2e3912e8d2d740"
+  ],
+  "libs/PowerPC_EABI_Support/include/cstring": [
+    "upstream",
+    "52d51331c5da261b05e9b3db23a24aecbaf5ec0b320dac965f9ee04e75f202f9"
+  ],
+  "libs/PowerPC_EABI_Support/include/ctype.h": [
+    "patch",
+    "36c677d6ccb805fef66c75b19f309027e7f8d35d6efd9b012e5c4e34e9fda774"
+  ],
+  "libs/PowerPC_EABI_Support/include/errno.h": [
+    "upstream",
+    "ca7a0a89bf9b193cea9cc747ef752a66073ba0a25d7dfbe76613793eecc110c8"
+  ],
+  "libs/PowerPC_EABI_Support/include/exception": [
+    "upstream",
+    "30182c3d15cc2f2fdd0fec6007d01bf220c3228bd8d13d12d85418b5a9098781"
+  ],
+  "libs/PowerPC_EABI_Support/include/extras.h": [
+    "upstream",
+    "6042985ee14f98ee395af13e9d203df13d5249cc3c7b543417718462d1b17433"
+  ],
+  "libs/PowerPC_EABI_Support/include/fdlibm.h": [
+    "upstream",
+    "5c881960e18c66a4d1922baf1fbc36f922632fc3d8f489023a179222a6277738"
+  ],
+  "libs/PowerPC_EABI_Support/include/float.h": [
+    "patch",
+    "eddb4b397d19459722cdb036475f003eb9d9f3ba550d1a85c15a5acaba560b64"
+  ],
+  "libs/PowerPC_EABI_Support/include/functional": [
+    "upstream",
+    "df2e9dd90203af79f8e3afdf0a200d148a9229a278d1f389e949e51322c0a123"
+  ],
+  "libs/PowerPC_EABI_Support/include/iterator": [
+    "upstream",
+    "2afd69ac970812f8664158f1cf1d6c3485ebeefc8158da96ce5c22f9618f39b6"
+  ],
+  "libs/PowerPC_EABI_Support/include/limits": [
+    "upstream",
+    "706da164792ba6eece0e78b87b10439eaf4f4d64b796942ee071787e94713fce"
+  ],
+  "libs/PowerPC_EABI_Support/include/limits.h": [
+    "upstream",
+    "903b13ea03097638896d5b6ee2de127db5a263a8daf8006d5ea7537c4fe979e3"
+  ],
+  "libs/PowerPC_EABI_Support/include/locale.h": [
+    "upstream",
+    "bf4acfc08dbf050ba38ae8c3d2807bd8fd47ecb1631afc5ef08c9662ae3a3a96"
+  ],
+  "libs/PowerPC_EABI_Support/include/math.h": [
+    "patch",
+    "d919340e438e22d3a387d35504335253f95e71bb88e28da9843b1c50c3eefd99"
+  ],
+  "libs/PowerPC_EABI_Support/include/mem.h": [
+    "upstream",
+    "38674f95e900d9b341304af93f01a3708ec88a5067430d31f941a536c2e70724"
+  ],
+  "libs/PowerPC_EABI_Support/include/signal.h": [
+    "upstream",
+    "caca1d446d11dfc54c36d74ca7fa57f071f8817463055b087a1a6777b879da0b"
+  ],
+  "libs/PowerPC_EABI_Support/include/stdarg.h": [
+    "upstream",
+    "e7c9c21c87e266c48dce1ee4239e40f42c00b2a5507af66775f6a37f3e895d45"
+  ],
+  "libs/PowerPC_EABI_Support/include/stdio.h": [
+    "upstream",
+    "05d8b7cde2e0a15e5346c8b64c6870938e2c0c358c02e7f0d909aae94ab48fb2"
+  ],
+  "libs/PowerPC_EABI_Support/include/stdlib.h": [
+    "upstream",
+    "16913e797a48f30fd0131411448da8b9021872b38f044dd1e327a5d121a1864c"
+  ],
+  "libs/PowerPC_EABI_Support/include/string.h": [
+    "upstream",
+    "84e31bdc904c7b36ac789e6d28ab5c4dc1ceb3c5dec4f522aa0e3e30fc101aef"
+  ],
+  "libs/PowerPC_EABI_Support/include/utility": [
+    "upstream",
+    "87f3f9896e0bcdabf9ab4afe7a97d2c599585d0a0291c256ecfb2437d35a6b08"
+  ],
+  "libs/PowerPC_EABI_Support/include/wchar.h": [
+    "upstream",
+    "d3f4e7131a00919357f80672c62aaf94ebfce890c36176e25898bec4b45337dd"
+  ],
+  "native/alarm.c": [
+    "port",
+    "6bc2a9d9a54d8541afec994aca5d86d196c2062eb7c2b657f29096388ca4b5b5"
+  ],
+  "native/anim_calc.cpp": [
+    "port",
+    "d6b6686733ccf99a3e41b291936afa54961ce2d5774ab66c0b3fcda1732e021a"
+  ],
+  "native/anim_load.cpp": [
+    "port",
+    "5c8f00998b5ec57efabb1f17cf268eea02667003b5f19fa3be195a2cf04b7e2f"
+  ],
+  "native/anim_table.cpp": [
+    "port",
+    "cb28288b623714d7579710c4dde1e987736b66f16c514a5b09fa49d6ed0ac2bd"
+  ],
+  "native/anim_track.cpp": [
+    "port",
+    "54f509c3f3f3f5b56a76f9665f9cf93d31317ebc069a1bf4e1e7f52beee9f84c"
+  ],
+  "native/animation.cpp": [
+    "port",
+    "c7d695f0f43a4bcce5a7b096bcd514c9d2be29b254c802483de92ec0e1e4bbad"
+  ],
+  "native/aram.c": [
+    "port",
+    "2077eed949f7a2c58f83c0bbd9e420eb209beecc8037afd0162c46fb017b369f"
+  ],
+  "native/aram_mount.cpp": [
+    "port",
+    "2a5a1bc23d964aefc85b2dadba9caf5555efafd2fe0171eb457fbb23bc345fc5"
+  ],
+  "native/archive.c": [
+    "port",
+    "13691e69463eb5fafb04889d7078d2d3dfe09c9078af6e6cc9a120eb19e5f63e"
+  ],
+  "native/arena.c": [
+    "port",
+    "8c6efc34e100d3fa3475a3fd751497571cbb4d893b2467c19283b17968775afd"
+  ],
+  "native/audio_storage.cpp": [
+    "port",
+    "5fd85f9e2927e7529768cf9811b93710bb28378da4776b1d359b627defbbd929"
+  ],
+  "native/award.cpp": [
+    "port",
+    "44cff2cd63f3085b9625a0721d19935ff89e80796b9ab8813fe05a1128f07dc2"
+  ],
+  "native/battle.cpp": [
+    "port",
+    "6333a1d5a8bf8d7176d2250850ccb0d8152dcb7e2ec5b0049f92ddda94fb1dea"
+  ],
+  "native/blo.c": [
+    "port",
+    "91958b38fbe0b2b1e66af9599ffd029938a7389d64d445f53b96fb81307c19ff"
+  ],
+  "native/butterfly.cpp": [
+    "port",
+    "18f8b6240b919886b4527266dbdbead17a9a1912317f195ad7a06ed7673a0a67"
+  ],
+  "native/camera.c": [
+    "port",
+    "b1f58da6c46b8aeeffd1573a522e0b1ec2b25bca3f4522a90303751d5e6d7eb5"
+  ],
+  "native/capture.c": [
+    "port",
+    "37a76146f65e2107a741cadc5dfe09b8baf3109bbab10ab07082888d9c60bc0e"
+  ],
+  "native/card.c": [
+    "port",
+    "36099c903ede21426321342ba8cd72b0e0ef927515711861552ee655dbdfb62a"
+  ],
+  "native/cluster.cpp": [
+    "port",
+    "067fa4d9ae5c9bd3f8a055a0d0005db2a8bc89ec6c118d477127a07b924288d5"
+  ],
+  "native/context.c": [
+    "port",
+    "5b343db5b5dc49a4a3255cd162594b69a43362182f2d21c647a53d8abbe5dbfc"
+  ],
+  "native/controller.c": [
+    "port",
+    "07e0e3fa14b7a4c7805ef2f06556715d17c9d07b9b08dd0d2fc9a3154bb20a07"
+  ],
+  "native/copy.c": [
+    "port",
+    "7f8ac2afa790df9775151d6e13a769cdf178a2e326738efd5e1b5f221fb9fe90"
+  ],
+  "native/copy_format.c": [
+    "port",
+    "de5e8d9b55eb69ffd39c5219e86f880abd798d43453594f6cfa3b1bc87d52103"
+  ],
+  "native/core157.h": [
+    "port",
+    "52f9dd0b218adbaaf26f9df89f0ccc3961a210250449ecf9b567b8c3134019bb"
+  ],
+  "native/course39.inc": [
+    "port",
+    "ac10729177e8bd39ee96af9ff860e9e239a8c170252c5267fe07b806a0b20c80"
+  ],
+  "native/course_data.c": [
+    "port",
+    "10c507ec47a9bf388244a43d25b0a608480a904b672bd2c23be47a78db81cdc6"
+  ],
+  "native/course_fog.inc": [
+    "port",
+    "5b2ac45f694114a624b7584b79e4ba0a42f31bf1519217c72695c744542c008a"
+  ],
+  "native/course_render_trace.c": [
+    "port",
+    "a8f6e7b3341d8b2b225b2a2d97f8842ed2bb6210aa8b23db7a1f0f63373a433d"
+  ],
+  "native/cue_notes.inc": [
+    "disc",
+    "095caf76ca30e814da579975debd02acaa2fcaa92ecd55a4540d7cc4e4d9f225"
+  ],
+  "native/dd_ik_drag.cpp": [
+    "port",
+    "1e89f5790e28bf89dc4d2eeb4edfa10a122e45497000fd67de12e639bc70f72c"
+  ],
+  "native/dd_ik_head.c": [
+    "port",
+    "1fe4bebf04bde363a9956bc812310aa10fb5e8ce9200a0d09b56c72cf0bc007c"
+  ],
+  "native/dd_ik_head_hooks.cpp": [
+    "port",
+    "ed0890cb92d4f62cb4a5f9aa4d7ee459096969212ec6b1d2d59c333b39a3e160"
+  ],
+  "native/dd_ik_hip.c": [
+    "port",
+    "3e3b47d6b0ba5b506793f203badff0d6c5186dc6d899fccac5be5ab86feb2810"
+  ],
+  "native/dd_ik_hip_hooks.cpp": [
+    "port",
+    "29f269fed68902ba5f8caf1f1684d457054e5d55137f1e9e1d3d293fe6e660ea"
+  ],
+  "native/dd_ik_limb.c": [
+    "port",
+    "32be8824e2cabca52326fec700f2ae66c0356fd9e10009274173f15466f626a7"
+  ],
+  "native/dd_ik_limb_hooks.cpp": [
+    "port",
+    "13c09df082fed3625b9eb05ed6734e28184edadb4461f9002a8a25d48bd5d038"
+  ],
+  "native/dd_ik_scoped.cpp": [
+    "port",
+    "d354e3087faee4fcced2c8a76aec02b8510b1ca691c9b2e3f91aaa31a3b7dcee"
+  ],
+  "native/dd_shell_clip.inc": [
+    "port",
+    "c6e878958842119e16a46a2741ad07149bc043ae3d276fe97ce0c0c6364452b9"
+  ],
+  "native/dd_shell_cover.inc": [
+    "port",
+    "79b98efd93fcb31331302c86268beb7a4a23e0333ccb6b6e77e5969eb96c0694"
+  ],
+  "native/dd_shell_differed.inc": [
+    "port",
+    "e15e987ab926ccd195e09f7784640d13d6753baa5a61d776c2a929d83100935f"
+  ],
+  "native/dd_shell_field.inc": [
+    "port",
+    "f847ce1a85afcca2be6daa221a597fc79fe6d7ab81a097d1448e0a5e9469c34c"
+  ],
+  "native/dd_shell_mesh_field.inc": [
+    "port",
+    "47a8d499483187a09443f5ee1e2f841f9ec5da56aae5d515c6de0c84be4a9cba"
+  ],
+  "native/dd_shell_rows.inc": [
+    "port",
+    "4582418d33d0ae0dfff745c82d2edc375b314390df8bec8f1dcda3e0ee2b470c"
+  ],
+  "native/dd_shell_sampler.inc": [
+    "port",
+    "36c87dede79af91c2758a62fb4e6f33017135abdf4ee61d943db46b4c9c795f9"
+  ],
+  "native/dd_shell_sparse.inc": [
+    "port",
+    "d9fd9e564cac07c2c82a2a69b7e66928d1d468911c7322cc036fd69a6690080d"
+  ],
+  "native/dd_shell_type11.inc": [
+    "port",
+    "68dce06b7e82fef488df70fa53f83ed3cd77f1988f7a21a291ffa77f90fd29dd"
+  ],
+  "native/debug_font.c": [
+    "disc",
+    "25b3c39ff8ca8ff239b5334693a2ad7947f560ee29453c5b47b72dedaff479da"
+  ],
+  "native/decompress.c": [
+    "port",
+    "6743e6968c9098dd1ac2bf422709f46992cdf07ea8ab328f97cf52af1fe4395e"
+  ],
+  "native/direct.c": [
+    "port",
+    "9d49dca179404b41e8e1badae30b9970a76334049c88a59ab256c79704ad5d14"
+  ],
+  "native/direct.v.pica": [
+    "port",
+    "8b0787cd860cd7b5cdca8ce308d427ef6d0e4c7e1ae1f5c80b5c662aa41fa811"
+  ],
+  "native/direct_shader.h": [
+    "picasso",
+    "3ade12caa707d086fe8986b33a8566e2f30c2446ffef9519544e18c52dce894f"
+  ],
+  "native/disc_io.c": [
+    "port",
+    "3358f2a5874da6466477e339b4442637b78916ee58f8416105755d1f58b94725"
+  ],
+  "native/draw_buffer.cpp": [
+    "port",
+    "702977e996a233942ff472331ccedc729a6585dfb0814269160ab5d21318d8c1"
+  ],
+  "native/drivers.cpp": [
+    "port",
+    "2a557fc5415912a2f72edb694acb62c218e5fefcfb737288c047e13e6c2ba3b4"
+  ],
+  "native/dsp.cpp": [
+    "port",
+    "b53062370e7ec3a72b0b91c3a459a86d8a57f253b8c50098ed360bf7e6bcdf69"
+  ],
+  "native/dsp_ai.c": [
+    "port",
+    "02f0f54dd7e8134598834c170d0a061b823945f4ae4667960fda9784b62306f6"
+  ],
+  "native/dsp_output.c": [
+    "port",
+    "47a7f54a08c18304dbc91f2d9c5495c5e5492c755102038fe7c3e92f2c20b002"
+  ],
+  "native/dvd.c": [
+    "port",
+    "da2852884bd02e5abd81a60ff300b23d18862b911eb6bff63d03ba37efec866b"
+  ],
+  "native/effects.cpp": [
+    "port",
+    "47e5205536c8685b27e5e82f10bb39fd295de24d43d0a31793805ac1adc0f20e"
+  ],
+  "native/eye-slot-plan.inc": [
+    "port",
+    "2a27a2af6b0462f5fcb8920f736b2d367fb3e995ba358a8de1a5c90ba54dd68d"
+  ],
+  "native/flare.cpp": [
+    "port",
+    "163db72d8f8e61a8943883522abbff0b0e76af1cfdf309f4402fb3178c06bd53"
+  ],
+  "native/flare_calc.cpp": [
+    "port",
+    "9d2dc39df6fb1bea8c6d3a92fc89c48e350e522ec6577749abc18fffa09589bb"
+  ],
+  "native/flare_layout.cpp": [
+    "port",
+    "47687c5aeb9258e0cd3621ddb7fde85dc67260bdf2ed09bcf6db4cdbee4f789b"
+  ],
+  "native/frame3ds.c": [
+    "port",
+    "574d401779acc1449a7cb8bcf126c9a0789f89e6df16a2513dd55d84c2b02a4e"
+  ],
+  "native/geo_contacts.cpp": [
+    "port",
+    "05d9e52e083dc508174675a3f553eaaf42904bfb920f9595fd753da3946f660a"
+  ],
+  "native/geo_draw.cpp": [
+    "port",
+    "b603e1ad240dc61c3da02e9cc4865ac4250eab7c9ab16788c9a712bd8773bcdf"
+  ],
+  "native/geo_factory.cpp": [
+    "port",
+    "ff20321f0e22bfaa3df840202c7f16262b5ab5592736682baf1b2d3e47dc7d12"
+  ],
+  "native/geo_material.cpp": [
+    "port",
+    "41a4706e8452adfcec8ebc1b2d1367386c22d8ce6d3d7cdc56f9f4b288f43d16"
+  ],
+  "native/geo_models.cpp": [
+    "port",
+    "6b73b1c0f3ba4696e36d863e82bedcaae6966edefef5f810bd996155798af7e8"
+  ],
+  "native/geo_reset.cpp": [
+    "port",
+    "4403706625fdf73ed7e928e864db1be8938707efa9917a0ab262f3098ca59156"
+  ],
+  "native/geo_scene.cpp": [
+    "port",
+    "2ee9ba93a7aab25c6facfe5bab6304e0869aba7ce2cd92918b162e7a8306a3cf"
+  ],
+  "native/geo_views.cpp": [
+    "port",
+    "5bb5efa85bd64feceb4fecd568413a079902af949dbd37433088b9a54525b866"
+  ],
+  "native/geometry.c": [
+    "port",
+    "91cccffa795d9a69a94330fd001c83d07b6ff82b9672dae78747e59b63d7e56c"
+  ],
+  "native/ghost_scene.inc": [
+    "port",
+    "66c3960d88c20243934f800a23cf6500d9b80551419492171eb64997c0e82f83"
+  ],
+  "native/hanabi.cpp": [
+    "port",
+    "f277336260ad7bcffd1aaa31de4132c39e78521b4976ff862b3b0d2f99853934"
+  ],
+  "native/ice-cache159.inc": [
+    "port",
+    "d1c8d8188b8ac5f1b68d0697c2b2014000a5bb8f7082269df7064bdeda8236e8"
+  ],
+  "native/ice-commit159.inc": [
+    "port",
+    "8549983f573ca86fdf136aff5586f6acace9590def06814c543f66f03e191929"
+  ],
+  "native/ice-math159.inc": [
+    "port",
+    "5a08c1f74acb22e906c722aaf9e43e23183c0769a60731c0f7a60147a00e03ad"
+  ],
+  "native/ice-render159.inc": [
+    "port",
+    "f786debbff2652bd815ed949e28e1cd4716a9d2043d22ffa6b1d035ce3524df9"
+  ],
+  "native/ice-types159.h": [
+    "port",
+    "518128da52eaedd70bca5da6d23496e6368c6d5ab1fe57e91c4e7e869282d381"
+  ],
+  "native/input3ds.c": [
+    "port",
+    "dd6e329586a26213265522b9684f8c4210163a08bec855ececcdae81ffa3b99e"
+  ],
+  "native/instance.cpp": [
+    "port",
+    "3cb04ca51f27f9c10efd0f8d458abef78e5353267467ad1586a74c450330a5f8"
+  ],
+  "native/item.cpp": [
+    "port",
+    "a898e7959a81835434b6a22bb024f58d85ca8394e10dcc1dce6b530d1c063fdb"
+  ],
+  "native/item_collision.cpp": [
+    "port",
+    "7356d0f4950665c29cf1ec8ca369f555ded1977b426b709946121853f423a77e"
+  ],
+  "native/item_data.cpp": [
+    "port",
+    "570c152655bd41d9cc96b3939f15aae7e966b18da57ec4148cc22f83b4d565b3"
+  ],
+  "native/item_manager.cpp": [
+    "port",
+    "4c255ee3bb24d1ebc5f2bb00349ece78cf8504491978f98885425e9a64d66d67"
+  ],
+  "native/item_motion.cpp": [
+    "port",
+    "9a5cd4a7bc4139cb51c611644e4503ea72fc73484fa9ac511b82c0b44612f9d1"
+  ],
+  "native/item_response.cpp": [
+    "port",
+    "0b86960ecfe8dcf45f4d9830883727e0009bb7d40b4732708ec84ffc257d354f"
+  ],
+  "native/j3d_state.cpp": [
+    "port",
+    "049d0d6e5462ae4e0a2fa69e5f422a47062bcdd1aaad82e6c367a6e9fee3069f"
+  ],
+  "native/kart_data.cpp": [
+    "disc",
+    "79e33e3c327c85ef1f0c9d51e1d535f8f8fcc0c03a332ac5da86718a91544b14"
+  ],
+  "native/lan.cpp": [
+    "port",
+    "916582a06d4aea7659ae49f8d4d5859076713f3846d4f7a0399a74dd6ba9d65f"
+  ],
+  "native/lower.c": [
+    "port",
+    "d7f420d38df45bd896c3da3e8152e62b2867cae074fe4ed2c02774ac8c08de0f"
+  ],
+  "native/material.c": [
+    "port",
+    "b2cf99e6334bc41573f1576a4f215ef6e0f857a4305fd09778e384134c17c59e"
+  ],
+  "native/mesh.c": [
+    "port",
+    "88b416cd44c72c2ee2273729a5e452c179e58b5c242eaf7ea89b343bd3a3db28"
+  ],
+  "native/mesh3ds.c": [
+    "port",
+    "ab2100263d91cbf38cb8594fe7b66cf17e77f1a32bdd47b476563ede91b4a106"
+  ],
+  "native/model.cpp": [
+    "port",
+    "081fca90836f0eb2dc4f80dad3e5cc96be491757d84b1e4e84a022080d93ed75"
+  ],
+  "native/model_texture.cpp": [
+    "port",
+    "826d4af15e60b9494e153d6e43f08ff0ba754cea05d5deebff6d7c4f8d75e88c"
+  ],
+  "native/object_pose.cpp": [
+    "port",
+    "5b7246f4f41e051d3c571fda568c70af7b7c723044ff88c0083509f7550f1f57"
+  ],
+  "native/padclamp.c": [
+    "port",
+    "583580ddd5c83352685dccbbbae6737e2175b3a4be93b5647e1ff269f014f668"
+  ],
+  "native/particle.cpp": [
+    "port",
+    "f0c13cb7e1b8e8a6614387e25430b96f03d7db486fa600e13ef5ad825328fa8f"
+  ],
+  "native/particle_data.c": [
+    "port",
+    "0f26966288fd6d41d4f797c1adaa1b6b87f57145bf9374a33eb0a6c9b8e72313"
+  ],
+  "native/pica.c": [
+    "port",
+    "6f331411eb26dfc8c74b23823e3285f2ea05ca0ac9114ca58eb94bfdf11e1ac4"
+  ],
+  "native/platform.c": [
+    "port",
+    "beda3ecd2dbdcebda9832ab9d971b6a7f2c8dec5fb76d2331b96537afea67785"
+  ],
+  "native/points.cpp": [
+    "port",
+    "b095642d7b81eb894115a810f2f8ba7e86769a8e2740898f6e3a8dba5ad4f0a1"
+  ],
+  "native/pool.cpp": [
+    "port",
+    "0608b1e34e98ec005d09e62c1924c0abaa7ade755562d362359fd9a474ebf8ef"
+  ],
+  "native/primitives.c": [
+    "port",
+    "272006899a42bf9b0fd76b11ddb1ea864ac0dd14a0d635e57c59ff9dac37b787"
+  ],
+  "native/projection.c": [
+    "port",
+    "af41c4d5f50d0dc73c6eb7b2fb1d94a2feaa41b80fe8cbbcabd04bf524a391c8"
+  ],
+  "native/puddle.v.pica": [
+    "port",
+    "8885afa7e7794b4e8795632036ec6bc07a679c48ccc2723dbb3d004851688055"
+  ],
+  "native/puddle_api.h": [
+    "port",
+    "1dfaa33b35918d45bd6774e24efcba6df024bc40ada374593d9ea8d297fc595d"
+  ],
+  "native/puddle_color_table.h": [
+    "port",
+    "a0a0d237a0be676b2b157614dc697de2dfe2f0897d3ef0b082ee2183f47bbd33"
+  ],
+  "native/puddle_faceatlas.c": [
+    "port",
+    "8ba4eaf85247689bde6fb1147d29921d6a4f36076ceef2299e3dd322d6ff1ff9"
+  ],
+  "native/puddle_fog_bp.inc": [
+    "port",
+    "f5ac9e8bfb62ffda9111752200e08b8328fa0a2d5aa30267450f4fc83a555fd9"
+  ],
+  "native/puddle_fog_exact.inc": [
+    "port",
+    "d055fcd06fe36ccbcb2a59a40e19c459c3694e6ef257cb0bec646d2839d8ccaf"
+  ],
+  "native/puddle_owner.c": [
+    "port",
+    "cd1c7eff37232c896a937e73abcfbe1fb233c94b5c1bd47b6fa191c4fbf37073"
+  ],
+  "native/puddle_owner.h": [
+    "port",
+    "cac8004507f5b19565d3b77a8c328477f6b892f4fd39313ce6928c3366cc2307"
+  ],
+  "native/puddle_render.inc": [
+    "port",
+    "5fd226b4448bd48488ec4975b4020b9635526fdf6b4505ce024563ca0729011d"
+  ],
+  "native/puddle_sample.c": [
+    "port",
+    "73c6e1181f7465a8e96e41311b3a50c3d9dd245edc14193278629bf7669b1ee1"
+  ],
+  "native/puddle_shader.inc": [
+    "picasso",
+    "104652bd2c5431edc2745c911b7ad93ff23cbf3d2a7561ca182cd455961acf79"
+  ],
+  "native/puddle_sites.c": [
+    "port",
+    "75299455d3e0092726097ae9b2a6dce4f63e471bc01bfd3527ff674a0c5a1617"
+  ],
+  "native/race_items.cpp": [
+    "port",
+    "6f5c2adde30daf8e50400c777f61e5cbd069b7e3c662bd2cdd17357a82b1daf7"
+  ],
+  "native/race_samples.inc": [
+    "disc",
+    "cbb28c697a74f8cfc3996e2477cf8f3dd7860ea71c032513016939d7151184da"
+  ],
+  "native/rainbow-gx149.h": [
+    "port",
+    "14587a5279b91cf6ceac0426353a5709bf22ca8822a7372da1d1fd259b8e821a"
+  ],
+  "native/rainbow-render149.inc": [
+    "port",
+    "f39351de51615bdae19812ee7d437f3234b6de7c1e2cb58562c90e29244259a0"
+  ],
+  "native/rainbow-row149.h": [
+    "port",
+    "031eb71404dd971748f2525a217b80be6d90cab91945a020567ed8b2dee73e07"
+  ],
+  "native/rainbow-sampler149.h": [
+    "port",
+    "365009aa85f377f499ff1b485cd7b7718b19360c17f6f4a804181aa92c04be52"
+  ],
+  "native/records.inc": [
+    "port",
+    "4d33f81423ea723ea772db8ddc573da44649f75d23e044412cdab3ab27240987"
+  ],
+  "native/resident.c": [
+    "port",
+    "44737ab9bc4e3b9b1eb4d1b420deedf573910f2f8c6498685de160f5dca19ca0"
+  ],
+  "native/rivals.cpp": [
+    "port",
+    "ea9d1a678bd299cbbb7fe5e7ea740e70510d0f814a8a6e0872cb6745f474a288"
+  ],
+  "native/scenes.cpp": [
+    "port",
+    "bea1c129f7b6b73ef93a00898f154448dd6005b86ac8ca2fa6433b4470735c3e"
+  ],
+  "native/selection.inc": [
+    "port",
+    "f977fb70ced0837028ebd82f908f7909844008192797753ecfc094c8f2fac824"
+  ],
+  "native/shadow_overlay.inc": [
+    "port",
+    "78c65534921f57c11f734200554237bcc8ed2cf332db7ad8f1ece24b5e02b7f2"
+  ],
+  "native/shape.cpp": [
+    "port",
+    "77f44de855265dba340d3ac3c98798ebe4923b79cbf30cb3ca392093703999f2"
+  ],
+  "native/shell.v.pica": [
+    "port",
+    "e5aae22d7e6d8895183865fcf9872eaaf0d5948476cc223834cf738e2cb18b2a"
+  ],
+  "native/shell_render.inc": [
+    "port",
+    "40d5a3895e0a672e22bf7ab9e98f4b9d05d03620f16f8bbc2360eb9de8b618a7"
+  ],
+  "native/shell_shader.inc": [
+    "picasso",
+    "1839d2d7751031f5ae726f9e83d446425d7ca71e08e87948c3ef93d7e1d4f21f"
+  ],
+  "native/shimmer.inc": [
+    "port",
+    "a65f4bc4229831b2e8817be0350cc0b2834005d6fab0759c6ef34ae4b32d5617"
+  ],
+  "native/skeleton.cpp": [
+    "port",
+    "3edf9e494bdd678a2e37027a9ea3076e22fdfe5f88078a8838e10e5e8ca83122"
+  ],
+  "native/skyship.cpp": [
+    "port",
+    "01413995fa8168ea022c49b83ab2d48204d039767782264ba20e55f7476b8c5f"
+  ],
+  "native/solo_crew.inc": [
+    "port",
+    "a20cfce830c9476462bb9a50b12caf23583bebfd5c2f09cffc3ebcfdaa5504a5"
+  ],
+  "native/solo_selection.inc": [
+    "port",
+    "ffab1a3cfb9d838523f9f4defa3d8ee50428192ef3ef7a2fd08a4e88bfbb114b"
+  ],
+  "native/special_engine.inc": [
+    "port",
+    "33a6e0c4b81b692b07dfa601493768cd8ecabbd6413fa3ab5e832993c85dea55"
+  ],
+  "native/succession.cpp": [
+    "port",
+    "8b4dd036fa8c56365390e1b2c582f921b25826cd4dce56b3a57f99a2b0ec4c64"
+  ],
+  "native/sun.cpp": [
+    "port",
+    "7f6a2cb8476afc81bcda762ce459bd623d8b353604f3f43850548c81a8e57c29"
+  ],
+  "native/sync.c": [
+    "port",
+    "4cac9ebd1cfee90fc0a3e0281c17f9cbe48e90e2129d3d5c5df44518520aeb5a"
+  ],
+  "native/tables/checkpoint_visibility.inc": [
+    "port",
+    "571e4e8fcca8bee717ce561db2c0edd73cddcbb4625a2020b12ac1d77a9564bf"
+  ],
+  "native/tables/course_cells.inc": [
+    "port",
+    "727cd75232479d639080d4eed34752e4ef23a536f89587385e08c1bd549443b7"
+  ],
+  "native/tables/course_lod.inc": [
+    "port",
+    "17d5e2896c543a657a65ca995b348e127bd082a727b628e222f327e726a2aa64"
+  ],
+  "native/tables/loading_sweep.inc": [
+    "port",
+    "df6f107655e8d666a5d8203123cb7f558f2d740619b7bc06bbd38b1efd96ea85"
+  ],
+  "native/tables/material_lookup.inc": [
+    "port",
+    "5d9bc6a5c6e325e820a4063c34eb5c6fe2b4322ee965b216da64964356eca641"
+  ],
+  "native/tables/prop_visibility.inc": [
+    "port",
+    "cb776e4ab70a3c6c77a94b766877934b1213171a4ba7da442030560187e02e66"
+  ],
+  "native/teststring.cpp": [
+    "port",
+    "e2a056cd4fd987b5c9f7b0fbed1ba0e6a590f80bb5550dcf47aea5671421e871"
+  ],
+  "native/tex3ds.c": [
+    "port",
+    "f31142e503402e8ca5ae55717b19e0bd423ac412d17489ecfc4e31c11ce288d6"
+  ],
+  "native/texture.c": [
+    "port",
+    "39e46047abddb9c5504558911ec228b6dc41f75fe24f522f3957a268a7080969"
+  ],
+  "native/thp.c": [
+    "port",
+    "073c3cb07b3936172dd42e04966f1e5b58a558465c181d7732b7a68f42a68823"
+  ],
+  "native/timer.c": [
+    "port",
+    "46e717fc9ea33af3ec23403878e965d381716a31a5d4eebeb14455c4702b3824"
+  ],
+  "native/video.c": [
+    "port",
+    "ae1361ad62d7591371f3baa8f2906cead692c44e392e06753f163d9e86f7e418"
+  ],
+  "native/wario_qual.inc": [
+    "port",
+    "73909d15c9479ddaa998f50e529520257bb1d9199d22994d01b162195215bd3b"
+  ],
+  "native/waves.cpp": [
+    "port",
+    "50dd8cdea2e797fa58ea86c0a22d872aa1eee3ca3ab01579fe5e09d4345e3323"
+  ],
+  "native/wheels.cpp": [
+    "port",
+    "9fa37408cfbef855e23d700f9c9a17088c64f869534bb7b54d7d128188a95ff3"
+  ],
+  "native/worker.inc": [
+    "port",
+    "7b38ad9e0620df00969bf86b92bac522ce6084b068caa678690c669b7dc56769"
+  ],
+  "src/Bando/EngineSound.cpp": [
+    "upstream",
+    "d3820bac29a386eac6d712685c8700683167e5eab230a9812b52eeeaeae95ad2"
+  ],
+  "src/Inagaki/CharacterSoundMgr.cpp": [
+    "patch",
+    "30117a7d2ed908bf97dfb36cd33bfb1011d6567f79d88e23575c0d239cff8827"
+  ],
+  "src/Inagaki/CircleSoundMgr.cpp": [
+    "upstream",
+    "aee5d8ef1ef94d7b28944e7f107c1c8b4086f489de835b96f32df2c69f76b3bb"
+  ],
+  "src/Inagaki/CoasterSoundMgr.cpp": [
+    "upstream",
+    "275125ad69c6d421e611b5f517552496d5bedc6591a729bdbd64c13bcbb49a78"
+  ],
+  "src/Inagaki/GameAudioArcLoader.cpp": [
+    "upstream",
+    "c641fd6a1a180bf507d73309f6c8e841ec967fa16ebf9a04ae6b5a3a9e67d89a"
+  ],
+  "src/Inagaki/GameAudioCamera.cpp": [
+    "patch",
+    "ec7d1e8ae105034da93c50d3e3d61a142a6ec2fd239905e87c57ff9d325a5e71"
+  ],
+  "src/Inagaki/GameAudioCommon.cpp": [
+    "upstream",
+    "9d469ab206d586ac3465a1c2852962a0905ecfc785ecca8fafb5e66486fcfa32"
+  ],
+  "src/Inagaki/GameAudioFxConfig.cpp": [
+    "upstream",
+    "b0ad223fdb43082c3c9907e14ddf0899d3ecc0d1e54567f43b99a074be05d2b2"
+  ],
+  "src/Inagaki/GameAudioHostIO.cpp": [
+    "upstream",
+    "3ac0ff31faf62cc0e622c569e85f06ef1613dfe76e1ba4a54ea3a1136e431f84"
+  ],
+  "src/Inagaki/GameAudioMain.cpp": [
+    "patch",
+    "8321b1ace5011a35011ab171b84a8a49beec66401e9c41adac5a59271991a93d"
+  ],
+  "src/Inagaki/GameAudioMgr.cpp": [
+    "upstream",
+    "93f33f5d12a9244ec0c56756a59cf484a65adcf7027ab098d8043724781ebda3"
+  ],
+  "src/Inagaki/GameAudioParam.cpp": [
+    "upstream",
+    "01aaf4e76b6639a0f616fc87e80fdc87ed1d98579a40fe48b2f49b88d83726d0"
+  ],
+  "src/Inagaki/GameSoundTable.cpp": [
+    "patch",
+    "747bcacc148761affed651438d96030e17708660400ff3592538f61e98d07906"
+  ],
+  "src/Inagaki/KartSoundMgr.cpp": [
+    "patch",
+    "9e71253b50640f2e0175f72180ecdda7c72f1da43844431520696971319768cf"
+  ],
+  "src/Inagaki/MapSoundObjectMgr.cpp": [
+    "upstream",
+    "69538003b5204781ed1a158e9ebe2485207bfcd8a02a1f05a651db8939ff4b08"
+  ],
+  "src/Inagaki/NpcCarSoundMgr.cpp": [
+    "upstream",
+    "8e3f47d91bc5a24cd570d5146936452fadbe83b39f47bdf2e8f5d477670c29ad"
+  ],
+  "src/Inagaki/ObjectSoundMgr.cpp": [
+    "patch",
+    "0f32f8b15d8c4a36edf19a019b4d5f23b129ad5b8b7870b5d59671289ef8fc76"
+  ],
+  "src/Inagaki/RockSoundMgr.cpp": [
+    "upstream",
+    "d1cbd537ea2d27a78fb4729169a21ba30148dae66651d2dc0ad99b0e41e83aa8"
+  ],
+  "src/Inagaki/ShoreSoundMgr.cpp": [
+    "patch",
+    "6fe839779e23b4dbaf2cc946b6c2604cf56c1c313833c34eebb0f834f0481a78"
+  ],
+  "src/Kameda/BattleName2D.cpp": [
+    "upstream",
+    "5394164c2f39404e040bc593ef0acca804bff568205689eeb3156cf8f0cca160"
+  ],
+  "src/Kameda/BombStart2D.cpp": [
+    "upstream",
+    "adb3e8d214848a996c4a156119334be9d460cb9c1197753fb24ba511f5cfc6c0"
+  ],
+  "src/Kameda/CanNotSaveG2D.cpp": [
+    "upstream",
+    "32a1003313425d55bd1b1736fec2df3f0b7c59dcdf3277d737a6b6acba476e80"
+  ],
+  "src/Kameda/CharacterSelect3D.cpp": [
+    "patch",
+    "36a44daf01f042e4c8e33b061da9d8d1633896aa22d754b9283141db1c4edb99"
+  ],
+  "src/Kameda/CourseName2D.cpp": [
+    "upstream",
+    "e1d35a34a4cc286bcfeb7983502bdacf73b1a5d6a5a5ad1e49e13e94d0188f11"
+  ],
+  "src/Kameda/Cup2D.cpp": [
+    "upstream",
+    "b4279e479c51da99eec72d80b591d1164c0eceefd5c88dc421a210d2cb060185"
+  ],
+  "src/Kameda/Demo2D.cpp": [
+    "upstream",
+    "cb2f173b1db2eaa402885e7a7f739604adb0c457d1f02c0210ab93d233f89dd1"
+  ],
+  "src/Kameda/Fade.cpp": [
+    "upstream",
+    "d3d1a117c4fb89673c1a17a2e5c5c388b7a859eca986c720b173893e7d8c6729"
+  ],
+  "src/Kameda/Go2D.cpp": [
+    "upstream",
+    "1432fb493aad7fdb25287fb9e827ae6dd71d7343b954b5ff4f2e2e1fabdd15eb"
+  ],
+  "src/Kameda/Go3212D.cpp": [
+    "upstream",
+    "fd7482060a2bbbf5e8e8c4ae4a9d41f579b986806cbd93926976249a73639a33"
+  ],
+  "src/Kameda/Goal2D.cpp": [
+    "patch",
+    "cffd0fcaa67060c5f17aa16d6aed72eb2fe5addac6a1aabfe21b1faa171e4752"
+  ],
+  "src/Kameda/J2DManager.cpp": [
+    "patch",
+    "3822ad76a67bfb7f7d382a9f058d8937b1a28238a68d58476993c2d02c5a06be"
+  ],
+  "src/Kameda/K2DPicture.cpp": [
+    "upstream",
+    "0bca6e4ef9e818ca1d4f65c84f4c64b0ddff5c85a2a99e8483a3632616cace64"
+  ],
+  "src/Kameda/LANNum2D.cpp": [
+    "upstream",
+    "0fbe53c07178ccfdca27d56b1afe95a2dc66fab0d6b64d7f9ade4f3d9ce36bdc"
+  ],
+  "src/Kameda/LANResult2D.cpp": [
+    "upstream",
+    "61008ad4ea9472b88b6b555059b832e2d43c44ced35e3c8bd3b2667352c75b69"
+  ],
+  "src/Kameda/LapGhost2D.cpp": [
+    "patch",
+    "50354bfe462626873f03fe9683b9fe6831121864ab8ee4d469cf1259b19dfc06"
+  ],
+  "src/Kameda/Mario.cpp": [
+    "patch",
+    "923c8beeec0b7a77116c524b3278c5f00a1081b133281aa3be8e5564427083e9"
+  ],
+  "src/Kameda/Motor.cpp": [
+    "upstream",
+    "3b2613e3a4a8ce87fda2f2b124c466976a2b1cf460649d6b5bdca4f0bb6c9fc1"
+  ],
+  "src/Kameda/MotorManager.cpp": [
+    "upstream",
+    "773533aca60ecb4c8186cdb5db8cf2859b6ece37b8df9b9ae7979418e63e3fa7"
+  ],
+  "src/Kameda/Pause2D.cpp": [
+    "upstream",
+    "63db45903ef2241a3a13adb8767cde75de28ffb19e1ff1bdb49f707c0c9e055a"
+  ],
+  "src/Kameda/PauseManager.cpp": [
+    "port",
+    "464692b9179a90ea6ae55cd6b07a17242af7585c225ace6566241550c8d3ed70"
+  ],
+  "src/Kameda/PreRace2D.cpp": [
+    "port",
+    "6a82f7a751f76a660e28d4669a1516dff6d3319742ae5f28400b49babf5335e9"
+  ],
+  "src/Kameda/PrintDvdError.cpp": [
+    "upstream",
+    "12c5ab9bab93644758c2ae72bfaf98e5e79134061fc56f563fd2765cc8be4db4"
+  ],
+  "src/Kameda/PrintMemoryCard.cpp": [
+    "patch",
+    "91046ff8e357e164001898fe9fc5e844cb8c6cb7dcf0516f4261ec228fe68445"
+  ],
+  "src/Kameda/PrintProgressive.cpp": [
+    "patch",
+    "c53672c084d407e9ba041e97ecc4e4126c96e0ffa542040c482ce295a825e8af"
+  ],
+  "src/Kameda/PrintWindow.cpp": [
+    "patch",
+    "dc9b8d971cd6d89fd97f347be8202f6dc01db98ca8ba5d7d377c37f6cc65ebe6"
+  ],
+  "src/Kameda/Race2D.cpp": [
+    "patch",
+    "ee3d90d49a384eb80021d52a07ec348eeedc57760d8350272e2ac973d340e295"
+  ],
+  "src/Kameda/ReadPrintMessage.cpp": [
+    "patch",
+    "1a3d1c5431bf1ed033b4ec77acd6babbe5ffe2ffcffddfe51f2a1be8ae415cb6"
+  ],
+  "src/Kameda/Result2D.cpp": [
+    "patch",
+    "4f0c4877a3c34220c0105e7d9ccb76ad52e119850e1bdbbd4c75234b4d4c13ba"
+  ],
+  "src/Kameda/Scene.cpp": [
+    "upstream",
+    "68058f71470bc04342437fae8d70e5b41365238c424843198b4020fd863c0f22"
+  ],
+  "src/Kameda/SceneApp.cpp": [
+    "upstream",
+    "0b5a32bcdec82c5195aab636bb8c816c82402c91a2747b1286807eb588fc011d"
+  ],
+  "src/Kameda/SceneCourseSelect.cpp": [
+    "patch",
+    "2b790459c928dff43880014ed5e3d1efdb3d2fd0e79496a5edc3d1fd7ed208db"
+  ],
+  "src/Kameda/SceneFactory.cpp": [
+    "patch",
+    "3a2d0215aa39efd739b90d6633efdece9c5131d78be383284fa7c3b0a461f0c2"
+  ],
+  "src/Kameda/SceneGhostLoadSave.cpp": [
+    "patch",
+    "0bf73ea2f9581f8feace3986dd10d0bd5eb69f1093825e10196979d445d769ba"
+  ],
+  "src/Kameda/SceneLanEntry.cpp": [
+    "upstream",
+    "5cd68edafb94b29e11899ed99c9157aa3d52e7c91fb042bfde8464c58779f247"
+  ],
+  "src/Kameda/SceneMap.cpp": [
+    "upstream",
+    "227a1400e4f5500ad86e395c0433dd24a1dde00177ba4d6dcb1d1b50104ee7ff"
+  ],
+  "src/Kameda/SceneMapSelect.cpp": [
+    "patch",
+    "9d8f4560022771b43f5fdea619841db3fa90e887b5e59b75a4d0a77a1e40df01"
+  ],
+  "src/Kameda/SceneMenu.cpp": [
+    "patch",
+    "a2b6acf4cfa601496a90bc35cec8d6ef8b33f171f6277b8af952c39255ac12f8"
+  ],
+  "src/Kameda/SceneOption.cpp": [
+    "patch",
+    "3227faab3974c559a7d72dcae7c43163a528e8e019c801ebde0fcb72587b4a67"
+  ],
+  "src/Kameda/SceneRecord.cpp": [
+    "patch",
+    "68c4b1a7e7def9c5b75ba4d4c8736c6713a824b1cf8a1b3a7603e7d359420f65"
+  ],
+  "src/Kameda/SceneTitle.cpp": [
+    "patch",
+    "3113d9167b86bb3660d059906d0b7a5c44443364bceb2b0c97f881c25bad1578"
+  ],
+  "src/Kameda/SequenceInfo.cpp": [
+    "patch",
+    "57d00f56033cccdcaa1ce059eca37a170f3d24a1618dec49f9b2b345cf8712d3"
+  ],
+  "src/Kameda/Task.cpp": [
+    "upstream",
+    "a19e581d1827d1b23b655732af3d994e5437c13a223844a0d14e3500db2f5244"
+  ],
+  "src/Kameda/WipeManager.cpp": [
+    "patch",
+    "cdf0fbb6a0a2594b692bf72110406ed0fef1a718c104267f73f6cc350b7fef8f"
+  ],
+  "src/Kameda/pause_help.inc": [
+    "disc",
+    "57a88ddcf74402237b7e96161cd2b40371fe718013430a3e102c1835c33c8d51"
+  ],
+  "src/Kaneshige/BlurScreen.cpp": [
+    "upstream",
+    "36217e16bfad9202628e5acdf3549a3db750257185cda1bb211b767bf22cbcf6"
+  ],
+  "src/Kaneshige/CenterLine.cpp": [
+    "upstream",
+    "42926d7feeb063e79c8cb17cc4a574ec1a11fef065068692ee60cbcfd75e921c"
+  ],
+  "src/Kaneshige/Course/Course.cpp": [
+    "patch",
+    "bb551e3ba1247abd7663df3984e6d99b5b3b400a94483ec8b552500206c9b3f3"
+  ],
+  "src/Kaneshige/Course/CrsData.cpp": [
+    "patch",
+    "fcddb1e0ac5308936bd1a6374faee87f959486150619f624b1d57c4e2f1d3f98"
+  ],
+  "src/Kaneshige/Course/CrsGround.cpp": [
+    "patch",
+    "c6290e55a0b548bcde0ba565024f6385e7dd2ce2b73dd8932af474bf5c928ed7"
+  ],
+  "src/Kaneshige/CrsArea.cpp": [
+    "patch",
+    "27922da4e95fed88c2af1e728cde7a45637e1a88c6ed5a6778fbb6d2926a0230"
+  ],
+  "src/Kaneshige/DarkAnmMgr.cpp": [
+    "upstream",
+    "0ef7b6cb909bc02331d4885867b76e20b8dfe436cce7387cbec5deb34a657ab3"
+  ],
+  "src/Kaneshige/DemoTimeKeeper.cpp": [
+    "patch",
+    "ae883960e55d4ef3b911507249be773542279bfb30b65a8a4e1d895fe9dd0e4c"
+  ],
+  "src/Kaneshige/DrawBuffer.cpp": [
+    "upstream",
+    "9734dbde8eae434617d2e41762a28fda87fea7be6bd21d40126989138e327f7f"
+  ],
+  "src/Kaneshige/ExModel.cpp": [
+    "patch",
+    "c613778eb53d4e822bb01570e719a7a4497973036660adc87ea3ffd88395e43d"
+  ],
+  "src/Kaneshige/GeoAirJet.cpp": [
+    "upstream",
+    "77711cb34c367d9710d62ba32877a511a3074f569e197c62344efebc8ad118c1"
+  ],
+  "src/Kaneshige/GeoBombCar.cpp": [
+    "patch",
+    "3e2d669461afc185c9f3f249ca22e8085f9c2447aa44e4f97f57712d5036ee7d"
+  ],
+  "src/Kaneshige/GeoBus.cpp": [
+    "upstream",
+    "d0317d32402fda3f5e7a77c10c528218ef72d8918a1b7edb03e0d27770049cec"
+  ],
+  "src/Kaneshige/GeoCannon.cpp": [
+    "upstream",
+    "d15cd6e676f550cc585fe6d499614c6869b8847f50aa214c17b7ce1c284f51bd"
+  ],
+  "src/Kaneshige/GeoCar.cpp": [
+    "port",
+    "91423650efc96bb03c0bb6da0546231d792c969ff6c834e1b70ccfe0a9f2a86e"
+  ],
+  "src/Kaneshige/GeoCarShadow.cpp": [
+    "upstream",
+    "6a40803f48b6ae0f03b0f5d83ecab4fb7005b086b642bee5a58ab873e96a9c13"
+  ],
+  "src/Kaneshige/GeoDkCloud.cpp": [
+    "upstream",
+    "359fb63e56a85a76f90c3271149609ecb60b0ab632cc8261f2415295f9f6720a"
+  ],
+  "src/Kaneshige/GeoHanaBody.cpp": [
+    "upstream",
+    "c94077d2b6faa75719928840ad4559efbea6b4c8885b02e5d7e857fe322927a3"
+  ],
+  "src/Kaneshige/GeoHanaCar.cpp": [
+    "upstream",
+    "7244ed59d6cd32e0fe84e0fab02f6807931fb8a7fcaa3723159712878e1c4d1b"
+  ],
+  "src/Kaneshige/GeoItemCar.cpp": [
+    "upstream",
+    "36579597a3bacf1f0c516850e7477aac0eb2e2cba17976fa6730adfb70222b46"
+  ],
+  "src/Kaneshige/GeoItemGen.cpp": [
+    "upstream",
+    "e727e18040019521fc88b6305a0e78811ea8e4ebb7e243002cddc7c69b1fa1cf"
+  ],
+  "src/Kaneshige/GeoKinoCar.cpp": [
+    "upstream",
+    "fd3902348c907d857b8eb1293cd7ea6f7e720dee5ae83886c396be46e0b5fc3c"
+  ],
+  "src/Kaneshige/GeoKinojii.cpp": [
+    "upstream",
+    "d446de28a4838c0608c13c846dab4fdc2627c439b80858d5b052e80dbab58324"
+  ],
+  "src/Kaneshige/GeoKuriCar.cpp": [
+    "upstream",
+    "b40419386b8727c5359f66981167d7c6b93f4c7b6e1e6a4e09460c3aabb4a1f9"
+  ],
+  "src/Kaneshige/GeoKuribo.cpp": [
+    "upstream",
+    "a7f2041ada6b63a4a1f786761f546f14d640b36d1831fa08c74fcbebc334900e"
+  ],
+  "src/Kaneshige/GeoNormCar.cpp": [
+    "upstream",
+    "4ccd0de956ceb34a7779ddf2ba1d534739a5c3aadc841137793cd7606268ac28"
+  ],
+  "src/Kaneshige/GeoPuller.cpp": [
+    "upstream",
+    "37866205c750b7dd94ec68bcca473988e059f9e897d7256978120a80e833ab4c"
+  ],
+  "src/Kaneshige/GeoRabbitMark.cpp": [
+    "upstream",
+    "7eba8003f4fc49c280c074cd20f98ac49508208dc36d11d2c1791af784f1447f"
+  ],
+  "src/Kaneshige/GeoShimmer.cpp": [
+    "upstream",
+    "94ebba234d4d5b3e47b4092d5f0acbf16a7c30155fbe6f2b957c8dbf55aa5158"
+  ],
+  "src/Kaneshige/GeoShine.cpp": [
+    "upstream",
+    "f5e95cd375dec30f9ce7d00bb437e24f188abb65e30aa7aef0f25a852b7ed407"
+  ],
+  "src/Kaneshige/GeoSignal.cpp": [
+    "upstream",
+    "414804f82b9c88f3ce214bbd3837ee9b7073fba79930fdf5a62dd6daffd217c4"
+  ],
+  "src/Kaneshige/GeoSoundGen.cpp": [
+    "upstream",
+    "e4ad86cd8fb595c4d6557a7940f6bd8fc4e7c84c64a2dee9e2f635863d763e1e"
+  ],
+  "src/Kaneshige/GeoSplash.cpp": [
+    "upstream",
+    "9c6123ed366bb29abfddad0805b75c48718e87e07d614cbb80dea32b80bb2af1"
+  ],
+  "src/Kaneshige/GeoStartLine.cpp": [
+    "upstream",
+    "1597c3828d2ff45dcff33e941766cf9b27723abb428ffc60df019e721ede1d55"
+  ],
+  "src/Kaneshige/GeoSubWater.cpp": [
+    "upstream",
+    "1bb410cbde2603423c6f677f637158557567d1fc6ed116163047cb63e0d8f5ae"
+  ],
+  "src/Kaneshige/GeoTideSensor.cpp": [
+    "patch",
+    "46a6a13f670604a4525363909ef0e1e826c74593fcb4044fd19ea7064720de61"
+  ],
+  "src/Kaneshige/GeoTruck.cpp": [
+    "upstream",
+    "743410e4578ac6ca9970ffc2a6e9955f39c5ad52b0719eeba69f62088287c4c3"
+  ],
+  "src/Kaneshige/GeoVision.cpp": [
+    "patch",
+    "0c24fcc2b8f016dcc9376a1c0ad5d2d8bbc891ee9f1cdbcc1675c7821fd21110"
+  ],
+  "src/Kaneshige/GeoWater.cpp": [
+    "upstream",
+    "5f6e8e49a1096878f9abb681cf36bf97a629689a16ba69277f96639d80c658cc"
+  ],
+  "src/Kaneshige/GhostScreen.cpp": [
+    "upstream",
+    "456997791cee9bb9b2092230c9c41cc7d52b6671676b003e593013c9c3066df1"
+  ],
+  "src/Kaneshige/HioMgr.cpp": [
+    "upstream",
+    "59ac0169733dd8c4df684a51d75b9ea7b34e23713b7669b84e7810f05fc5092f"
+  ],
+  "src/Kaneshige/JugemPoint.cpp": [
+    "upstream",
+    "1558a234e889eb9aa8b2af8918a5a3cca870f20964503cb388b60bd1e4f98845"
+  ],
+  "src/Kaneshige/KartChecker.cpp": [
+    "patch",
+    "0472d0da5e7a9057235f1b32d5e2252b54735da50eab4e60380bd2fd042f0220"
+  ],
+  "src/Kaneshige/KartDrawer.cpp": [
+    "patch",
+    "59bcfca8502e5e04cf2aae442664b8a506120eed749e961cfa2611914a3877c5"
+  ],
+  "src/Kaneshige/KartInfo.cpp": [
+    "upstream",
+    "c91929c890fd0b8369ef8704ad2e54a1e1b457a46297a12354439b7c3ab6e470"
+  ],
+  "src/Kaneshige/KartLoader.cpp": [
+    "patch",
+    "033f2948b8a787a5a5d1fee2f2fa5e9920ff604437f20cf3b78c763c7c510a0b"
+  ],
+  "src/Kaneshige/KartMotion.cpp": [
+    "upstream",
+    "d54df5a7a7e9badb519d52418799d579d7a1a2530e6465f9e16936c29d587911"
+  ],
+  "src/Kaneshige/KartMtx.cpp": [
+    "upstream",
+    "3c398b5d06f7a27db806fac03612e96f2ed424f1b8adb3bf60a7dab0aecc7e80"
+  ],
+  "src/Kaneshige/LightMgr.cpp": [
+    "upstream",
+    "256252b4826fcc0391c1ccc0faed5069d86dc4e55618cb878550ca28435b4fe0"
+  ],
+  "src/Kaneshige/MaskScreen.cpp": [
+    "upstream",
+    "fe67672c98fb9750a87ef9df9d0393447922ff7dd77879c6fd36f0ed84aa0800"
+  ],
+  "src/Kaneshige/MdlViewer.cpp": [
+    "upstream",
+    "a530300f50a100fe1c1f01b00cb7601d1f58f51ad4f9a78a048c8ee562a1325e"
+  ],
+  "src/Kaneshige/Movie/MovieApp.cpp": [
+    "patch",
+    "5c1a3d36e7a6e01b321216a0f07840c96a52be38d348b03426330473ac25093e"
+  ],
+  "src/Kaneshige/Movie/MoviePlayer.cpp": [
+    "patch",
+    "74f85ac8ba30a87a902975337ad52b13e390b285b899100e076f1bdb30c53b9c"
+  ],
+  "src/Kaneshige/Movie/THPDraw.c": [
+    "patch",
+    "6e9f053135b109eb755c6057ed7039bc7cb323096141d040b45728ff6f29ccf4"
+  ],
+  "src/Kaneshige/RaceBGMPlayer.cpp": [
+    "patch",
+    "9e2554c31d0bf0e7e89e79c395c4f9259423fd7ffc1c3cca95b5ebe1dea310f1"
+  ],
+  "src/Kaneshige/RaceDirector.cpp": [
+    "patch",
+    "a6b589951763e2250b87d5bf7fd79457b815eb286bc1d16dbdad8e6d2b9aa4ff"
+  ],
+  "src/Kaneshige/RaceDrawBuffer.cpp": [
+    "upstream",
+    "3c52c3e398753c4de45f280323bb550d655ba958550cfa48c0e0ab038d741740"
+  ],
+  "src/Kaneshige/RaceDrawer.cpp": [
+    "patch",
+    "f668191e9153728338a8a88a248f5bd29d0e522c5366a0eb9ad140cc8643f987"
+  ],
+  "src/Kaneshige/RaceInfo.cpp": [
+    "patch",
+    "c0cc145b682a05f67ff4c09d2fa7c1cf92b27ef80fb6709c82c667e268f1fbdc"
+  ],
+  "src/Kaneshige/RaceLight.cpp": [
+    "upstream",
+    "b73eb25ef59debd5c043ff2db3e069e45da5730404ea1c3ade90eb43b7904263"
+  ],
+  "src/Kaneshige/RaceMgr.cpp": [
+    "patch",
+    "40d86d64813a0086a2ae25796ffe5c314ae7e700f86dcc1c151a3e18e373dfd8"
+  ],
+  "src/Kaneshige/RaceTime.cpp": [
+    "upstream",
+    "e81e97b949e3c602b96f6ac6e232c38a7fe18d8cb1793007ad249d0c12a47ea7"
+  ],
+  "src/Kaneshige/ScrnShot.cpp": [
+    "upstream",
+    "7a09c7576800df1c0207624ec71aa20df7f90b446f661927f65388a9873e14d1"
+  ],
+  "src/Kaneshige/ShapePktControl.cpp": [
+    "upstream",
+    "e6eee8619cbfcf2baf859ddd6287713cb6da6a5a90e4e4e1d0f69fc2f1a8e434"
+  ],
+  "src/Kaneshige/ShimmerScreen.cpp": [
+    "patch",
+    "00fea28511fcd22ba02ff2775771169907bc6531c1096455612212611a29dd09"
+  ],
+  "src/Kaneshige/SimpleDrawer.cpp": [
+    "upstream",
+    "9ae7a5196d3a0060d22e8d67daf3d8d51cbe859d9aaa4bc35653c2d464fdef33"
+  ],
+  "src/Kaneshige/SysDebug.cpp": [
+    "upstream",
+    "ead5d1d2d20a8bc42a6b065c95719fec2e27a4bb35e3c9af27f34263dc8892be"
+  ],
+  "src/Kaneshige/THP/THPAudioDecode.c": [
+    "patch",
+    "bf0105c21c0cba13406fb84987f08afa65eb1849dd5b0aefe762f393e3653e89"
+  ],
+  "src/Kaneshige/THP/THPPlayer.c": [
+    "patch",
+    "478cb7195160b698558e19dcb8223593dae1db9c24c3a6427c46b9e01a328ced"
+  ],
+  "src/Kaneshige/THP/THPRead.c": [
+    "patch",
+    "afae68664cbf2befd0a32a7e28b03b27c4c75da3ea0595f0009f968afeff9ea5"
+  ],
+  "src/Kaneshige/THP/THPVideoDecode.c": [
+    "patch",
+    "6aff32af5c61954ec754a39402a3fdcb7717145c41855c29df8d9495ef7794b6"
+  ],
+  "src/Kaneshige/TexLODControl.cpp": [
+    "upstream",
+    "8c8d415a39b012ea2dce95ef4f40de8977e65528e48a8e33fbd40cd893e40144"
+  ],
+  "src/Kawano/PrintPal.cpp": [
+    "patch",
+    "08280381e609de663d3d5d85c225f7a545c7635b8176e1691b142b617c2efef0"
+  ],
+  "src/Kawano/SceneTitleLine.cpp": [
+    "patch",
+    "8b316c42202fb01aa309b0352832e8e40eb02910383cbd563186716229242502"
+  ],
+  "src/Kawano/StaffRoll2D.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/accessory.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/animation.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driver.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driverAnim.cpp": [
+    "patch",
+    "9b7f288b2714c86eddbcc3c0bfe8d0821b3124d2e7a586b2d75a24504996eab8"
+  ],
+  "src/Kawano/driverAnimBuf.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driverData.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driverMgr.cpp": [
+    "patch",
+    "4b580361a2b3ad871ab9d8e6f7a6f492bac4d0d2475cacb7f75120753d2c1788"
+  ],
+  "src/Kawano/driverObj.cpp": [
+    "upstream",
+    "f9a6ec77da3902b12518faa6f48c869b6fc24e4acb91a7eb51069cc7e42708e5"
+  ],
+  "src/Kawano/driverOffset.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driverState.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driverTPAnim.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/driver_ik.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/feeling.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/laurel.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Kawano/osage.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/AppMgr.cpp": [
+    "upstream",
+    "740b37da0b50919d3dcc10a0098ab39107b0fe3e34f7eedc38cc3241b9eb2853"
+  ],
+  "src/Osako/Award2D.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/AwardApp.cpp": [
+    "upstream",
+    "211199991b130a19c94fd8801a649edd5c507f5c4316605a7290d4e4dcbc1b70"
+  ],
+  "src/Osako/BBAMgr.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/CardAgent.cpp": [
+    "patch",
+    "f9a3ec579e537a6ea0923bc53398dc3a41c991f9ce820399b90eb9fa5d0989d5"
+  ],
+  "src/Osako/CardMgr.cpp": [
+    "patch",
+    "1d3319d5a34cb52f03a60d24787702db7d1283056fb3986958bf12048f131a1d"
+  ],
+  "src/Osako/ErrorViewApp.cpp": [
+    "patch",
+    "eb6599a9b3ea5605fb03d578b96691af03c102ba564b44f9b88605218c8503a0"
+  ],
+  "src/Osako/FontMgr.cpp": [
+    "upstream",
+    "c287fffc1cf2cb6c1811987d2f2ce1dac5212abb8012adf819b08934e2c63b0e"
+  ],
+  "src/Osako/ForceEffectMgr.cpp": [
+    "upstream",
+    "801deb5f159a0129ee879365cab68bb7fd885698e557d565181f90d1b0ba0ecb"
+  ],
+  "src/Osako/GIRecord.cpp": [
+    "upstream",
+    "eef60597871fc142a2f7d28dfdc7e4736b927568ee33bc0f8d4f82ffaf497e94"
+  ],
+  "src/Osako/GPRecord.cpp": [
+    "patch",
+    "a019e28a65420e01e1770567c98eccefd09a810696446543bb5e36883a6ba8eb"
+  ],
+  "src/Osako/GameApp.cpp": [
+    "upstream",
+    "a2745432c0db49ee6898c7f469d8a32e3f652bc76da835263e98a398fd0112af"
+  ],
+  "src/Osako/GhostFile.cpp": [
+    "patch",
+    "3770c18085f528f447e024b53972078e3375f260c74e2d290eab60aff1507a4d"
+  ],
+  "src/Osako/Kart2DCommon.cpp": [
+    "upstream",
+    "3074a7f8d17a53c73208a98e5d7947b62a5dc297b9ae9b36ecec61505323945e"
+  ],
+  "src/Osako/LANBackground.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/LANEntry.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/LANPlayInfo.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/LANSelectMode.cpp": [
+    "upstream",
+    "fd649b009fb802d5ca7157138758f7672104b9d4a0ecb76b902d6e67e0737dd3"
+  ],
+  "src/Osako/LANTitle.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/LogoApp.cpp": [
+    "patch",
+    "7a5ce7a244f4a9024e1428c89f63b78c784b5ba8abb11b83929da023517133fb"
+  ],
+  "src/Osako/MainMenuApp.cpp": [
+    "upstream",
+    "7a15f697155363d1773350d489239f7073f9b62656763e096e0e320f3ee78f1c"
+  ],
+  "src/Osako/MapSelectApp.cpp": [
+    "upstream",
+    "e79f72bca168cc27e1a594e37e3ac5b0db225c9adead4fb9cf584b389c5e6294"
+  ],
+  "src/Osako/MenuBackground.cpp": [
+    "patch",
+    "1ba332d47ff8742a958b77669599c38b9f46334e9a5cda148039a4cbfd144657"
+  ],
+  "src/Osako/MenuTitleLine.cpp": [
+    "patch",
+    "32526cec093c8a8da5adbf0fec3c5ae0b4c3cc51fe71b3191a21835095b96ce3"
+  ],
+  "src/Osako/NameEntryHelper.cpp": [
+    "patch",
+    "97874cd17a47848a385578119826704259595c45621fd34a09e0568008e9a22b"
+  ],
+  "src/Osako/NetGameMgr.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Osako/NetGateApp.cpp": [
+    "upstream",
+    "a29170e0a364c4e324fa5d81b28c7cb5d7629efd0a3f3db4293e479b744148db"
+  ],
+  "src/Osako/PadMgr.cpp": [
+    "patch",
+    "349b5635e3cd6954e1e41b4fd5c08f6d0f44a6e9c160db5cf194970623d8909c"
+  ],
+  "src/Osako/PadRecorder.cpp": [
+    "upstream",
+    "eb5371a55635ade90bd23ad1edc486b71f3e99bfeaba4ff3f099ebf46d8897a6"
+  ],
+  "src/Osako/PlayerSelectApp.cpp": [
+    "upstream",
+    "8617eef4cfd565a3b419f87fe0c8c9dd82c1c57c8768623852f0988668b629ce"
+  ],
+  "src/Osako/RaceApp.cpp": [
+    "patch",
+    "50066a2f9d62bad523aeeeea198ef5dc5f34fe75c8da9863bbc36edebd023296"
+  ],
+  "src/Osako/ResMgr.cpp": [
+    "patch",
+    "207b894637e62fcd2bb7e0a12ed3e77d5179700a17763995d6d61e7de995241a"
+  ],
+  "src/Osako/ResetAgent.cpp": [
+    "upstream",
+    "54891d6a418fe974a57a9242d425726785a0f65032f83f582139ad0a1bd262d6"
+  ],
+  "src/Osako/SaveFile.cpp": [
+    "upstream",
+    "e12319c8804bf35a9d71330a6bdf3a79f24dae7caa7ff015449783e7e2a24f42"
+  ],
+  "src/Osako/SequenceApp.cpp": [
+    "patch",
+    "d29e6ff5a84622501ec97f5610d2634c785897bfd6ad6582313d1d496e1118f4"
+  ],
+  "src/Osako/SystemFile.cpp": [
+    "upstream",
+    "8be2918926e1703aabf5369130ac1075cccb575e5df2adaa8ab3e95915ae2418"
+  ],
+  "src/Osako/SystemRecord.cpp": [
+    "upstream",
+    "ef8f270f391e3d78599c5a72942faf35113b2eeb88788e6d8427a056755aa768"
+  ],
+  "src/Osako/TARecord.cpp": [
+    "upstream",
+    "d3640e2499fb58d9fdaa33c9984c17a8f74f8f6b3c6063229731280b46c08f82"
+  ],
+  "src/Osako/TestViewApp.cpp": [
+    "upstream",
+    "7dd56594ff00356b92cdfd00e18c9eda5d2aaa01fe0944ff599d7cf4fcde6c95"
+  ],
+  "src/Osako/animator.cpp": [
+    "upstream",
+    "da82cc8a1af19e647aa1dcee9567f91429cb5dadfb84aeacd9c987a957b05f98"
+  ],
+  "src/Osako/clock.cpp": [
+    "upstream",
+    "bc82dfcb6ce8e7dd22c133d02aa57372a1c308439039377a6d7f617c823c9e3b"
+  ],
+  "src/Osako/kartPad.cpp": [
+    "upstream",
+    "97dd7939f4b94566e47a8cf70f6ed8b8e34031d29530ba6e4e289422e768b6dd"
+  ],
+  "src/Osako/main.cpp": [
+    "patch",
+    "bdb84fe06d29fec3937a594b384bde801917749604e5899cda09a42b56e12f8c"
+  ],
+  "src/Osako/password.cpp": [
+    "upstream",
+    "df742f0b16199164c8bcb929ba21c453536abe303e54045e0c416f68d21b80a2"
+  ],
+  "src/Osako/screenshot.c": [
+    "upstream",
+    "5a1a2126231bd73326d08e2b61e2568f0088f3b11f256512ae9bc9e5b242c0fd"
+  ],
+  "src/Osako/shadowMgr.cpp": [
+    "patch",
+    "a1f8ddbb479ee42ff47d41d4a2facfa683cd275875d41fd961ceb9addf61d20f"
+  ],
+  "src/Osako/shadowModel.cpp": [
+    "patch",
+    "660d797a742334ab181bf666e3c61b20e8920834e628790ebc25146a20a41894"
+  ],
+  "src/Osako/shadowScr.cpp": [
+    "patch",
+    "1bf8efc0cfbcde5d201da2d7933ac69aed12b4442b3a4c864b407185dbb0e055"
+  ],
+  "src/Osako/system.cpp": [
+    "patch",
+    "a13c7a2226ed151d06bfef857fad88b4ff42fe621eb5c054fa123b8846501fff"
+  ],
+  "src/Osako/systemData.cpp": [
+    "upstream",
+    "792f80361d88cdf423385c8c5e4205bc179f061353dfc12b16bc00860cc71d82"
+  ],
+  "src/Osako/testApp.cpp": [
+    "upstream",
+    "6f0253c87634b881064a4332642a05bc1533b40633a7926403163f80e4f2763b"
+  ],
+  "src/Sato/AnmController.cpp": [
+    "upstream",
+    "6b0abfa12ab9c6f4f34edb38cafdf683d101fd542757449ebd9d4b9bb28848a0"
+  ],
+  "src/Sato/ArmCtrl.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/EffectScreen.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/GeoItemBox.cpp": [
+    "patch",
+    "e1d66161e81332661a064c3cf44b2294f0c4f3afd387dba349a1579dd993a297"
+  ],
+  "src/Sato/GeoJumpNarrow.cpp": [
+    "upstream",
+    "410e2314ef7f20c12aa6714d936d34d106746ce9e093414e01ad5af8c8e7a456"
+  ],
+  "src/Sato/GeoObjPathMove.cpp": [
+    "patch",
+    "38cf697f45a42fc7536a9db1338792106ce28a5b5e55070326d872439e3da614"
+  ],
+  "src/Sato/GeoRFlower.cpp": [
+    "upstream",
+    "eeab55967bc542cb249ee66248caf3a5c28886e24bb1c93d46910205ace282a4"
+  ],
+  "src/Sato/GeoTree.cpp": [
+    "upstream",
+    "ba283259242bf286a5efb5d117d4870af304d6b9418d6ba946da4e7e3c05e14d"
+  ],
+  "src/Sato/GeographyObj.cpp": [
+    "patch",
+    "c94e6a1fcd47a60c550c8360beb13dc5cf3005fa33d6d4527e76a4daf9387b0e"
+  ],
+  "src/Sato/GeographyObjMgr.cpp": [
+    "patch",
+    "1c876d6cd15972375343ad42bb1d82415155fdf356f9e32004752da43295eeaf"
+  ],
+  "src/Sato/ItemBanana.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ItemBomb.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ItemFlyTurtle.cpp": [
+    "upstream",
+    "5ba74b4a983b6558f39db9db5c1fa16b1a6662e5482423b4aa74acc4760ad7fa"
+  ],
+  "src/Sato/ItemGTurtle.cpp": [
+    "upstream",
+    "d91775e45976802f7273ec95a0b318884e0cecd2eea41789ee21eb0a5c7ac7aa"
+  ],
+  "src/Sato/ItemHeart.cpp": [
+    "upstream",
+    "9debe41eae8680380b03f6021c3c71027e9e5c5adf0affb8608d351e2366821e"
+  ],
+  "src/Sato/ItemKinoko.cpp": [
+    "upstream",
+    "7035769209fd5295b765eefa447e289ae3f952850622eda40e7cd74d5d6a5bee"
+  ],
+  "src/Sato/ItemObj.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ItemObjMgr.cpp": [
+    "patch",
+    "aa3e97a5c1cc09979fcb0067ea2a60bdbde709a77d41f588ec68a11a5e8a7099"
+  ],
+  "src/Sato/ItemStar.cpp": [
+    "upstream",
+    "711a1262dbe55009c29d9ad6f12f8f2bb69a9c138a7dd00655d905bf177c2958"
+  ],
+  "src/Sato/ItemSuccession.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ItemThunder.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ItemWanWan.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ItemYoshiEgg.cpp": [
+    "upstream",
+    "99f63ee26ce8e26697b99eb334a6430126178815d13f8bf3db17ba2f9533764b"
+  ],
+  "src/Sato/J3DAnmObject.cpp": [
+    "patch",
+    "ffe3acba3fe07a03739b89fa0b7f8a3830479f0a1f3700a0369e2e895d0c0213"
+  ],
+  "src/Sato/J3DEfctBomb.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/J3DEfctHeart.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/J3DEfctIceRock.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/J3DEfctSplashDown.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/J3DEffectMgr.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/JPEffectMgr.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/JPEffectPerformer.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/LumbarCtrl.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/NeckCtrl.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/ObjCollision.cpp": [
+    "patch",
+    "b74f8f06347d62d1e28d47896bc85bff04c606aea1fa5dd8e5cfdb0240003520"
+  ],
+  "src/Sato/ObjUtility.cpp": [
+    "patch",
+    "813d877dc899ec2f38b72dc07675878f4c2a534c061919bf4779703801fee4f7"
+  ],
+  "src/Sato/RivalBodyCtrl.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/RivalItemCtrl.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/RivalKart.cpp": [
+    "patch",
+    "c3466c144c2ced059510531f97678e901ecaea71a06a1a698794b89bfec90a56"
+  ],
+  "src/Sato/RivalSpeedCtrl.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/StateObserver.cpp": [
+    "upstream",
+    "9cda778c261581a83713c5c6efceda5c8414687baeafa64ee8d721bbf7325bcd"
+  ],
+  "src/Sato/StringObj.cpp": [
+    "patch",
+    "fa90c4e7c11e1b07441be05c7ba06fe10b5bde6612b2137945d14fa6623d8462"
+  ],
+  "src/Sato/logbridge.cpp": [
+    "port",
+    "282ca51fbd23bafee5fea53643a3c5e2640db7b17579037135ab8374aeb29d8e"
+  ],
+  "src/Sato/stEfctExhaust.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/stEfctRoad.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/stEfctWater.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/stEfctWeed.cpp": [
+    "upstream",
+    "9515bd13137ed3728f8c6f792f657daacfe53711ab4bc15389c0d69aeef3ca6d"
+  ],
+  "src/Sato/stEffectMgr.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/stEmitter.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Sato/stMath.cpp": [
+    "patch",
+    "9f7c72204a2c242dfabd2d21d2851f208adde0691d49c1e1e88604293e495ab0"
+  ],
+  "src/Sato/stParticle.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/AnmPlayer.cpp": [
+    "upstream",
+    "a566676907626acf8dfce1ea260dda2713b69d4e2912398bfc78f20652bbbe3d"
+  ],
+  "src/Shiraiwa/Balloon.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/BoidsManager.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/Coord3D.cpp": [
+    "patch",
+    "398223f884c231b78db215e9e2b49b8cae290cabc142efac8b3548336c3efd16"
+  ],
+  "src/Shiraiwa/Coord3DUtil.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/DistSnow.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/Interp.cpp": [
+    "upstream",
+    "d59fa4221cb21a93d45c0d9ecd2d5344308f8f0b427701ce965f33c990da4d80"
+  ],
+  "src/Shiraiwa/JugemDemo.cpp": [
+    "upstream",
+    "aafad8891a8e4bc767562f08d4c809ea98c6215de90966f2f808e15287eb4b14"
+  ],
+  "src/Shiraiwa/JugemFlag.cpp": [
+    "upstream",
+    "fd1c26333d012f8a958a2369b6414b7507c6c978292ac4a4ce4df4a9bb95a86e"
+  ],
+  "src/Shiraiwa/JugemGoal.cpp": [
+    "upstream",
+    "561fe8c9daeaa68a2dcf70f899d3d209aaa35a2f45b4ae6c8238f6e8f09427fa"
+  ],
+  "src/Shiraiwa/JugemHeadLamp.cpp": [
+    "upstream",
+    "9583185102fd193d869a683b673f25dc1f00a9234aaa32f9f98f368c33a3fd71"
+  ],
+  "src/Shiraiwa/JugemLap.cpp": [
+    "upstream",
+    "30383935b5f320611aa40c1dc2e49227bf68b2e10621fdea4d2d69225cfbe25b"
+  ],
+  "src/Shiraiwa/JugemMain.cpp": [
+    "patch",
+    "c1daa2705bbc20919d64bcdbefc39954dd5eb9148283e599ca189a2a9b78e765"
+  ],
+  "src/Shiraiwa/JugemRescue.cpp": [
+    "patch",
+    "93ed852a4946ef98bff971fe27bb0374b9212ea247c3e10557265e17e5f14f4b"
+  ],
+  "src/Shiraiwa/JugemReverse.cpp": [
+    "upstream",
+    "ac0f6d8e810fa826679cf879774a66f40055940f3b366bfd175ce1253ff1854d"
+  ],
+  "src/Shiraiwa/JugemRodBoard.cpp": [
+    "upstream",
+    "15bf4841244c869ed68fc184ff34bcf7291b42022135028ada00a9c5b84060d4"
+  ],
+  "src/Shiraiwa/JugemRodSignal.cpp": [
+    "upstream",
+    "c7acb0b758959510d4c4dc1ab4c42cbd7da7a01dd3bf5608e1597c1b540e3f87"
+  ],
+  "src/Shiraiwa/JugemStart.cpp": [
+    "upstream",
+    "49f57069ac42e271b97e73031f7737dd4594811a1300d299f285cba0830f44a4"
+  ],
+  "src/Shiraiwa/JugemVoidRod.cpp": [
+    "patch",
+    "9cc61d4e8cf767d7f2cf98047e1fb86eb2a4387304accfdf985e4362d7d02c2e"
+  ],
+  "src/Shiraiwa/LensFlare.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjAntLion.cpp": [
+    "patch",
+    "761c3ec1b7e7c03e60a3bf0f86733ecc77389d4f1be3a553a305553016cf0eab"
+  ],
+  "src/Shiraiwa/MapObjAwardItemBox.cpp": [
+    "port",
+    "31b5d19b38dbedd30dd9ad9255bfb20eb4a461aa0d230d4cb62a42b5c33f8479"
+  ],
+  "src/Shiraiwa/MapObjBubble.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjDemoObj.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjDesun.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjDonkyRock.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjDonkyRockGen.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjDonkyTree.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjDossun.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjFerriswheel.cpp": [
+    "port",
+    "71fdf873e2dd2eda05e874c5137191c6c197cef9f1a1780f7df894459b077e63"
+  ],
+  "src/Shiraiwa/MapObjFireBar.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjFireObj.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjFountain.cpp": [
+    "patch",
+    "062c183febdd3e22797357096ea7163359f060163a55d283ce007cf634f42b81"
+  ],
+  "src/Shiraiwa/MapObjGeyser.cpp": [
+    "patch",
+    "559843b747d1c82332c572c074e44c01f040322956fac0f72293ba6bead149b7"
+  ],
+  "src/Shiraiwa/MapObjHanabi.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjHeyho.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjHioNode.cpp": [
+    "upstream",
+    "b32749183cda9ce002d2cf05197e7d8f980a9eb7cd855563e40929c05bf7f599"
+  ],
+  "src/Shiraiwa/MapObjIceBlock.cpp": [
+    "upstream",
+    "1f35eae6339614e3fa4e3fb83ae23913f26cf395d8cf49c121d01adfd1068802"
+  ],
+  "src/Shiraiwa/MapObjJetCoaster.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjKpFire.cpp": [
+    "patch",
+    "41f3e807a3e670e38bf7aa57acadf0c1aa6a1cd0d77f4a1aaa92cab184eec9f5"
+  ],
+  "src/Shiraiwa/MapObjKpGear.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjMare.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjMeteor.cpp": [
+    "port",
+    "a92f6fef061960036b4c5263260e54598705e9c67af5fffeeb2b6cbe7a1ce827"
+  ],
+  "src/Shiraiwa/MapObjMonte.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjMoveItemBox.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjNoMove.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjNossie.cpp": [
+    "patch",
+    "f0b246ab08fe5b3f61dc6033d223fd89f94850f4f096e6627e7968ce8c4e5a3c"
+  ],
+  "src/Shiraiwa/MapObjPakkun.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjPeachTree.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjPoihana.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjPool.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjRollTable.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjSanbo.cpp": [
+    "patch",
+    "366ce368b919b61846697a15b3dbe34ac6e2677d81c4fa8443e1cfb88398b11c"
+  ],
+  "src/Shiraiwa/MapObjSandPillar.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjSkyShip.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjSnowMan.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjSnowRock.cpp": [
+    "port",
+    "dfc6982a4f6f5b75dae3b8324149a2ee8c57d84cb566eed5fdef98df9947be67"
+  ],
+  "src/Shiraiwa/MapObjSun.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjVentilator.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjWall.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjWanwan.cpp": [
+    "patch",
+    "76e7fa64c27d75b92708aedc6ce101f9840b6ba7a5348fd84352647f95c63916"
+  ],
+  "src/Shiraiwa/MapObjWanwanChain.cpp": [
+    "patch",
+    "4a8f251fcbbca1c4e313c90c95f746f407cfad832980ee4ee8050f43ead6f1ac"
+  ],
+  "src/Shiraiwa/MapObjWluArrow.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/MapObjYoshiHeli.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/SMABird2.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/SMABirdGroup.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/SMABoidBird.cpp": [
+    "port",
+    "3305691a5ecde307b39a2b734ec8fe30a8643a81ebef926ca011f62fa07af354"
+  ],
+  "src/Shiraiwa/SMAButterfly.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/SecretScene.cpp": [
+    "patch",
+    "432ff9deb445bb9791abfc75f0242838b9ab1a21537260d5af6dffc81db784b7"
+  ],
+  "src/Shiraiwa/ShineArrow.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/SiUtil.cpp": [
+    "patch",
+    "1768bc83347d4a9fc95ada5b342861f1e13accc4fd3cf879b6406b3ba2ffb289"
+  ],
+  "src/Shiraiwa/SmallAnimalGen.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/TestRollObj.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/TestString.cpp": [
+    "upstream",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "src/Shiraiwa/WipeBase.cpp": [
+    "upstream",
+    "c178066f04c61da456e9395588cd827bafa0aee346cf1c857aa2f842a4310b8a"
+  ],
+  "src/Shiraiwa/WipeCheck.cpp": [
+    "upstream",
+    "c801aa0ce2b2791d6e85ba05f7878108b6711c4a2bde34ecca48676fe6f63275"
+  ],
+  "src/Shiraiwa/WipeCircle.cpp": [
+    "patch",
+    "6d9edd4f16d9c8af39746727ff10cc66f159dca61da9f79e2dab319c664ea986"
+  ],
+  "src/Shiraiwa/WipeCurtain.cpp": [
+    "upstream",
+    "51e0a1dba086e7158729c08c4ce17c6e931ef45234dd343ee98abd70a4680dab"
+  ],
+  "src/Shiraiwa/WipeLine.cpp": [
+    "upstream",
+    "d891db5a24c88e3574e1c7fda1ef4f716a690974bf553a5e02c2a06cbfb3d542"
+  ],
+  "src/Shiraiwa/WipeShut.cpp": [
+    "upstream",
+    "0962a189065f1f192f20957cd276f517985d581b68192a6963c827dbe15cd327"
+  ],
+  "src/Shiraiwa/WipeSlide.cpp": [
+    "upstream",
+    "cc1c64ffe1803651b788541606d254b681139026cc640cdd38c4d1f6bfb9eb4b"
+  ],
+  "src/Shiraiwa/WipeWave.cpp": [
+    "upstream",
+    "164b48542e13bdcb01c7570e41dce94a503e598b5e89b9a037099447e5d99a94"
+  ],
+  "src/Shiraiwa/ZCaptureMgr.cpp": [
+    "patch",
+    "fc3d00fbd58be4404edb7320a17562b33e78ce6071ad76fa0855cf71e8f7b95b"
+  ],
+  "src/Yamamoto/KartAnime.cpp": [
+    "patch",
+    "c4c41cf8adf1939a3f7f587f7c0f5034081bf8fb64bfd585e2cb7c6737b7e080"
+  ],
+  "src/Yamamoto/KartAnt.cpp": [
+    "upstream",
+    "4077751fcb8d33b8cf74e5e7eccf482147e3364179460c57155f86d0c5095a14"
+  ],
+  "src/Yamamoto/KartApeendix.cpp": [
+    "upstream",
+    "0a7d0c513f8b26ed6fd7830d5391fa2433ddad88d54f08f09fcc1fc962570b4d"
+  ],
+  "src/Yamamoto/KartCannon.cpp": [
+    "port",
+    "83d1d1504043ab07870b39d3849b4f88a6c094ce8dec1a4d6f37e6c5c6c3c04b"
+  ],
+  "src/Yamamoto/KartChecker.cpp": [
+    "upstream",
+    "9d32f56bbdae19b44330ef8fa6b99d87dbd318526c64904b3d286cff585309cc"
+  ],
+  "src/Yamamoto/KartCrash.cpp": [
+    "patch",
+    "25bcbeb4d56a6a63c96fa76b185c5ded1517ea0952d69e404277c47e2bba73e2"
+  ],
+  "src/Yamamoto/KartDamage.cpp": [
+    "upstream",
+    "616ad16ba5b5aede96489c753ace7a75e778e57ea03593126aa4415d32b0cf27"
+  ],
+  "src/Yamamoto/KartDemoCam.cpp": [
+    "port",
+    "8584072762e4f141802282e1f09dd57bd8dfb1909f7b5e0fe66c75d3db0138a2"
+  ],
+  "src/Yamamoto/KartDisp.cpp": [
+    "patch",
+    "bc1e88b3e62dec08829a2a4097a491af5135e1bbf309c2beafc4ffebf9d5ac91"
+  ],
+  "src/Yamamoto/KartDossin.cpp": [
+    "upstream",
+    "7872a2a6804b5d89639a3b3c279bb6872ba894b4873a9331e52f39a34dc01cf4"
+  ],
+  "src/Yamamoto/KartFitParam.cpp": [
+    "upstream",
+    "b2212605d92b7bc5d8f485254e4247b199739a70385015347bfed7fb58d71e80"
+  ],
+  "src/Yamamoto/KartHandle.cpp": [
+    "upstream",
+    "2b3f3fe00d77e54f68e748baece2f8e09c97fe78fedb9e6ceb6e59b9855e1fb0"
+  ],
+  "src/Yamamoto/KartItemStrat.cpp": [
+    "port",
+    "f913be944e6a1e9061e2f1eff2a2484fa1bf38bb7d97824ec351d1a825aa71d1"
+  ],
+  "src/Yamamoto/KartPerCam.cpp": [
+    "upstream",
+    "874facfe059654a8d2f345cf9891476d71d85053f3f21ac6eca905bee31b550b"
+  ],
+  "src/Yamamoto/KartPipe.cpp": [
+    "port",
+    "34238318815291bf7f1909eccfad804723dc07adf1868640de73fd14f20e750b"
+  ],
+  "src/Yamamoto/KartRescue.cpp": [
+    "port",
+    "f9dd44bf0d51c6f1f515a35c841423153b3418758319d76d6f2d15089df7f96a"
+  ],
+  "src/Yamamoto/KartSound.cpp": [
+    "patch",
+    "c9cfde6d00ceb4bd000c4232f74eb5d8bca308f5e3458a8a75bb87943e107e6d"
+  ],
+  "src/Yamamoto/KartStar.cpp": [
+    "upstream",
+    "2069b4561e0b69a2230f97726e68f4038a2d11e910832f7264df6aedf9d074da"
+  ],
+  "src/Yamamoto/KartTaeget.cpp": [
+    "upstream",
+    "c0cb86ce131c14c4ca32d6ef0b5cb71778b8b52408327f494f1a43bd62569e98"
+  ],
+  "src/Yamamoto/KartThunder.cpp": [
+    "patch",
+    "85bf3503d1f610b37aa398662a557422fdca0c560b7ca09733dd8e9bb2c34a88"
+  ],
+  "src/Yamamoto/KartTire.cpp": [
+    "upstream",
+    "47149554e8090b6b162909f0816a36d71d8594baf4040f5187c584d67f411d05"
+  ],
+  "src/Yamamoto/KartTumble.cpp": [
+    "port",
+    "519d7c3a3f7238c654f75abafc5a25ed3a756dd07c612f6c44089ddc6fc645e2"
+  ],
+  "src/Yamamoto/kartBody.cpp": [
+    "port",
+    "6f6e0cbcdedf4a051fbe3fff144347e03196d2f5d7133cc4a4cfc25e941444d4"
+  ],
+  "src/Yamamoto/kartBodyStrat.cpp": [
+    "port",
+    "62982d33fcb40c28e1366ee082907a745cbea513d1b703985c9cd597cc17997e"
+  ],
+  "src/Yamamoto/kartCamStrat.cpp": [
+    "port",
+    "4d03c5332e00929777ca250e511f120a5bc6c5eab0d6c195ab45aeaf8e18e1cc"
+  ],
+  "src/Yamamoto/kartCamera.cpp": [
+    "patch",
+    "6067f4fce8af6e63fde34a967a1d6a6f00833358f9a0fd9a02adbb96c742376b"
+  ],
+  "src/Yamamoto/kartChapter.cpp": [
+    "patch",
+    "b49c241268a03fc1fa3f79ddbf9ba8cddd55665b272910c36ba9f2b94f82521d"
+  ],
+  "src/Yamamoto/kartCtrl.cpp": [
+    "patch",
+    "9db1987b43434b2c0a72b7e6c3c164529ad94fc7ef704e21685bdd2e0faa574f"
+  ],
+  "src/Yamamoto/kartCtrlInfo.cpp": [
+    "port",
+    "9da4f15bcf802d38d2b2f46daad4055c580b97d978898099046dec4b5ca25c85"
+  ],
+  "src/Yamamoto/kartCtrlStrat.cpp": [
+    "patch",
+    "ed45865933d86ca590e15e7109be63eeb7573a58352e04281ae5e75390409aea"
+  ],
+  "src/Yamamoto/kartLine.cpp": [
+    "upstream",
+    "2c69b897875b61ad2f8918e64656f88b143316f9b02837881b3425bcee22eefe"
+  ],
+  "src/Yamamoto/kartParams.cpp": [
+    "upstream",
+    "65d7ed1c5ceb2d3fae1ac6e7b2a8d7a3fa5c1f8c5bc5b6dbc5c31c12cfbe3cc5"
+  ],
+  "src/Yamamoto/kartSus.cpp": [
+    "port",
+    "28f057eac277e2fda6d2275aa23896a96c3c9c0c3e66fae6378ae07be42f9d31"
+  ],
+  "src/Yamamoto/kartvec.cpp": [
+    "patch",
+    "886a9b26afe3d0eeade579cded21034b4401a347e81e83ec608b880ab7697991"
+  ],
+  "src/kartLocale.cpp": [
+    "upstream",
+    "4aac6d0534631d95b389e780ddcbfefc00728c6c1ec003d52ce73cd6c060f67f"
+  ]
+}

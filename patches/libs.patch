@@ -1,0 +1,2767 @@
+diff --git before/libs/JSystem/J2DGraph/J2DAnmLoader.cpp after/libs/JSystem/J2DGraph/J2DAnmLoader.cpp
+index 2c47ffb..a285f6b 100644
+--- before/libs/JSystem/J2DGraph/J2DAnmLoader.cpp
++++ after/libs/JSystem/J2DGraph/J2DAnmLoader.cpp
+@@ -4,6 +4,37 @@
+ #include "JSystem/JUtility/JUTAssert.h"
+ 
++#include "JSystem/JKernel/JKRHeap.h"
++extern "C" int ddDecodeMenuClip(void *,const void *,unsigned);
++template<typename T,typename Loader>
++static J2DAnmBase *ddMenuAnimation(const void *src){
++    unsigned size;
++    __builtin_memcpy(&size,(const u8 *)src+8,4);
++    size=__builtin_bswap32(size);
++    if(size<64||size>0x1000000)return nullptr;
++    void *storage=::operator new(sizeof(T)+size);
++    if(!storage)return nullptr;
++    auto data=(u8 *)storage+sizeof(T);
++    if(!ddDecodeMenuClip(data,src,size)){
++        ::operator delete(storage);
++        return nullptr;
++    }
++    Loader loader;
++    loader.mResource=new(storage) T();
++    return loader.load(data);
++}
+ J2DAnmBase* J2DAnmLoaderDataBase::load(const void* data)
+ {
++    if(data && !__builtin_memcmp(data,"J3D1",4)){
++        unsigned type;
++        __builtin_memcpy(&type,(const u8 *)data+4,4);
++        switch(__builtin_bswap32(type)){
++        case 'bck1':return ddMenuAnimation<J2DAnmTransformKey,J2DAnmKeyLoader_v15>(data);
++        case 'bpk1':return ddMenuAnimation<J2DAnmColorKey,J2DAnmKeyLoader_v15>(data);
++        case 'btk1':return ddMenuAnimation<J2DAnmTextureSRTKey,J2DAnmKeyLoader_v15>(data);
++        case 'brk1':return ddMenuAnimation<J2DAnmTevRegKey,J2DAnmKeyLoader_v15>(data);
++        case 'btp1':return ddMenuAnimation<J2DAnmTexPattern,J2DAnmFullLoader_v15>(data);
++        default:return nullptr;
++        }
++    }
+     const J2DAnmDataHeader* hdr = (const J2DAnmDataHeader*)data;
+ 
+diff --git before/libs/JSystem/J2DGraph/J2DPane.cpp after/libs/JSystem/J2DGraph/J2DPane.cpp
+index 81ff74d..b8c9422 100644
+--- before/libs/JSystem/J2DGraph/J2DPane.cpp
++++ after/libs/JSystem/J2DGraph/J2DPane.cpp
+@@ -1,2 +1,3 @@
++class J2DPane; extern "C" int ddGroupUI; extern "C" int ddPaneUI(J2DPane*,float (*)[4]);
+ #include "JSystem/J2D/J2DScreen.h"
+ #include "JSystem/J2D/J2DGrafContext.h"
+@@ -322,5 +323,11 @@ void J2DPane::draw(f32 x, f32 y, const J2DGrafContext* grafContext, bool isOrtho
+             }
+             GXSetCullMode((GXCullMode)mCullMode);
+-            drawSelf(x, y, &tmpGraf.mPosMtx);
++            if(!ddGroupUI)drawSelf(x, y, &tmpGraf.mPosMtx);
++            else {
++                Mtx original;
++                __builtin_memcpy(original,mGlobalMtx,sizeof original);
++                if(ddPaneUI(this,mGlobalMtx))drawSelf(x,y,&tmpGraf.mPosMtx);
++                __builtin_memcpy(mGlobalMtx,original,sizeof original);
++            }
+         }
+ 
+diff --git before/libs/JSystem/J2DGraph/J2DPicture.cpp after/libs/JSystem/J2DGraph/J2DPicture.cpp
+index 51f96de..520f6e3 100644
+--- before/libs/JSystem/J2DGraph/J2DPicture.cpp
++++ after/libs/JSystem/J2DGraph/J2DPicture.cpp
+@@ -517,4 +517,6 @@ void J2DPicture::drawFullSet(f32 x, f32 y, f32 width, f32 height, Mtx* texMtx)
+ }
+ 
++extern J2DPicture *ddEarRimM1;
++extern "C" void ddEarDrawM1(float,float,JUTColor*);
+ void J2DPicture::draw(f32 x, f32 y, f32 width, f32 height, bool a1, bool a2, bool a3)
+ {
+@@ -538,4 +540,8 @@ void J2DPicture::draw(f32 x, f32 y, f32 width, f32 height, bool a1, bool a2, boo
+         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+ 
++        if(ddEarRimM1==this){
++            GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_TEX0,GX_TEX_ST,GX_U16,15);
++            ddEarDrawM1(width,height,cornerColors);
++        }else{
+         JGeometry::TVec2<s16> coords[4];
+         setTexCoord(coords, (mTextures[0]), J2DBIND_Unk15, J2DMirror(a1 << 1 | a2), a3);
+@@ -548,21 +554,22 @@ void J2DPicture::draw(f32 x, f32 y, f32 width, f32 height, bool a1, bool a2, boo
+         GXPosition3f32(zero, zero, zero);
+         GXColor1u32(cornerColors[0]);
+-        GXPosition2u16(coords[0].x, coords[0].y);
++        GXTexCoord2s16(coords[0].x, coords[0].y);
+ 
+         // bottom right
+         GXPosition3f32(width, zero, zero);
+         GXColor1u32(cornerColors[1]);
+-        GXPosition2u16(coords[1].x, coords[1].y);
++        GXTexCoord2s16(coords[1].x, coords[1].y);
+ 
+         // top right
+         GXPosition3f32(width, height, zero);
+         GXColor1u32(cornerColors[3]);
+-        GXPosition2u16(coords[3].x, coords[3].y);
++        GXTexCoord2s16(coords[3].x, coords[3].y);
+ 
+         // top left
+         GXPosition3f32(zero, height, zero);
+         GXColor1u32(cornerColors[2]);
+-        GXPosition2u16(coords[2].x, coords[2].y);
++        GXTexCoord2s16(coords[2].x, coords[2].y);
+ 
++        }
+         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_POS_XYZ, GX_U16, 0xf);
+         GXSetNumTexGens(0);
+diff --git before/libs/JSystem/J2DGraph/J2DPictureEx.cpp after/libs/JSystem/J2DGraph/J2DPictureEx.cpp
+index b458e6e..33027d6 100644
+--- before/libs/JSystem/J2DGraph/J2DPictureEx.cpp
++++ after/libs/JSystem/J2DGraph/J2DPictureEx.cpp
+@@ -155,6 +155,110 @@ void J2DPictureEx::drawSelf(f32 x, f32 y, Mtx* texMtx)
+ }
+ 
++#include "texture.h"
++// DD_ROUND249. Screen-space round joins fitted to the original IA4 stroke.
++// The top edge meets x + .52*y = 74.5. Use an ellipse to account for scaling.
++static inline float inset249(float y,float ry,float rx){
++    float t=y/ry, f=1.f-t*t;
++    return rx*(1.f-__builtin_sqrtf(f>0.f?f:0.f));
++}
++static inline unsigned char soften249(unsigned char q,float edge){
++    if(edge>=.5f)return q;
++    if(edge<=-.5f)return q&15;
++    return (unsigned char)(((int)((q>>4)*(edge+.5f)+.5f)<<4)|(q&15));
++}
++static inline unsigned char bend249(unsigned char q,float x,float y){
++    if(y<26.f&&x>54.f){
++        // Tangent to the flat top at y=6 and the sloped outer edge at y=26.
++        q=soften249(q,62.7f-inset249(y-19.f,13.f,9.f)-x);
++    }
++    return q;
++}
++// Kept separate from the archive and from any live GPU texture. Each
++// immutable tip is reused for all colours, rows and menu visits.
++static unsigned char bar249[512*64] __attribute__((aligned(32)));
++static unsigned char pen249[9][80*64] __attribute__((aligned(32)));
++static inline int addr249(int x,int y,int w){
++    return ((y>>2)*(w>>3)+(x>>3))*32+(y&3)*8+(x&7);
++}
++static void build249(const unsigned char *src){
++    static bool ready=false;
++    if(ready)return;
++    __builtin_memcpy(bar249,src,sizeof bar249);
++    for(int j=0;j<64;++j){
++        const float y=j+.5f;
++        for(int i=0;i<80;++i){
++            const float x=i+.5f;
++            auto &q=bar249[addr249(i,j,512)];
++            q=bend249(q,x,y);
++            for(int f=0;f<9;++f){
++                auto b=q;
++                if(f<5){
++                    const float end=14.4f*(f+1)-inset249(y-20.f,14.f,10.f);
++                    b=j>=34?0:soften249(q,end-x);
++                }else{
++                    const float across=x+.52f*y-65.f;
++                    const float end=34.f+(f-4)*5.f-inset249(across,10.f,8.f);
++                    if(j>=34)b=j>=54?0:soften249(q,end-y);
++                }
++                pen249[f][addr249(i,j,80)]=b;
++            }
++        }
++        if(j>=54)for(int i=496;i<506;++i){
++            auto &q=bar249[addr249(i,j,512)];
++            q=soften249(q,506.f-inset249(y-59.f,5.f,5.f)-(i+.5f));
++        }
++    }
++    ready=true;
++}
++int ddZFrame248=-1;
+ void J2DPictureEx::drawFullSet(f32 x, f32 y, f32 width, f32 height, Mtx* texMtx)
+ {
++    extern int ddZFrame248;
++    const int t249=ddZFrame248;
++    if(t249>=0){
++        const u64 tag=lcdTag(),prefix=tag>>8;
++        const unsigned row=(unsigned)(tag&255)-'0';
++        const bool battle=prefix==0x426172ULL && row>=1 && row<=3;
++        const bool record=prefix==0x526563426172ULL && row>=1 && row<=3;
++        const bool count=prefix==0x45626172ULL && row>=1 && row<=4;
++        const bool mode=prefix==0x4d34626172ULL && row>=1 && row<=5;
++        if(t249<20 && (prefix==0x43757273ULL || prefix==0x547243757273ULL ||
++                       prefix==0x4563727372ULL || prefix==0x4d3463727372ULL)){
++            if(t249<=9)return;
++            width*=(t249-9)*(1.f/11.f);
++        }
++        auto &im=ddTextures.image[0];
++        if((battle||record||count||mode) && im.data && im.w==512 && im.h==64 && im.fmt==2){
++            if(!t249)return;
++            build249(im.data);
++            const auto saved=im;
++            const float old=mGlobalMtx[0][3];
++            if(t249<20)mGlobalMtx[0][3]=(battle?-3.f:record?(row==3?-2.f:-5.f):-10.f)-mBounds.i.x*mGlobalMtx[0][0];
++            im.data=bar249;
++            if(t249<=9){
++                im.data=pen249[t249-1];im.w=80;
++                drawTexCoord(mBounds.i.x,mBounds.i.y,width*(80.f/512.f),height,
++                    0,0,256,0,0,256,256,256,texMtx);
++            }else if(t249<20){
++                // Carry the final twelve source texels with the advancing pen.
++                // Leave the rest of the original rail at its authored scale.
++                const int tip=13+(240*(t249-9)+5)/11;
++                auto part=[&](int left,int right,int top,int bottom,int u){
++                    drawTexCoord(mBounds.i.x+width*(left/256.f),mBounds.i.y+height*(top/256.f),
++                       width*((right-left)/256.f),height*((bottom-top)/256.f),
++                       u,top,u+right-left,top,u,bottom,u+right-left,bottom,texMtx);
++                };
++                part(0,36,0,216,0);
++                part(0,tip-6,216,256,0);
++                part(tip-6,tip+2,216,256,247);
++            }else{
++                drawTexCoord(mBounds.i.x,mBounds.i.y,width,height,
++                    0,0,256,0,0,256,256,256,texMtx);
++            }
++            im=saved;
++            mGlobalMtx[0][3]=old;
++            return;
++        }
++    }
+     drawTexCoord(mBounds.i.x, mBounds.i.y, width, height, mTexCoords[0].x, mTexCoords[0].y, mTexCoords[1].x, mTexCoords[1].y,
+                  mTexCoords[2].x, mTexCoords[2].y, mTexCoords[3].x, mTexCoords[3].y, texMtx);
+@@ -424,4 +528,23 @@ void J2DPictureEx::draw(f32 p1, f32 p2, u8 index, bool p4, bool p5, bool p6)
+ }
+ 
++extern J2DPicture *ddEarRimM1;
++// DD_RIM240. Lower LCD uses a fixed cap measured in its own pixels.
++extern "C" int ddLowerUI,ddRearCap240;
++extern "C" __attribute__((noinline)) void ddEarDrawM1(float width,float height,JUTColor*colors){
++        const float cap=ddLowerUI?ddRearCap240*1.9f:width*(6.f/116.f);
++        const float xs[]={0.f,cap,width*.5f,width-cap,width};
++        constexpr u16 cut=(32768*24+76)/152;
++        // Right half of slot1b supplies both sides. Reverse U only; keep
++        // winding, colours and the view inside the aperture unchanged.
++        const u16 us[]={32768,32768-cut,16384,32768-cut,32768};
++        const unsigned skip=cap==0.f;
++        GXBegin(GX_QUADS,GX_VTXFMT0,16-8*skip);
++        for(unsigned i=skip;i<4-skip;i++){
++            GXPosition3f32(xs[i],0,0); GXColor1u32(colors[0]); GXTexCoord2u16(us[i],0);
++            GXPosition3f32(xs[i+1],0,0); GXColor1u32(colors[1]); GXTexCoord2u16(us[i+1],0);
++            GXPosition3f32(xs[i+1],height,0); GXColor1u32(colors[3]); GXTexCoord2u16(us[i+1],32768);
++            GXPosition3f32(xs[i],height,0); GXColor1u32(colors[2]); GXTexCoord2u16(us[i],32768);
++        }
++}
+ void J2DPictureEx::draw(f32 x, f32 y, f32 width, f32 height, bool p5, bool p6, bool p7)
+ {
+@@ -469,4 +592,7 @@ void J2DPictureEx::draw(f32 x, f32 y, f32 width, f32 height, bool p5, bool p6, b
+ 
+     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
++    if(ddEarRimM1==this){
++        ddEarDrawM1(width,height,colors);
++    }else{
+     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+     f32 z = 0.0f;
+@@ -475,7 +601,7 @@ void J2DPictureEx::draw(f32 x, f32 y, f32 width, f32 height, bool p5, bool p6, b
+ 
+     if (!p7) {
+-        GXTexCoord2s16(p5 ? 0x8000 : 0, p6 ? 0x8000 : 0);
++        GXTexCoord2u16(p5 ? 0x8000 : 0, p6 ? 0x8000 : 0);
+     } else {
+-        GXTexCoord2s16(p5 ? 0x8000 : 0, p6 ? 0 : 0x8000);
++        GXTexCoord2u16(p5 ? 0x8000 : 0, p6 ? 0 : 0x8000);
+     }
+ 
+@@ -484,7 +610,7 @@ void J2DPictureEx::draw(f32 x, f32 y, f32 width, f32 height, bool p5, bool p6, b
+ 
+     if (!p7) {
+-        GXTexCoord2s16(p5 ? 0 : 0x8000, p6 ? 0x8000 : 0);
++        GXTexCoord2u16(p5 ? 0 : 0x8000, p6 ? 0x8000 : 0);
+     } else {
+-        GXTexCoord2s16(p5 ? 0x8000 : 0, p6 ? 0x8000 : 0);
++        GXTexCoord2u16(p5 ? 0x8000 : 0, p6 ? 0x8000 : 0);
+     }
+ 
+@@ -494,7 +620,7 @@ void J2DPictureEx::draw(f32 x, f32 y, f32 width, f32 height, bool p5, bool p6, b
+ 
+     if (!p7) {
+-        GXTexCoord2s16(p5 ? 0 : 0x8000, p6 ? 0 : 0x8000);
++        GXTexCoord2u16(p5 ? 0 : 0x8000, p6 ? 0 : 0x8000);
+     } else {
+-        GXTexCoord2s16(p5 ? 0 : 0x8000, p6 ? 0x8000 : 0);
++        GXTexCoord2u16(p5 ? 0 : 0x8000, p6 ? 0x8000 : 0);
+     }
+ 
+@@ -504,10 +630,11 @@ void J2DPictureEx::draw(f32 x, f32 y, f32 width, f32 height, bool p5, bool p6, b
+ 
+     if (!p7) {
+-        GXTexCoord2s16(p5 ? 0x8000 : 0, p6 ? 0 : 0x8000);
++        GXTexCoord2u16(p5 ? 0x8000 : 0, p6 ? 0 : 0x8000);
+     } else {
+-        GXTexCoord2s16(p5 ? 0 : 0x8000, p6 ? 0 : 0x8000);
++        GXTexCoord2u16(p5 ? 0 : 0x8000, p6 ? 0 : 0x8000);
+     }
+ 
+ 
++    }
+     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, 0);
+     GXSetNumTexGens(0);
+@@ -1215,5 +1342,5 @@ const J2DAnmTransform* J2DPictureEx::animationPane(const J2DAnmTransform* animat
+     }
+ 
+-    J2DPane::animationPane(animation);
++    return J2DPane::animationPane(animation);
+ }
+ 
+diff --git before/libs/JSystem/J2DGraph/J2DPrint.cpp after/libs/JSystem/J2DGraph/J2DPrint.cpp
+index 888c2a5..c746efc 100644
+--- before/libs/JSystem/J2DGraph/J2DPrint.cpp
++++ after/libs/JSystem/J2DGraph/J2DPrint.cpp
+@@ -1,8 +1,9 @@
++extern "C" void ddBeginLetters(),ddEndLetters();
+ #include "JSystem/J2D/J2DPrint.h"
+ #include "JSystem/JKernel/JKRHeap.h"
+ #include "JSystem/JUtility/JUTAssert.h"
+-#include "PowerPC_EABI_Support\MSL_C\MSL_Common\strtold.h"
+-#include "PowerPC_EABI_Support\MSL_C\MSL_Common\strtoul.h"
+-#include "PowerPC_EABI_Support\MSL_C\MSL_Common\printf.h"
++#include "PowerPC_EABI_Support/MSL_C/MSL_Common/strtold.h"
++#include "PowerPC_EABI_Support/MSL_C/MSL_Common/strtoul.h"
++#include "PowerPC_EABI_Support/MSL_C/MSL_Common/printf.h"
+ 
+ const u8* J2DPrint::mStrBuff;
+@@ -233,4 +234,5 @@ f32 J2DPrint::parse(const u8* inputString, int inputLength, int maxWidth, u16* o
+     }
+ 
++    if (isDrawing) ddBeginLetters();
+     const u8* originalInput = inputString;
+     u16 outputBufferPos     = 0;
+@@ -429,4 +431,5 @@ f32 J2DPrint::parse(const u8* inputString, int inputLength, int maxWidth, u16* o
+         mCursorY = initialCursorY;
+     }
++    if (isDrawing) ddEndLetters();
+     return maxLineHeight - initialCursorY;
+ }
+diff --git before/libs/JSystem/J2DGraph/J2DScreen.cpp after/libs/JSystem/J2DGraph/J2DScreen.cpp
+index f3145f3..1910eae 100644
+--- before/libs/JSystem/J2DGraph/J2DScreen.cpp
++++ after/libs/JSystem/J2DGraph/J2DScreen.cpp
+@@ -63,5 +63,5 @@ bool J2DScreen::set(const char* name, u32 flags, JKRArchive* archive)
+ }
+ 
+-bool J2DScreen::set(JSURandomInputStream* stream, u32 flags) { private_set(stream, flags, nullptr); }
++bool J2DScreen::set(JSURandomInputStream* stream, u32 flags) { return private_set(stream, flags, nullptr); }
+ 
+ bool J2DScreen::setPriority(const char *path, u32 flags, JKRArchive *archive) {
+@@ -85,5 +85,28 @@ bool J2DScreen::setPriority(JSURandomInputStream* stream, u32 flags, JKRArchive*
+ }
+ 
+-bool J2DScreen::private_set(JSURandomInputStream* stream, u32 flags, JKRArchive* archive)
++extern "C" int ddDecodeBlo(void*,unsigned);
++extern "C" void *ddBloAlloc(unsigned);
++extern "C" void ddBloFree(void*);
++bool J2DScreen::private_set(JSURandomInputStream* stream,u32 flags,JKRArchive* archive)
++{
++    if (!stream || stream->getAvailable()<32) return false;
++    unsigned char header[12];
++    if (stream->peek(header,sizeof header)!=sizeof header) return false;
++    if (__builtin_memcmp(header,"SCRNblo2",8)) return false;
++    unsigned size=(unsigned(header[8])<<24)|(unsigned(header[9])<<16)|
++                  (unsigned(header[10])<<8)|header[11];
++    if (size<32 || size>unsigned(stream->getAvailable())) return false;
++    void *bytes=ddBloAlloc(size);
++    if (!bytes) return false;
++    bool ok=false;
++    if (stream->read(bytes,size)==size && ddDecodeBlo(bytes,size)) {
++        JSUMemoryInputStream native(bytes,size);
++        ok=ddSetDecoded(&native,flags,archive);
++    }
++    ddBloFree(bytes);
++    return ok;
++}
++
++bool J2DScreen::ddSetDecoded(JSURandomInputStream* stream, u32 flags, JKRArchive* archive)
+ {
+     if (!checkSignature(stream)) {
+@@ -366,10 +389,10 @@ bool J2DScreen::createMaterial(JSURandomInputStream* input, u32 flags, JKRArchiv
+         }
+         if (flags & 0x1f0000) {
+-            u32 nameTabIdx = READU32_BE(blockbuf, 0x14);
++            u32 nameTabIdx = blocks[0]._14;
+             ResNTAB* nameTab = (ResNTAB*)(blockbuf + nameTabIdx);
+             u16 entry = nameTab->mEntryNum;
+             u16 offset = nameTab->mEntries[entry-1].mOffs;
+             const char *strTable = (const char *)nameTab;
+-            u16 strSize = offset;
++            u32 strSize = offset;
+             for (; strTable[strSize] != 0; strSize++) {}
+             
+@@ -379,5 +402,5 @@ bool J2DScreen::createMaterial(JSURandomInputStream* input, u32 flags, JKRArchiv
+                 goto ret_fail;
+             
+-            for (u16 i = 0; i < strSize; i++) {
++            for (u32 i = 0; i < strSize; i++) {
+                 tab[i] = blockbuf[nameTabIdx+i];
+             }
+diff --git before/libs/JSystem/J2DGraph/J2DTextBoxEx.cpp after/libs/JSystem/J2DGraph/J2DTextBoxEx.cpp
+index 5a0466e..8882f73 100644
+--- before/libs/JSystem/J2DGraph/J2DTextBoxEx.cpp
++++ after/libs/JSystem/J2DGraph/J2DTextBoxEx.cpp
+@@ -343,5 +343,5 @@ bool J2DTextBoxEx::setBlack(JUTColor black)
+     }
+ 
+-    setBlackWhite(black, currWhite);
++    return setBlackWhite(black, currWhite);
+ }
+ 
+@@ -355,5 +355,5 @@ bool J2DTextBoxEx::setWhite(JUTColor white)
+     }
+ 
+-    setBlackWhite(currBlack, white);
++    return setBlackWhite(currBlack, white);
+ }
+ 
+@@ -530,4 +530,4 @@ const J2DAnmTransform* J2DTextBoxEx::animationPane(const J2DAnmTransform* anm)
+         }
+     }
+-    J2DPane::animationPane(anm);
++    return J2DPane::animationPane(anm);
+ }
+diff --git before/libs/JSystem/J3DU/J3DUClipper.cpp after/libs/JSystem/J3DU/J3DUClipper.cpp
+index d3a364b..c63f144 100644
+--- before/libs/JSystem/J3DU/J3DUClipper.cpp
++++ after/libs/JSystem/J3DU/J3DUClipper.cpp
+@@ -49,4 +49,54 @@ void J3DUClipper::calcViewFrustum()
+ int J3DUClipper::clip(const Mtx transMtx, Vec point, f32 buffer) const
+ {
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++    // J125 ARM11: keep all three point coordinates in VFP registers.
++    // Preserve PSMTXMultVec's operand order and compare each plane in order.
++    static_assert(sizeof(Vec)==12, "plane stride");
++    const Vec *plane=&mLeftPlane;
++    int result;
++#define DD_PLANE126 \
++        "vldmia %[p]!,{s6-s8}\n" \
++        "vmul.f32 s10,s9,s7\n" \
++        "vmla.f32 s10,s5,s6\n" \
++        "vmla.f32 s10,s13,s8\n" \
++        "vcmpe.f32 s10,%[r]\n" \
++        "vmrs APSR_nzcv,fpscr\n" \
++        "bgt 1f\n"
++    __asm__ volatile(
++        "vldmia %[m],{s4-s15}\n"
++        "vmul.f32 s5,%[y],s5\n"
++        "vmul.f32 s13,%[y],s13\n"
++        "vmul.f32 s9,%[y],s9\n"
++        "vmla.f32 s5,%[x],s4\n"
++        "vmla.f32 s9,%[x],s8\n"
++        "vmla.f32 s13,%[x],s12\n"
++        "vmla.f32 s5,%[z],s6\n"
++        "vmla.f32 s9,%[z],s10\n"
++        "vmla.f32 s13,%[z],s14\n"
++        "vadd.f32 s5,s5,s7\n"
++        "vadd.f32 s9,s9,s11\n"
++        "vadd.f32 s13,s13,s15\n"
++        "vldr s15,[%[self],#84]\n"
++        "vneg.f32 s14,s13\n"
++        "vsub.f32 s15,s15,%[r]\n"
++        "vcmpe.f32 s14,s15\n"
++        "vmrs APSR_nzcv,fpscr\n"
++        "mov %[out],#1\n"
++        "bmi 1f\n"
++        "vldr s15,[%[self],#88]\n"
++        "vadd.f32 s15,%[r],s15\n"
++        "vcmpe.f32 s14,s15\n"
++        "vmrs APSR_nzcv,fpscr\n"
++        "bgt 1f\n"
++        DD_PLANE126 DD_PLANE126 DD_PLANE126 DD_PLANE126
++        "mov %[out],#0\n"
++        "1:\n"
++        :[out]"=&r"(result),[p]"+&r"(plane)
++        :[x]"t"(point.x),[y]"t"(point.y),[z]"t"(point.z),[r]"t"(buffer),
++         [m]"r"(transMtx),[self]"r"(this),"m"(*this),"m"(*(const Mtx*)transMtx)
++        :"s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","cc");
++#undef DD_PLANE126
++    return result;
++#else
+     Vec transformedPoint;
+     PSMTXMultVec(transMtx, &point, &transformedPoint);
+@@ -85,4 +135,5 @@ int J3DUClipper::clip(const Mtx transMtx, Vec point, f32 buffer) const
+ 
+     return 0;
++#endif
+ }
+ 
+diff --git before/libs/JSystem/JAudio/Interface/JAIAudience.cpp after/libs/JSystem/JAudio/Interface/JAIAudience.cpp
+index 95b7b08..53d7d34 100644
+--- before/libs/JSystem/JAudio/Interface/JAIAudience.cpp
++++ after/libs/JSystem/JAudio/Interface/JAIAudience.cpp
+@@ -11,9 +11,9 @@
+ // TODO: move this mess to the header(s) they belong in
+ 
+-DECL_WEAK JAIStreamMgr *JASGlobalInstance<JAIStreamMgr>::sInstance;
+-DECL_WEAK JAISeqMgr *JASGlobalInstance<JAISeqMgr>::sInstance;
+-DECL_WEAK JAISeMgr *JASGlobalInstance<JAISeMgr>::sInstance;
+-DECL_WEAK JAISoundStarter *JASGlobalInstance<JAISoundStarter>::sInstance;
+-DECL_WEAK JASDefaultBankTable *JASGlobalInstance<JASDefaultBankTable>::sInstance;
++template <> DECL_WEAK JAIStreamMgr *JASGlobalInstance<JAIStreamMgr>::sInstance;
++template <> DECL_WEAK JAISeqMgr *JASGlobalInstance<JAISeqMgr>::sInstance;
++template <> DECL_WEAK JAISeMgr *JASGlobalInstance<JAISeMgr>::sInstance;
++template <> DECL_WEAK JAISoundStarter *JASGlobalInstance<JAISoundStarter>::sInstance;
++template <> DECL_WEAK JASDefaultBankTable *JASGlobalInstance<JASDefaultBankTable>::sInstance;
+ 
+ #ifdef DEBUG
+diff --git before/libs/JSystem/JAudio/Interface/JAISe.cpp after/libs/JSystem/JAudio/Interface/JAISe.cpp
+index bd84a19..7088ce6 100644
+--- before/libs/JSystem/JAudio/Interface/JAISe.cpp
++++ after/libs/JSystem/JAudio/Interface/JAISe.cpp
+@@ -73,6 +73,28 @@ void JAISe::startTrack_(const JASSoundParams &params)
+ }
+ 
+-void JAISe::JAISeCategoryMgr_mixOut_(bool p1, const JASSoundParams &params, JAISoundActivity activity)
++// J232. Amplitude ratios per sound, applied once to both stereo channels.
++// Preserve engine, dash/mini-turbo, dialogue, and quiet rolling shell loops.
++// Categories 0/3 and unrecognised records keep their original levels.
++extern "C" float ddEffectGain232(unsigned id) {
++    if (id - 0x40007u < 9u) return .40f; // roll, bounce, break, each in three sizes
++    if (id - 0x1009du < 20u) return .50f; // SpinSe[25] + special spin
++    if (id == 0x10014 || id == 0x10037 || id == 0x10044 ||
++        id - 0x40001u < 3u) return 1.f;
++    switch (id >> 16) {
++    case 1: return .72f;
++    case 2:
++        if (id - 0x2000eu < 20u || id - 0x20048u < 20u || id == 0x20001u) return 1.f;
++        return .85f;
++    case 4: return .68f;
++    default: return 1.f;
++    }
++}
++
++void JAISe::JAISeCategoryMgr_mixOut_(bool p1, const JASSoundParams &bus, JAISoundActivity activity)
+ {
++    // Both startTrack_ and mixOut_ must see the same gain on the first tick.
++    // bus belongs to the category and must never accumulate per-voice trims.
++    JASSoundParams params = bus;
++    params.mVolume *= ddEffectGain232(getID());
+     mixOut_(params);
+     if (isStopping())
+diff --git before/libs/JSystem/JAudio/Interface/JAISeMgr.cpp after/libs/JSystem/JAudio/Interface/JAISeMgr.cpp
+index aa94e98..fc79290 100644
+--- before/libs/JSystem/JAudio/Interface/JAISeMgr.cpp
++++ after/libs/JSystem/JAudio/Interface/JAISeMgr.cpp
+@@ -99,24 +99,28 @@ bool JAISeCategoryMgr::JAISeMgr_acceptsNewSe_(u32 prio) const
+ void JAISeCategoryMgr::sortByPriority_()
+ {
+-    for (u32 i = mSeList.getNumLinks(); i != 0; i--)
+-    {
+-        JSULink<JAISe> *link = mSeList.getFirst();
+-        u32 lowestPriority = link->getObject()->JAISeCategoryMgr_getPriority_();
+-        JSULink<JAISe> *current = link->getNext();
+-        for (int j = 1; j < i; j++)
+-        {
+-            u32 itemPriority = current->getObject()->JAISeCategoryMgr_getPriority_();
+-            if (itemPriority < lowestPriority)
+-            {
+-                lowestPriority = itemPriority;
+-                link = current;
++    // A144 ordered prefix. Preserve source order on ties, even at UINT_MAX.
++    // Priorities are already latched. Re-link only actual inversions.
++    auto tail = mSeList.getFirst();
++    if (!tail) return;
++    u32 high = tail->getObject()->JAISeCategoryMgr_getPriority_();
++    for (auto it = tail->getNext(); it; )
++    {
++        auto next = it->getNext();
++        const u32 value = it->getObject()->JAISeCategoryMgr_getPriority_();
++        if (value >= high) {
++            tail = it;
++            high = value;
++        } else {
++            auto before = tail;
++            for (auto p = tail->getPrev(); p; p = p->getPrev()) {
++                if (p->getObject()->JAISeCategoryMgr_getPriority_() <= value) break;
++                before = p;
+             }
+-            current = current->getNext();
++            // JSUPtrList::insert detaches it from this same list first.
++            bool inserted = mSeList.insert(before, it);
++            JUT_ASSERT(inserted);
++            (void)inserted;
+         }
+-#line 130
+-        bool result = mSeList.remove(link);
+-        JUT_ASSERT(result);
+-        result = mSeList.append(link);
+-        JUT_ASSERT(result);
++        it = next;
+     }
+ }
+@@ -283,6 +287,11 @@ void JAISeMgr::stop()
+ }
+ 
++extern "C" void ddMenuAudioFinish();
++extern "C" void ddRetireStoppedTracks58();
++
+ void JAISeMgr::stopAudibleSoundsSync()
+ {
++    // Join a deferred menu mix before touching the audio lists.
++    ddMenuAudioFinish();
+     stopAudibleSounds();
+ 
+@@ -293,5 +302,5 @@ void JAISeMgr::stopAudibleSoundsSync()
+             break;
+         mixOut();
+-        JASDriver::waitSubFrame();
++        ddRetireStoppedTracks58();
+     }
+ }
+diff --git before/libs/JSystem/JAudio/Interface/JAIStream.cpp after/libs/JSystem/JAudio/Interface/JAIStream.cpp
+index e55bf11..007f606 100644
+--- before/libs/JSystem/JAudio/Interface/JAIStream.cpp
++++ after/libs/JSystem/JAudio/Interface/JAIStream.cpp
+@@ -10,5 +10,5 @@
+ 
+ // Move this shit to correct header + sym on shit
+-DECL_WEAK JASAudioThread* JASGlobalInstance<JASAudioThread>::sInstance;
++template <> DECL_WEAK JASAudioThread* JASGlobalInstance<JASAudioThread>::sInstance;
+ 
+ static void JAIStream_JASAramStreamCallback_(u32 type, JASAramStream *aramStream, void *stream)
+diff --git before/libs/JSystem/JAudio/System/JASCalc.cpp after/libs/JSystem/JAudio/System/JASCalc.cpp
+index 63c5cf8..3ec8251 100644
+--- before/libs/JSystem/JAudio/System/JASCalc.cpp
++++ after/libs/JSystem/JAudio/System/JASCalc.cpp
+@@ -145,6 +145,6 @@ namespace JASCalc
+         for (n; n != 0; n--)
+         {
+-            *dst++ = *((s16 *)s1)++;
+-            *dst++ = *((s16 *)s2)++;
++            *dst++ = *s1++;
++            *dst++ = *s2++;
+         }
+     }
+@@ -163,8 +163,8 @@ namespace JASCalc
+         for (size = size / (4 * sizeof(u32)); size != 0; size--)
+         {
+-            copy1 = *((u32 *)usrc)++;
+-            copy2 = *((u32 *)usrc)++;
+-            copy3 = *((u32 *)usrc)++;
+-            copy4 = *((u32 *)usrc)++;
++            copy1 = *usrc++;
++            copy2 = *usrc++;
++            copy3 = *usrc++;
++            copy4 = *usrc++;
+ 
+             *udest++ = copy1;
+diff --git before/libs/JSystem/JAudio/System/JASChannel.cpp after/libs/JSystem/JAudio/System/JASChannel.cpp
+index f9fccb9..707627d 100644
+--- before/libs/JSystem/JAudio/System/JASChannel.cpp
++++ after/libs/JSystem/JAudio/System/JASChannel.cpp
+@@ -98,4 +98,14 @@ void JASChannel::release(u16 release) {
+         if (mOscillators[i].isValid()) {
+             mOscillators[i].release();
++            // close() releases the voice, then deletes its child track.
++            // A direct tail still reads oscillator speed, target and gain
++            // each DSP subframe, although it no longer uses either table.
++            JASOscillator &osc = mOscillators[i];
++            if (osc._1C == 4) {
++                mReleaseData46[i] = *osc.mData;
++                mReleaseData46[i].mTable = nullptr;
++                mReleaseData46[i].rel_table = nullptr;
++                osc.mData = &mReleaseData46[i];
++            }
+         }
+     }
+diff --git before/libs/JSystem/JAudio/System/JASDSPInterface.cpp after/libs/JSystem/JAudio/System/JASDSPInterface.cpp
+index 2c11e70..323166d 100644
+--- before/libs/JSystem/JAudio/System/JASDSPInterface.cpp
++++ after/libs/JSystem/JAudio/System/JASDSPInterface.cpp
+@@ -484,2 +484,4 @@ void DSP_CreateMap() {
+     // UNUSED
+ }
++
++extern "C" const u8 *ddJasCoefficients(){return JASDsp::DSPADPCM_FILTER;}
+diff --git before/libs/JSystem/JAudio/System/JASHeapCtrl.cpp after/libs/JSystem/JAudio/System/JASHeapCtrl.cpp
+index b882733..29cde14 100644
+--- before/libs/JSystem/JAudio/System/JASHeapCtrl.cpp
++++ after/libs/JSystem/JAudio/System/JASHeapCtrl.cpp
+@@ -227,5 +227,5 @@ void JASSolidHeap::init(u8 *, u32) {
+ 
+ void JASSolidHeap::alloc(u32) {
+-    JUT_REPORT_MSG("Not enough Memory")
++    JUT_REPORT_MSG("Not enough Memory");
+ }
+ 
+diff --git before/libs/JSystem/JAudio/System/JASSeqParser.cpp after/libs/JSystem/JAudio/System/JASSeqParser.cpp
+index ed1064f..3edf97d 100644
+--- before/libs/JSystem/JAudio/System/JASSeqParser.cpp
++++ after/libs/JSystem/JAudio/System/JASSeqParser.cpp
+@@ -1,2 +1,3 @@
++extern "C" const void* ddJasAuthoredEnvelope(const void*,unsigned);
+ #include "JSystem/JAudio/System/JASSeqParser.h"
+ #include "JSystem/JAudio/System/JASReport.h"
+@@ -542,5 +543,5 @@ s32 JASSeqParser::cmdSetLastNote(JASTrack *track, u32 *pData) {
+ 
+ s32 JASSeqParser::cmdEnvSet(JASTrack *track, u32 *pData) {
+-    track->setOscTable(pData[0], (JASOscillator::Point*)track->getSeqCtrl()->getAddr(pData[1]));
++    if(auto t=ddJasAuthoredEnvelope(track->getSeqCtrl()->getBase(),pData[1]))track->setOscTable(pData[0],(const JASOscillator::Point*)t);
+     return 0;
+ }
+@@ -890,8 +891,8 @@ s32 JASSeqParser::execNoteOnGate(JASTrack *track, u32 pData, u32 p2, u32 p3,
+     tmp.val = p4;
+     int r31 = 0;
+-    if (tmp.bits.bit1) {
++    if ((p4 & 0x40) != 0) {
+         r31 |= 2;
+     }
+-    if (tmp.bits.bit0) {
++    if ((p4 & 0x80) != 0) {
+         r31 |= 1;
+     }
+diff --git before/libs/JSystem/JAudio/System/JASTrack.cpp after/libs/JSystem/JAudio/System/JASTrack.cpp
+index 5ea19a0..22a92f0 100644
+--- before/libs/JSystem/JAudio/System/JASTrack.cpp
++++ after/libs/JSystem/JAudio/System/JASTrack.cpp
+@@ -783,4 +783,21 @@ void JASTrack::TList::append(JASTrack *track) {
+ }
+ 
++// 3DS does not run the GC AI interrupt while the caller is changing
++// audiences. Process only pending stopSeq requests. Do not advance live
++// music, mix a throwaway buffer or edit the interrupt counter.
++extern "C" __attribute__((noinline)) void ddRetireStoppedTracks58() {
++    auto &tracks = JASTrack::sTrackList;
++    for (auto it = tracks.begin(); it != tracks.end();) {
++        auto current = it;
++        ++it;
++        if (!current->mFlags.flag6) continue;
++        // Same close and list ownership protocol as TList::seqMain.
++        if (current->seqMain() < 0) {
++            tracks.Remove(&*current);
++            if (current->mFlags.autoDelete) delete &*current;
++        }
++    }
++}
++
+ void JASTrack::TList::seqMain() {
+     iterator it, next;
+diff --git before/libs/JSystem/JAudio/Utility/JAUSeqCollection.cpp after/libs/JSystem/JAudio/Utility/JAUSeqCollection.cpp
+index d12fcf2..2de091c 100644
+--- before/libs/JSystem/JAudio/Utility/JAUSeqCollection.cpp
++++ after/libs/JSystem/JAudio/Utility/JAUSeqCollection.cpp
+@@ -3,4 +3,5 @@
+ #include "JSystem/JUtility/JUTAssert.h"
+ 
++static unsigned scWord(const void *v){const u8*p=(const u8*)v;return (u32(p[0])<<24)|(u32(p[1])<<16)|(u32(p[2])<<8)|p[3];}
+ JAUSeqCollection::JAUSeqCollection() {
+     collection_ = NULL;
+@@ -14,18 +15,16 @@ void JAUSeqCollection::init(const void *collection) {
+     }
+ 
+-    groupId_ = collection_->_2;
+-    size_ = collection_->size;
++    groupId_=scWord(collection_)&0xffff;
++    size_=scWord(&collection_->size);
+     _4 = &collection_->_8;
+ }
+ 
+ bool JAUSeqCollection::getSeqData(int groupID, int shortID, JAISeqData *data) {
+-    if (groupID >= groupId_) {
+-        return false;
+-    }
+-    u32* puVar2 = (u32*)((u8*)collection_ + _4[groupID]);
+-    if (shortID >= puVar2[0]) {
+-        return false;
+-    }
+-    data->set((void*)collection_, puVar2[shortID + 1]);
++    if(!collection_ || groupID<0 || shortID<0 || u32(groupID)>=groupId_ || size_<8 || groupId_>(size_-8)/4)return false;
++    u32 g=scWord((const u8*)collection_+8+4*groupID);if(g>size_-4)return false;
++    const u8 *p=(const u8*)collection_+g;u32 n=scWord(p);
++    if(u32(shortID)>=n || n>(size_-g-4)/4)return false;
++    u32 off=scWord(p+4+4*shortID);if(off>=size_)return false;
++    data->set((void*)collection_,off);
+     return true;
+ }
+diff --git before/libs/JSystem/JFramework/JFWDisplay.cpp after/libs/JSystem/JFramework/JFWDisplay.cpp
+index f810245..9c02d8b 100644
+--- before/libs/JSystem/JFramework/JFWDisplay.cpp
++++ after/libs/JSystem/JFramework/JFWDisplay.cpp
+@@ -1,2 +1,7 @@
++// DD_J284
++extern "C" int ddClearFull(unsigned,unsigned);
++extern "C" void ddBeginDisplay();
++extern "C" void ddEndDisplay();
++extern "C" void ddSleepTicks(long long);
+ #include "JSystem/J2D/J2DGrafContext.h"
+ #include "JSystem/JUtility/JUTDbg.h"
+@@ -253,4 +258,5 @@ static void MyFree(void *p)
+ #endif
+ 
++extern "C" void ddBeginDisplayColor(GXColor);
+ void JFWDisplay::beginRender() { 
+     JUTProcBar::getManager()->wholeLoopEnd();    
+@@ -314,4 +320,5 @@ void JFWDisplay::beginRender() {
+ 
+     if (mIsWaiting) {
++        ddBeginDisplayColor(mClearColor);
+         clearEfb();
+         preGX();
+@@ -337,4 +344,5 @@ void JFWDisplay::endRender() {
+ 
+     JUTProcBar::getManager()->cpuStart();
++    ddEndDisplay();
+     calcCombinationRatio();
+ }
+@@ -406,15 +414,5 @@ void JFWThreadAlarmHandler(OSAlarm *p_alarm, OSContext *p_ctx) {
+ }
+ 
+-void JFWDisplay::threadSleep(s64 time) {
+-    JFWAlarm alarm;
+-    alarm.createAlarm();
+-    alarm.setThread(OSGetCurrentThread());
+-    s32 status = OSDisableInterrupts();
+-    alarm.appendLink();
+-
+-    OSSetAlarm(&alarm, time, JFWThreadAlarmHandler);
+-    OSSuspendThread(alarm.getThread());
+-    OSRestoreInterrupts(status);
+-}
++void JFWDisplay::threadSleep(s64 time) { ddSleepTicks(time); }
+ 
+ static GXTexObj clear_z_tobj;
+@@ -480,5 +478,5 @@ void JFWDisplay::clearEfb(int param_0, int param_1, int param_2, int param_3,
+     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_ENABLE, GX_TEVPREV);
+     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
+-    GXSetZTexture(GX_ZT_REPLACE, GX_TF_Z24X8, 0);
++
+     GXSetZCompLoc(GX_DISABLE);
+     GXSetBlendMode(GX_BM_NONE, GX_BL_ZERO, GX_BL_ZERO, GX_LO_NOOP);
+@@ -491,4 +489,8 @@ void JFWDisplay::clearEfb(int param_0, int param_1, int param_2, int param_3,
+     GXSetCullMode(GX_CULL_BACK);
+ 
++    const unsigned packed=(unsigned(color.r)<<24)|(unsigned(color.g)<<16)|(unsigned(color.b)<<8)|color.a;
++    if (param_0 || param_1 || param_2!=width || param_3!=height ||
++        !ddClearFull(packed,(unsigned(width)<<16)|height)) {
++        GXSetViewport(0,0,width,height,1,1);
+     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+     GXPosition2u16(param_0, param_1);
+@@ -504,5 +506,6 @@ void JFWDisplay::clearEfb(int param_0, int param_1, int param_2, int param_3,
+     GXTexCoord2u8(0, 1);
+ 
+-    GXSetZTexture(GX_ZT_DISABLE, GX_TF_Z24X8, 0);
++        GXSetViewport(0,0,width,height,0,1);
++    }
+     GXSetZCompLoc(GX_ENABLE);
+     if (mEnableAlpha) {
+@@ -514,4 +517,10 @@ void JFWDisplay::clearEfb(int param_0, int param_1, int param_2, int param_3,
+ void JFWDisplay::calcCombinationRatio() {
+     u32 vidInterval = JUTVideo::getVideoInterval();
++    // A system-menu gap is not a display interval. Never spin adding
++    // zero or a wrapped counter after a long break in the VI stream.
++    if(!vidInterval || vidInterval>40500000u/2 || !_30 || (u32)_30>40500000u/2){
++        mCombinationRatio=1.f;
++        return;
++    }
+     s32 unk30 = _30 * 2;
+ 
+@@ -538,16 +547,7 @@ s32 JFWDisplay::frameToTick(float mTemporarySingle) { // fabricated
+ // https://decomp.me/scratch/qbztR
+ void JFWDrawDoneAlarm() {
+-    BOOL status;
+-    JFWAlarm alarm;
+-    status = OSDisableInterrupts();
+-    alarm.createAlarm();
+-    alarm.appendLink();
+-    OSRestoreInterrupts(status);
+-    OSSetAlarm(&alarm, (OS_TIMER_CLOCK) * 0.5, JFWGXAbortAlarmHandler);
++    // Real completion and timeout accounting live on the graphics owner.
++    // The GC alarm handler recursively entered GXDrawDone on the alarm thread.
+     GXDrawDone();
+-    status = OSDisableInterrupts();
+-    alarm.cancelAlarm();
+-    alarm.removeLink();
+-    OSRestoreInterrupts(status);
+ }
+ 
+diff --git before/libs/JSystem/JKernel/JKRAram.cpp after/libs/JSystem/JKernel/JKRAram.cpp
+index d5d0a94..d0f2a0f 100644
+--- before/libs/JSystem/JKernel/JKRAram.cpp
++++ after/libs/JSystem/JKernel/JKRAram.cpp
+@@ -37,4 +37,6 @@ OSMessageQueue JKRAram::sMessageQueue = {0};
+ JKRAram::JKRAram(u32 bufSize, u32 graphSize, s32 priority) : JKRThread(0x4000, 0x10, priority) {
+     u32 aramBase = ARInit(mStackArray, ARRAY_SIZE(mStackArray));
++    OSInitMessageQueue(&sMessageQueue, sMessageBuffer, 4);
++    OSInitMutex(&JKRAramPiece::mMutex);
+     ARQInit();
+ 
+@@ -77,5 +79,5 @@ void* JKRAram::run() {
+     JKRAMCommand* command;
+     JKRAramCommand* message;
+-    OSInitMessageQueue(&sMessageQueue, sMessageBuffer, 4);
++
+     do {
+         OSReceiveMessage(&sMessageQueue, (OSMessage*)&message, OS_MESSAGE_BLOCK);
+diff --git before/libs/JSystem/JKernel/JKRAramArchive.cpp after/libs/JSystem/JKernel/JKRAramArchive.cpp
+index 5b84374..d8095ca 100644
+--- before/libs/JSystem/JKernel/JKRAramArchive.cpp
++++ after/libs/JSystem/JKernel/JKRAramArchive.cpp
+@@ -295,5 +295,5 @@ u32 JKRAramArchive::fetchResource_subroutine(u32 srcAram, u32 size, JKRHeap *hea
+         return size;
+     case JKRCOMPRESSION_YAY0:
+-    case JKRCOMPRESSION_YAZ0:
++    case JKRCOMPRESSION_YAZ0: {
+         u8 decompBuf[64];
+         u8 *bufptr = (u8 *)ALIGN_NEXT((u32)decompBuf, 32);
+@@ -308,4 +308,5 @@ u32 JKRAramArchive::fetchResource_subroutine(u32 srcAram, u32 size, JKRHeap *hea
+         *pBuf = buffer;
+         return resSize;
++}
+     default:
+ #line 713
+diff --git before/libs/JSystem/JKernel/JKRAramPiece.cpp after/libs/JSystem/JKernel/JKRAramPiece.cpp
+index 6aeb947..4fa4a15 100644
+--- before/libs/JSystem/JKernel/JKRAramPiece.cpp
++++ after/libs/JSystem/JKernel/JKRAramPiece.cpp
+@@ -39,5 +39,5 @@ JKRAMCommand* JKRAramPiece::orderAsync(int direction, u32 source, u32 destinatio
+         OSReport("length = %x\n", length);
+ #line 108
+-        JUT_PANIC("illegal address. abort.");
++        OSPanic(__FILE__,__LINE__,"illegal address. abort.");
+     }
+ 
+@@ -47,9 +47,10 @@ JKRAMCommand* JKRAramPiece::orderAsync(int direction, u32 source, u32 destinatio
+     message->setting(1, command);
+ 
+-    OSSendMessage(&JKRAram::sMessageQueue, message, OS_MESSAGE_BLOCK);
++
+     if (command->mCallback != nullptr) {
+         sAramPieceCommandList.append(&command->mPieceLink);
+     }
+ 
++    OSSendMessage(&JKRAram::sMessageQueue, message, OS_MESSAGE_BLOCK);
+     unlock();
+     return command;
+diff --git before/libs/JSystem/JKernel/JKRAramStream.cpp after/libs/JSystem/JKernel/JKRAramStream.cpp
+index e32efc4..68b9a74 100644
+--- before/libs/JSystem/JKernel/JKRAramStream.cpp
++++ after/libs/JSystem/JKernel/JKRAramStream.cpp
+@@ -30,4 +30,6 @@ JKRAramStream::JKRAramStream(s32 priority)
+     : JKRThread(0x4000, 0x10, priority)
+ {
++    OSInitMessageQueue(&JKRAramStream::sMessageQueue, JKRAramStream::sMessageBuffer,
++                       ARRAY_SIZE(sMessageBuffer));
+     OSResumeThread(mThreadRecord);
+ }
+@@ -38,6 +40,5 @@ void *JKRAramStream::run()
+ {
+     OSMessage result;
+-    OSInitMessageQueue(&JKRAramStream::sMessageQueue, JKRAramStream::sMessageBuffer,
+-                       ARRAY_SIZE(sMessageBuffer)); // jank cast to void** to satisfy prototype
++ // jank cast to void** to satisfy prototype
+     while (true)
+     {
+@@ -104,5 +105,5 @@ s32 JKRAramStream::writeToAram(JKRAramStreamCommand *command)
+         }
+ #line 172
+-        JUT_PANIC(":::Cannot alloc memory\n");
++        OSPanic(__FILE__,__LINE__,":::Cannot alloc memory\n");
+     }
+ 
+@@ -115,10 +116,10 @@ s32 JKRAramStream::writeToAram(JKRAramStreamCommand *command)
+ 
+             s32 readLength = command->mStream->read(buffer, length);
+-            if (readLength == 0)
++            if (readLength <= 0)
+             {
+-                writtenLength = 0;
+                 break;
+             }
+ 
++            length = (u32)readLength;
+             JKRAramPcs(0, (u32)buffer, destination, length, nullptr);
+             dstSize -= length;
+@@ -130,4 +131,5 @@ s32 JKRAramStream::writeToAram(JKRAramStreamCommand *command)
+                 *command->mReturnSize += length;
+             }
++            if (length < bufferSize) break;
+         }
+ 
+diff --git before/libs/JSystem/JKernel/JKRArchivePub.cpp after/libs/JSystem/JKernel/JKRArchivePub.cpp
+index a01b3b2..a4ccf10 100644
+--- before/libs/JSystem/JKernel/JKRArchivePub.cpp
++++ after/libs/JSystem/JKernel/JKRArchivePub.cpp
+@@ -40,4 +40,5 @@ JKRArchive *JKRArchive::mount(const char *path, EMountMode mode, JKRHeap *heap,
+ JKRArchive *JKRArchive::mount(void *p1, JKRHeap *heap, EMountDirection mountDirection)
+ {
++    if (!p1) return nullptr;
+     JKRArchive *archive = check_mount_already((long)p1, heap);
+     if (archive != nullptr)
+@@ -45,5 +46,7 @@ JKRArchive *JKRArchive::mount(void *p1, JKRHeap *heap, EMountDirection mountDire
+         return archive;
+     }
+-    return new (heap, (mountDirection == MOUNT_DIRECTION_HEAD) ? 4 : -4) JKRMemArchive(p1, 0xFFFF, MBF_0);
++    archive = new (heap, (mountDirection == MOUNT_DIRECTION_HEAD) ? 4 : -4) JKRMemArchive(p1, 0xFFFF, MBF_0);
++    if (archive && !archive->isMounted()) { delete archive; return nullptr; }
++    return archive;
+ }
+ 
+diff --git before/libs/JSystem/JKernel/JKRDecomp.cpp after/libs/JSystem/JKernel/JKRDecomp.cpp
+index 7042d75..9040623 100644
+--- before/libs/JSystem/JKernel/JKRDecomp.cpp
++++ after/libs/JSystem/JKernel/JKRDecomp.cpp
+@@ -1,2 +1,3 @@
++extern "C" void ddExpand(const unsigned char*,unsigned char*,unsigned long,unsigned long);
+ #include "JSystem/JUtility/JUTDbg.h"
+ #include "JSystem/JKernel/JKRHeap.h"
+@@ -18,4 +19,5 @@ JKRDecomp *JKRDecomp::create(s32 priority) {
+ 
+ JKRDecomp::JKRDecomp(s32 threadPriority) : JKRThread(0x4000, 16, threadPriority) {
++    OSInitMessageQueue(&sMessageQueue, sMessageBuffer, 8);
+     resume();
+ }
+@@ -24,5 +26,5 @@ JKRDecomp::~JKRDecomp() {}
+ 
+ void *JKRDecomp::run() {
+-    OSInitMessageQueue(&sMessageQueue, sMessageBuffer, 8);
++
+     for (;;) {
+         OSMessage msg;
+@@ -63,5 +65,5 @@ JKRDecompCommand *JKRDecomp::prepareCommand(u8 *srcBuffer, u8 *dstBuffer, u32 sr
+ 
+ void JKRDecomp::sendCommand(JKRDecompCommand *decompCmd) {
+-    BOOL msgret = OSSendMessage(&sMessageQueue, decompCmd, 0);
++    BOOL msgret = OSSendMessage(&sMessageQueue, decompCmd, OS_MESSAGE_BLOCK);
+ #line 142
+     JUT_ASSERT_MSG(msgret, "Decomp MesgBuf FULL!");
+@@ -107,151 +109,7 @@ void JKRDecomp::decode(u8 *src, u8 *dst, u32 srcSize, u32 dstSize) {
+ 
+ void JKRDecomp::decodeSZP(u8 *src, u8 *dst, u32 srcLength, u32 dstLength)
+-{
+-    int srcChunkOffset;
+-    int count;
+-    int dstOffset;
+-    u32 length = srcLength;
+-    int linkInfo;
+-    int offset;
+-    int i;
+-
+-    int decodedSize = READU32_BE(src, 4);
+-    int linkTableOffset = READU32_BE(src, 8);
+-    int srcDataOffset = READU32_BE(src, 12);
+-
+-    dstOffset = 0;
+-    u32 counter = 0;
+-    srcChunkOffset = 16;
+-
+-    u32 chunkBits;
+-    if (srcLength == 0)
+-        return;
+-    if (dstLength > decodedSize)
+-        return;
+-
+-    do
+-    {
+-        if (counter == 0)
+-        {
+-            chunkBits = READU32_BE(src, srcChunkOffset);
+-            srcChunkOffset += sizeof(u32);
+-            counter = sizeof(u32) * 8;
+-        }
+-
+-        if (chunkBits & 0x80000000)
+-        {
+-            if (dstLength == 0)
+-            {
+-                dst[dstOffset] = src[srcDataOffset];
+-                length--;
+-                if (length == 0)
+-                    return;
+-            }
+-            else
+-            {
+-                dstLength--;
+-            }
+-            dstOffset++;
+-            srcDataOffset++;
+-        }
+-        else
+-        {
+-            linkInfo = src[linkTableOffset] << 8 | src[linkTableOffset + 1];
+-            linkTableOffset += sizeof(u16);
++{ ddExpand(src,dst,srcLength,dstLength); }
+ 
+-            offset = dstOffset - (linkInfo & 0xFFF);
+-            count = (linkInfo >> 12);
+-            if (count == 0)
+-            {
+-                count = (u32)src[srcDataOffset++] + 0x12;
+-            }
+-            else
+-                count += 2;
+-
+-            if (count > decodedSize - dstOffset)
+-                count = decodedSize - dstOffset;
+-
+-            for (i = 0; i < count; i++, dstOffset++, offset++)
+-            {
+-                if (dstLength == 0)
+-                {
+-                    dst[dstOffset] = dst[offset - 1];
+-                    length--;
+-                    if (length == 0)
+-                        return;
+-                }
+-                else
+-                    dstLength--;
+-            }
+-        }
+-
+-        chunkBits <<= 1;
+-        counter--;
+-    } while (dstOffset < decodedSize);
+-}
+-
+-void JKRDecomp::decodeSZS(u8 *src_buffer, u8 *dst_buffer, u32 srcSize, u32 dstSize) {
+-
+-    u8 *decompEnd = dst_buffer + *(u32 *)(src_buffer + 4) - dstSize;
+-    u8 *copyStart;
+-    s32 copyByteCount;    
+-    s32 chunkBitsLeft = 0;
+-    s32 chunkBits;
+-
+-    if (srcSize == 0)
+-        return;
+-    if (dstSize > *(u32 *)src_buffer)
+-        return;
+-    
+-    u8 *curSrcPos = src_buffer + 0x10;
+-    do {
+-        if (chunkBitsLeft == 0) {
+-            chunkBits = *curSrcPos++;
+-            chunkBitsLeft = 8;            
+-        }
+-        if ((chunkBits & 0x80) != 0) {
+-            if (dstSize == 0)
+-            {
+-                *dst_buffer = *curSrcPos;
+-                srcSize--;
+-                dst_buffer++;
+-                if (srcSize == 0)
+-                    return;
+-            }
+-            else {
+-                dstSize--;
+-            }
+-            curSrcPos++;
+-        }
+-        else {
+-            u8 curVal = *curSrcPos;
+-            copyStart = dst_buffer - (curSrcPos[1] | (curVal & 0xF) << 8);
+-            curSrcPos += 2;
+-            if (curVal >> 4 == 0) {
+-                copyByteCount = *curSrcPos + 0x12;
+-                curSrcPos++;
+-            }
+-            else {
+-                copyByteCount = (curVal >> 4) + 2;
+-            }
+-            do {
+-                if (dstSize == 0) {
+-                    *dst_buffer = *(copyStart - 1);
+-                    srcSize--;
+-                    dst_buffer++;
+-                    if (srcSize == 0)
+-                        return;
+-                }
+-                else {
+-                    dstSize--;
+-                }
+-                copyByteCount--;
+-                copyStart++;
+-            } while (copyByteCount != 0);
+-        }
+-        chunkBits <<= 1;
+-        chunkBitsLeft--;
+-    } while (dst_buffer != decompEnd);
+-}
++void JKRDecomp::decodeSZS(u8 *src_buffer, u8 *dst_buffer, u32 srcSize, u32 dstSize) { ddExpand(src_buffer,dst_buffer,srcSize,dstSize); }
+ 
+ int JKRDecomp::checkCompressed(u8 *src)
+diff --git before/libs/JSystem/JKernel/JKRDvdFile.cpp after/libs/JSystem/JKernel/JKRDvdFile.cpp
+index 8dec766..1016659 100644
+--- before/libs/JSystem/JKernel/JKRDvdFile.cpp
++++ after/libs/JSystem/JKernel/JKRDvdFile.cpp
+@@ -61,5 +61,5 @@ void JKRDvdFile::close() {
+         else {
+ #line 213
+-            JUT_PANIC("cannot close DVD file\n");
++            OSPanic(__FILE__,__LINE__,"cannot close DVD file\n");
+         }
+     }
+diff --git before/libs/JSystem/JKernel/JKRExpHeap.cpp after/libs/JSystem/JKernel/JKRExpHeap.cpp
+index e0b6222..f6ce859 100644
+--- before/libs/JSystem/JKernel/JKRExpHeap.cpp
++++ after/libs/JSystem/JKernel/JKRExpHeap.cpp
+@@ -10,5 +10,5 @@ JKRExpHeap *JKRExpHeap::createRoot(int maxHeaps, bool errorFlag)
+         void *memory;
+         u32 memorySize;
+-        initArena((char **)&memory, &memorySize, maxHeaps);
++        if (!initArena((char **)&memory, &memorySize, maxHeaps)) return nullptr;
+         u8 *start = (u8 *)memory + ALIGN_NEXT(sizeof(JKRExpHeap), 0x10);
+         u32 alignedSize = memorySize - ALIGN_NEXT(sizeof(JKRExpHeap), 0x10);
+@@ -16,5 +16,5 @@ JKRExpHeap *JKRExpHeap::createRoot(int maxHeaps, bool errorFlag)
+         sRootHeap = heap;
+     }
+-    heap->_6E = true;
++    if (heap) heap->_6E = true;
+     return heap;
+ }
+@@ -623,5 +623,5 @@ void JKRExpHeap::appendUsedList(JKRExpHeap::CMemBlock *blockToAppend)
+     {
+ #line 1568
+-        JUT_PANIC("bad appendUsedList\n");
++        OSPanic(__FILE__,__LINE__,"bad appendUsedList\n");
+     }
+     CMemBlock *block = mTailUsedList;
+@@ -772,5 +772,5 @@ void JKRExpHeap::joinTwoBlocks(CMemBlock *block)
+         curHeap->dump();
+ #line 1820
+-        JUT_PANIC("Bad Block\n");
++        OSPanic(__FILE__,__LINE__,"Bad Block\n");
+     }
+     if (endAddr == nextAddr)
+diff --git before/libs/JSystem/JKernel/JKRHeap.cpp after/libs/JSystem/JKernel/JKRHeap.cpp
+index add96da..e536201 100644
+--- before/libs/JSystem/JKernel/JKRHeap.cpp
++++ after/libs/JSystem/JKernel/JKRHeap.cpp
+@@ -65,13 +65,13 @@ bool JKRHeap::initArena(char **outUserRamStart, u32 *outUserRamSize, int numHeap
+         return false;
+     }
+-    void *arenaStart = OSInitAlloc(arenaLo, arenaHi, numHeaps);
++    void *arenaStart = OSInitAlloc(arenaLo, arenaHi, numHeaps); if (!arenaStart) return false;
+     arenaHi = (u8 *)OSRoundDown32B(arenaHi);
+     arenaLo = (u8 *)OSRoundUp32B(arenaStart);
+-    u8 *start = (u8 *)OSPhysicalToCached(0);
++    u8 *start = (u8 *)OSGetArenaLo();
+     mCodeStart = (u8 *)start;
+     mCodeEnd = (u8 *)arenaLo;
+     mUserRamStart = (u8 *)arenaLo;
+     mUserRamEnd = (u8 *)arenaHi;
+-    mMemorySize = *(u32 *)((start + 0x28));
++    mMemorySize = OSGetConsoleSimulatedMemSize();
+     OSSetArenaLo(arenaHi);
+     OSSetArenaHi(arenaHi);
+@@ -322,5 +322,5 @@ void JKRDefaultMemoryErrorRoutine(void *heap, u32 size, int alignment)
+ #line 830
+     JUT_REPORT_MSG("Error: Cannot allocate memory %d(0x%x)byte in %d byte alignment from %08x\n", size, size, alignment, heap);
+-    JUT_PANIC("abort\n");
++    OSPanic(__FILE__,__LINE__,"abort\n");
+ }
+ 
+diff --git before/libs/JSystem/JKernel/JKRMemArchive.cpp after/libs/JSystem/JKernel/JKRMemArchive.cpp
+index 6c323a3..c85bd29 100644
+--- before/libs/JSystem/JKernel/JKRMemArchive.cpp
++++ after/libs/JSystem/JKernel/JKRMemArchive.cpp
+@@ -1,2 +1,4 @@
++extern "C" int ddMountArchive(void*, unsigned long);
++extern "C" unsigned long ddResidentBytes(const void*);
+ #include <string.h>
+ #include <JSystem/JKernel/JKRArchive.h>
+@@ -73,5 +75,5 @@ bool JKRMemArchive::open(s32 entryNum, JKRArchive::EMountDirection mountDirectio
+     if (mMountDirection == JKRArchive::MOUNT_DIRECTION_HEAD)
+     {
+-        u32 loadedSize;
++        u32 loadedSize=0;
+         mArcHeader = (SArcHeader *)JKRDvdRipper::loadToMainRAM(
+             entryNum, nullptr, EXPAND_SWITCH_DECOMPRESS, 0, mHeap, JKRDvdRipper::ALLOC_DIR_TOP,
+@@ -79,10 +81,13 @@ bool JKRMemArchive::open(s32 entryNum, JKRArchive::EMountDirection mountDirectio
+         if (mArcHeader)
+         {
+-            DCInvalidateRange(mArcHeader, loadedSize);
++            if (!ddMountArchive(mArcHeader, loadedSize)) {
++                JKRFreeToHeap(mHeap, mArcHeader);
++                mArcHeader=nullptr;
++            }
+         }
+     }
+     else
+     {
+-        u32 loadedSize;
++        u32 loadedSize=0;
+         mArcHeader = (SArcHeader *)JKRDvdRipper::loadToMainRAM(
+             entryNum, nullptr, EXPAND_SWITCH_DECOMPRESS, 0, mHeap,
+@@ -90,5 +95,8 @@ bool JKRMemArchive::open(s32 entryNum, JKRArchive::EMountDirection mountDirectio
+         if (mArcHeader)
+         {
+-            DCInvalidateRange(mArcHeader, loadedSize);
++            if (!ddMountArchive(mArcHeader, loadedSize)) {
++                JKRFreeToHeap(mHeap, mArcHeader);
++                mArcHeader=nullptr;
++            }
+         }
+     }
+@@ -124,4 +132,13 @@ bool JKRMemArchive::open(void *buffer, u32 bufferSize, JKRMemBreakFlag flag)
+ {
+ #line 490
++    if (bufferSize==0xffff) {
++        bufferSize=ddResidentBytes(buffer);
++        if (!bufferSize) {
++            JKRHeap *owner=JKRHeap::findFromRoot(buffer);
++            if (!owner || (u32)owner->getEndAddr() <= (u32)buffer) return false;
++            bufferSize=(u32)owner->getEndAddr()-(u32)buffer;
++        }
++    }
++    if (!ddMountArchive(buffer, bufferSize)) return false;
+     mArcHeader = (SArcHeader *)buffer;
+     JUT_ASSERT(mArcHeader->signature == 'RARC');
+@@ -230,5 +247,5 @@ u32 JKRMemArchive::fetchResource_subroutine(u8 *src, u32 srcLength, u8 *dst, u32
+ 
+     case JKRCOMPRESSION_YAY0:
+-    case JKRCOMPRESSION_YAZ0:
++    case JKRCOMPRESSION_YAZ0: {
+         u32 expendedSize = JKRDecompExpandSize(src);
+         srcLength = expendedSize;
+@@ -239,4 +256,5 @@ u32 JKRMemArchive::fetchResource_subroutine(u8 *src, u32 srcLength, u8 *dst, u32
+         return srcLength;
+ 
++}
+     default:
+     {
+diff --git before/libs/JSystem/JKernel/JKRSolidHeap.cpp after/libs/JSystem/JKernel/JKRSolidHeap.cpp
+index acb25df..7fce350 100644
+--- before/libs/JSystem/JKernel/JKRSolidHeap.cpp
++++ after/libs/JSystem/JKernel/JKRSolidHeap.cpp
+@@ -61,5 +61,5 @@ s32 JKRSolidHeap::adjustSize()
+         lock();
+         u32 thisSize = (u32)mStartAddress - (u32)this;
+-        u32 newSize = ALIGN_NEXT(mSolidHead - mStartAddress, 0x20);
++        u32 newSize = ALIGN_NEXT(mSolidHead - (u8*)mStartAddress, 0x20);
+         if (parent->resize(this, thisSize + newSize) != -1)
+         {
+diff --git before/libs/JSystem/JKernel/JKRThread.cpp after/libs/JSystem/JKernel/JKRThread.cpp
+index bdea821..83d05ae 100644
+--- before/libs/JSystem/JKernel/JKRThread.cpp
++++ after/libs/JSystem/JKernel/JKRThread.cpp
+@@ -32,5 +32,5 @@ JKRThread::JKRThread(u32 stack_size, int message_count, int param_3) : mThreadLi
+     }
+ 
+-    setCommon_heapSpecified(heap, stack_size, param_3);
++    if (!setCommon_heapSpecified(heap, stack_size, param_3)) OSPanic(__FILE__,__LINE__,"Thread creation failed");
+     setCommon_mesgQueue(mHeap, message_count);
+ }
+@@ -44,5 +44,5 @@ JKRThread::JKRThread(JKRHeap *heap, u32 stack_size, int message_count, int param
+     }
+ 
+-    setCommon_heapSpecified(heap, stack_size, param_4);
++    if (!setCommon_heapSpecified(heap, stack_size, param_4)) OSPanic(__FILE__,__LINE__,"Thread creation failed");
+     setCommon_mesgQueue(mHeap, message_count);
+ }
+@@ -373,5 +373,5 @@ void *JKRTask::run()
+             }
+         }
+-        req->mCb = nullptr;
++        __atomic_store_n(&req->mCb, nullptr, __ATOMIC_RELEASE);
+     }
+ }
+@@ -382,5 +382,5 @@ JKRTask::Request *JKRTask::searchBlank()
+     for (int i = 0; i < (int)mRequestCnt; i++)
+     {
+-        if (mRequest[i].mCb == nullptr)
++        if (__atomic_load_n(&mRequest[i].mCb, __ATOMIC_ACQUIRE) == nullptr)
+         {
+             return &mRequest[i];
+@@ -392,4 +392,8 @@ JKRTask::Request *JKRTask::searchBlank()
+ bool JKRTask::request(RequestCallback callback, void *arg, void *msg)
+ {
++    struct ProducerGuard {
++        BOOL enabled = OSDisableInterrupts();
++        ~ProducerGuard() { OSRestoreInterrupts(enabled); }
++    } guard;
+     Request *req = searchBlank();
+     if (req == nullptr)
+@@ -397,5 +401,5 @@ bool JKRTask::request(RequestCallback callback, void *arg, void *msg)
+         return false;
+     }
+-    req->mCb = callback;
++    __atomic_store_n(&req->mCb, callback, __ATOMIC_RELEASE);
+     req->mArg = arg;
+     req->mMsg = msg;
+@@ -403,5 +407,5 @@ bool JKRTask::request(RequestCallback callback, void *arg, void *msg)
+     if (!sendResult)
+     {
+-        req->mCb = nullptr;
++        __atomic_store_n(&req->mCb, nullptr, __ATOMIC_RELEASE);
+     }
+     return sendResult;
+diff --git before/libs/JSystem/JMath/JMath.cpp after/libs/JSystem/JMath/JMath.cpp
+index 2d0a69c..dcae4df 100644
+--- before/libs/JSystem/JMath/JMath.cpp
++++ after/libs/JSystem/JMath/JMath.cpp
+@@ -25,20 +25,6 @@ void JMAQuatLerp(register const Quaternion *p, register const Quaternion *q, f32
+     register f32 pxy, pzw, qxy, qzw;
+     register f32 dp;
+-    __asm // compute dot product
+-    {
+-        // clang-format off
+-        psq_l       pxy, 0(p), 0, 0
+-        psq_l       qxy, 0(q), 0, 0
+-        ps_mul      dp, pxy, qxy
+-        
+-        psq_l       pzw, 8(p), 0, 0
+-        psq_l       qzw, 8(q), 0, 0
+-        ps_madd     dp, pzw, qzw, dp
+-        
+-        ps_sum0     dp, dp, dp, dp
+-        // clang-format on
+-    }
+-
+-    if (dp < 0.0)
++    dp=(p->z*q->z+p->x*q->x)+(p->w*q->w+p->y*q->y);
++        if (dp < 0.0)
+     {
+         dst->x = -t * (p->x + q->x) + p->x;
+@@ -56,78 +42,12 @@ void JMAQuatLerp(register const Quaternion *p, register const Quaternion *q, f32
+ 
+ void JMAFastVECNormalize(register const Vec *src, register Vec *dst)
+-{
+-    register f32 vxy, rxy, vz, length;
+-    __asm {
+-        // clang-format off
+-        psq_l vxy, 0(src), 0, 0
+-        ps_mul rxy, vxy, vxy
+-        lfs vz, src->z
+-        ps_madd length, vz, vz, rxy
+-        ps_sum0 length, length, rxy, rxy
+-        frsqrte length, length
+-        ps_muls0 vxy, vxy, length;
+-        psq_st vxy, 0(dst), 0, 0
+-        fmuls vz, vz, length
+-        stfs vz, dst->z
+-        // clang-format on
+-    }
+-}
++{ float k=1.f/__builtin_sqrtf((src->x*src->x+src->z*src->z)+src->y*src->y);
++            dst->x=src->x*k; dst->y=src->y*k; dst->z=src->z*k; }
+ 
+ void JMAVECScaleAdd(register const Vec *vec1, register const Vec *vec2, register Vec *dst, register f32 scale)
+-{
+-    register f32 v1xy, v2xy, rxy, v1z, v2z, rz;
+-    // clang-format off
+-    __asm {
+-        // load vector XY of vector 1
+-        psq_l v1xy, 0(vec1), 0, 0
+-        // load vector Z of vector 2
+-        psq_l v2xy,  0(vec2), 0, 0
+-        // load vector Z of vector 1
+-        psq_l v1z,   8(vec1), 1, 0
+-        // load vector Z of vector 2
+-        psq_l v2z,   8(vec2), 1, 0
+-        // multiply vector 1 XY and add vector 2 XY
+-        ps_madds0    rxy, v1xy, scale, v2xy
+-        // multiply vector 1 Z and add  Vector 2 Z
+-        ps_madds0 rz, v1z,  scale, v2z
+-        // store result XY in dst
+-        psq_st rxy, 0(dst), 0, 0
+-        // store result Z in dst
+-        psq_st rz,  8(dst), 1, 0
+-    }
+-    // clang-format on
+-}
++{ dst->x = vec1->x*scale+vec2->x; dst->y = vec1->y*scale+vec2->y; dst->z = vec1->z*scale+vec2->z; }
+ 
+ void JMAVECLerp(register const Vec *vec1, register const Vec *vec2, register Vec *dst, register f32 t)
+-{
+-    register f32 v1xy, v2xy, v1z, v2z;
+-    // clang-format off
+-    __asm {
+-        // load XY components of both vectors
+-        psq_l v1xy, 0(vec1), 0, 0
+-        psq_l v2xy, 0(vec2), 0, 0
+-        // subtract xy components of vec2 with vec1
+-        ps_sub v2xy, v2xy, v1xy
+-        // multiply result with t and subtract z of vec1
+-        ps_madds0 v2xy, v2xy, t, v1xy
+-        // store result xy in dst
+-        psq_st v2xy, 0(dst), 0, 0
+-        
+-        // load Z components of both vectors
+-        lfs v1z, 8(vec1)
+-        lfs v2z, 8(vec2)
+-        // subtract z component of vec2 with vec1
+-        fsubs v2z, v2z, v1z
+-        // multiply result with t and subtract z of vec1
+-        fmadds v2z, v2z, t, v1z
+-        // store result z in dst
+-        stfs v2z, 8(dst)
+-    }
+-    // clang-format on
+-
+-    /*dst->x = (vec2->x - vec1->x) * t + vec1->x;
+-    dst->y = (vec2->y - vec1->y) * t + vec1->y;
+-    dst->z = (vec2->z - vec1->z) * t + vec1->z;*/
+-}
++{ dst->x = (vec2->x-vec1->x)*t+vec1->x; dst->y = (vec2->y-vec1->y)*t+vec1->y; dst->z = (vec2->z-vec1->z)*t+vec1->z; }
+ 
+ #if NO_PS // used in TP Debug
+@@ -141,53 +61,7 @@ void JMAMTXApplyScale(const Mtx src, Mtx dst, f32 xScale, f32 yScale, f32 zScale
+ void JMAMTXApplyScale(register const Mtx src, register Mtx dst, 
+ register f32 xScale, register f32 yScale, register f32 zScale)
+-{    
+-    register f32 scale, x, y, z;
+-    register f32 normal = 1.0f;
+-    // clang-format off
+-    __asm {
+-        // scale first 2 components
+-        psq_l x, 0(src), 0, 0
+-        psq_l y, 0x10(src), 0, 0
+-        psq_l z, 0x20(src), 0, 0
+-        ps_merge00 scale, xScale, yScale        
+-        ps_mul x, x, scale
+-        ps_mul y, y, scale
+-        ps_mul z, z, scale        
+-        psq_st x, 0(dst), 0, 0        
+-        psq_st y, 0x10(dst), 0, 0
+-        psq_st z, 0x20(dst), 0, 0
+-
+-        // scale last 2 components
+-        psq_l x, 0x8(src), 0, 0
+-        psq_l y, 0x18(src), 0, 0       
+-        psq_l z, 0x28(src), 0, 0
+-        ps_merge00 scale, zScale, normal
+-        ps_mul x, x, scale
+-        ps_mul y, y, scale        
+-        ps_mul z, z, scale
+-        psq_st x, 0x8(dst), 0, 0
+-        psq_st y, 0x18(dst), 0, 0
+-        psq_st z, 0x28(dst), 0, 0
+-    }
+-    // clang-format on
+-
+-    /*
+-    dst[0][0] = src[0][0] * xScale;
+-    dst[0][1] = src[0][1] * yScale;
+-    dst[0][2] = src[0][2] * zScale;
+-
+-    dst[1][0] = src[1][0] * xScale;
+-    dst[1][1] = src[1][1] * yScale;
+-    dst[1][2] = src[1][2] * zScale;
+-
+-    dst[2][0] = src[2][0] * zScale;
+-    dst[2][1] = src[2][1] * zScale;
+-    dst[2][2] = src[2][2] * zScale;
+-
+-    dst[3][0] = src[3][0] * normal;
+-    dst[3][1] = src[3][1] * normal;
+-    dst[3][2] = src[3][2] * normal;
+-    */
+-}
++{ for(int i=0;i<3;i++){
++            dst[i][0]=src[i][0]*xScale;dst[i][1]=src[i][1]*yScale;
++            dst[i][2]=src[i][2]*zScale;dst[i][3]=src[i][3];} }
+ 
+ #endif
+\ No newline at end of file
+diff --git before/libs/JSystem/JParticle/JPABaseShape.cpp after/libs/JSystem/JParticle/JPABaseShape.cpp
+index e0c2cf1..a71862a 100644
+--- before/libs/JSystem/JParticle/JPABaseShape.cpp
++++ after/libs/JSystem/JParticle/JPABaseShape.cpp
+@@ -21,4 +21,5 @@ static void basePlaneTypeXZ(Mtx, f32, f32);
+ static void basePlaneTypeX(Mtx, f32, f32);
+ 
++void ddParticleQuad(const u8*, unsigned);
+ static u8 jpa_dl[32] ALIGN(32) = {
+     0x80,
+@@ -630,5 +631,5 @@ void JPADrawBillboard(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXLoadPosMtxImm(mtx, 0);
+     p_prj[work->mProjectionType](work, mtx);
+-    GXCallDisplayList(jpa_dl, sizeof(jpa_dl));
++    ddParticleQuad(jpa_dl, sizeof(jpa_dl));
+     
+ }
+@@ -658,5 +659,5 @@ void JPADrawRotBillboard(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXLoadPosMtxImm(mtx, 0);
+     p_prj[work->mProjectionType](work, mtx);
+-    GXCallDisplayList(jpa_dl, sizeof(jpa_dl));
++    ddParticleQuad(jpa_dl, sizeof(jpa_dl));
+     
+ }
+@@ -683,5 +684,5 @@ void JPADrawYBillboard(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXLoadPosMtxImm(mtx, 0);
+     p_prj[work->mProjectionType](work, mtx);
+-    GXCallDisplayList(jpa_dl, sizeof(jpa_dl));
++    ddParticleQuad(jpa_dl, sizeof(jpa_dl));
+     
+ }
+@@ -719,5 +720,5 @@ void JPADrawRotYBillboard(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXLoadPosMtxImm(mtx, 0);
+     p_prj[work->mProjectionType](work, mtx);
+-    GXCallDisplayList(jpa_dl, sizeof(jpa_dl));
++    ddParticleQuad(jpa_dl, sizeof(jpa_dl));
+     
+ }
+@@ -904,5 +905,5 @@ void JPADrawDirection(JPAEmitterWorkData *emitterData, JPABaseParticle *particle
+     GXLoadPosMtxImm(transformationMatrix, 0);
+     p_prj[emitterData->mProjectionType](emitterData, transformationMatrix);
+-    GXCallDisplayList(p_dl[emitterData->mDLType], sizeof(jpa_dl));
++    ddParticleQuad(p_dl[emitterData->mDLType], sizeof(jpa_dl));
+ }
+ 
+@@ -950,5 +951,5 @@ void JPADrawRotDirection(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXLoadPosMtxImm(transformationMtx, 0);
+     p_prj[work->mProjectionType](work, transformationMtx);
+-    GXCallDisplayList(p_dl[work->mDLType], sizeof(jpa_dl));
++    ddParticleQuad(p_dl[work->mDLType], sizeof(jpa_dl));
+             
+ 
+@@ -985,5 +986,5 @@ void JPADrawDBillboard(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXLoadPosMtxImm(transformMtx, 0);
+     p_prj[work->mProjectionType](work, transformMtx);
+-    GXCallDisplayList(jpa_dl, sizeof(jpa_dl));
++    ddParticleQuad(jpa_dl, sizeof(jpa_dl));
+ }
+ 
+@@ -1006,5 +1007,5 @@ void JPADrawRotation(JPAEmitterWorkData *work, JPABaseParticle *ptcl)
+     GXLoadPosMtxImm(mtx, 0);
+     p_prj[work->mProjectionType](work, mtx);
+-    GXCallDisplayList(p_dl[work->mDLType], sizeof(jpa_dl));
++    ddParticleQuad(p_dl[work->mDLType], sizeof(jpa_dl));
+ }
+ 
+@@ -1021,6 +1022,6 @@ void JPADrawPoint(JPAEmitterWorkData *work, JPABaseParticle *ptcl)
+     GXEnd();
+ 
+-    GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
+-    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
++    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
++    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+ }
+ 
+@@ -1050,6 +1051,6 @@ void JPADrawLine(JPAEmitterWorkData *work, JPABaseParticle *particle)
+     GXEnd();
+ 
+-    GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
+-    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
++    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
++    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+ }
+ 
+@@ -1155,6 +1156,6 @@ void JPADrawStripe(JPAEmitterWorkData *work)
+     }
+     GXEnd();
+-    GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
+-    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
++    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
++    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+ }
+ 
+@@ -1320,6 +1321,6 @@ void JPADrawStripeX(JPAEmitterWorkData *work)
+     }
+     GXEnd();
+-    GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
+-    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
++    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
++    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+ }
+ 
+@@ -1363,5 +1364,5 @@ void makeColorTable(GXColor **colorTable, const JPAClrAnmKeyData *data, u8 a2, s
+     for (s16 i = 0; i < size + 1; i++)
+     {
+-        if (i == data[j].index)
++        if (j < a2 && i == data[j].index)
+         {
+             ((GXColor *)p_clr_tbl)[i] = data[j].color;
+diff --git before/libs/JSystem/JParticle/JPAEmitterManager.cpp after/libs/JSystem/JParticle/JPAEmitterManager.cpp
+index 203b072..191fd30 100644
+--- before/libs/JSystem/JParticle/JPAEmitterManager.cpp
++++ after/libs/JSystem/JParticle/JPAEmitterManager.cpp
+@@ -1,2 +1,3 @@
++struct JPAEmitterManager; struct JPABaseEmitter; extern "C" void ddThunderRetire(const JPAEmitterManager*,const JPABaseEmitter*);
+ #include "JSystem/JKernel/JKRHeap.h"
+ #include "JSystem/JParticle/JPAEmitter.h"
+@@ -99,10 +100,8 @@ void JPAEmitterManager::calc() {
+ }
+ 
+-void JPAEmitterManager::draw(const JPADrawInfo *info, u8 group_id) {
+-#line 192
+-    JUT_ASSERT(group_id < gidMax);
+-    PSMTXCopy(info->mCamMtx, pWd->mPosCamMtx);
+-    PSMTXCopy(info->mPrjMtx, pWd->mPrjMtx);
+-    calcYBBCam();
++void ddBeginJPA237(JPAEmitterManager *mgr,const JPADrawInfo *info){
++    PSMTXCopy(info->mCamMtx, mgr->pWd->mPosCamMtx);
++    PSMTXCopy(info->mPrjMtx, mgr->pWd->mPrjMtx);
++    mgr->calcYBBCam();
+     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+@@ -111,17 +110,22 @@ void JPAEmitterManager::draw(const JPADrawInfo *info, u8 group_id) {
+     GXEnableTexOffsets(GX_TEXCOORD2, GX_TRUE, GX_TRUE);
+     GXSetCullMode(GX_CULL_NONE);
+-    GXSetCoPlanar(GX_FALSE);
++    
+     GXClearVtxDesc();
+-    GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
+-    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
++    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
++    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S8, 0);
+-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_POS_XYZ, GX_S8, 0);
++    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S8, 0);
+     GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+-    GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_TEX0, GX_POS_XYZ, GX_F32, 0);
++    GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+     GXSetCurrentMtx(0);
+     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+     GXSetChanCtrl(GX_COLOR1A1, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+     GXSetNumChans(0);
++}
+ 
++void JPAEmitterManager::draw(const JPADrawInfo *info, u8 group_id) {
++#line 192
++    JUT_ASSERT(group_id < gidMax);
++    ddBeginJPA237(this,info);
+     JSULink<JPABaseEmitter> *link = pEmtrUseList[group_id].getFirst();
+     for (; link != pEmtrUseList[group_id].getEnd(); link = link->getNext()) {
+@@ -166,4 +170,5 @@ void JPAEmitterManager::forceDeleteGroupEmitter(u8 group_id) {
+ 
+ void JPAEmitterManager::forceDeleteEmitter(JPABaseEmitter *emit) {
++    ddThunderRetire(this,emit);
+     emit->deleteAllParticle();
+     emit->setFlag(JPAEMIT_ForceDelete | JPAEMIT_Unk10);
+diff --git before/libs/JSystem/JParticle/JPAParticle.cpp after/libs/JSystem/JParticle/JPAParticle.cpp
+index 2307552..9118f71 100644
+--- before/libs/JSystem/JParticle/JPAParticle.cpp
++++ after/libs/JSystem/JParticle/JPAParticle.cpp
+@@ -1,2 +1,3 @@
++extern "C" {extern unsigned ddBudget253,ddHits253[4];}
+ #include "Dolphin/mtx.h"
+ #include "JSystem/JParticle/JPABlock.h"
+@@ -193,4 +194,68 @@ void JPABaseParticle::init_c(JPAEmitterWorkData *workData, JPABaseParticle* part
+ }
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++
++// J163. Velocity and translation remain separate: both callbacks and
++// child creation can inspect or change the intermediate particle state.
++static_assert(__builtin_offsetof(JPABaseParticle,mPosition)==0 &&
++              __builtin_offsetof(JPABaseParticle,mLocalPosition)==12 &&
++              __builtin_offsetof(JPABaseParticle,mOffsetPosition)==24 &&
++              __builtin_offsetof(JPABaseParticle,mVelocity)==36 &&
++              __builtin_offsetof(JPABaseParticle,mVelType1)==48 &&
++              __builtin_offsetof(JPABaseParticle,mVelType0)==60 &&
++              __builtin_offsetof(JPABaseParticle,mVelType2)==72 &&
++              __builtin_offsetof(JPABaseParticle,mMoment)==112 &&
++              __builtin_offsetof(JPABaseParticle,mDrag)==116, "particle vector packing");
++static inline __attribute__((always_inline))
++void ddVelocity163(JPABaseParticle *p, JPAEmitterWorkData *w) {
++    p->mVelType2.zero();
++    if (!p->checkStatus(0x40) && w->mResource->fldNum)
++        w->mResource->calcField(w,p);
++    // S3..5 = type1, S6..8 = type0, S9..11 = type2 after field dispatch.
++    // Scalar operand order follows the J161 ARM objects, including signed zero.
++    asm volatile(
++        "vldr s12,[%[p],#112]\n"
++        "vldr s13,[%[p],#116]\n"
++        "vldmia %[src],{s3-s11}\n"
++        "vmul.f32 s12,s12,s13\n"
++        "vldr s14,[%[air]]\n"
++        "vadd.f32 s9,s9,s6\n"
++        "vadd.f32 s10,s10,s7\n"
++        "vadd.f32 s11,s11,s8\n"
++        "vmul.f32 s3,s14,s3\n"
++        "vmul.f32 s4,s14,s4\n"
++        "vmul.f32 s5,s14,s5\n"
++        "vstmia %[field],{s9-s11}\n"
++        "vadd.f32 s0,s3,s9\n"
++        "vadd.f32 s1,s4,s10\n"
++        "vadd.f32 s2,s5,s11\n"
++        "vmul.f32 s0,s0,s12\n"
++        "vmul.f32 s1,s1,s12\n"
++        "vmul.f32 s2,s2,s12\n"
++        "vstmia %[dst],{s0-s5}\n"
++        ::[p]"r"(p),[src]"r"(&p->mVelType1),[air]"r"(&w->mEmitter->mAirResist),
++          [field]"r"(&p->mVelType2),[dst]"r"(&p->mVelocity)
++        :"s0","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","memory");
++}
++static inline __attribute__((always_inline))
++void ddPosition163(JPABaseParticle *p,JPAEmitterWorkData *w) {
++    // Offset into s0..2, updated local into s3..5, store all six together.
++    asm volatile(
++        "vldmia %[src],{s3-s11}\n"
++        "vldmia %[scale],{s12-s14}\n"
++        "vadd.f32 s3,s3,s9\n"
++        "vadd.f32 s4,s4,s10\n"
++        "vadd.f32 s5,s5,s11\n"
++        "vmov.f32 s0,s6\n"
++        "vmov.f32 s1,s7\n"
++        "vmov.f32 s2,s8\n"
++        "vmla.f32 s0,s3,s12\n"
++        "vmla.f32 s1,s4,s13\n"
++        "vmla.f32 s2,s5,s14\n"
++        "vstmia %[p],{s0-s5}\n"
++        ::[p]"r"(p),[src]"r"(&p->mLocalPosition),[scale]"r"(&w->mPublicScale)
++        :"s0","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","memory");
++}
++#endif
+ bool JPABaseParticle::calc_p(JPAEmitterWorkData *workData)
+ {
+@@ -202,7 +267,14 @@ bool JPABaseParticle::calc_p(JPAEmitterWorkData *workData)
+ 
+     if (checkStatus(0x20)) {
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++        asm volatile("vldmia %0,{s0-s2}\n vstmia %1,{s0-s2}"::"r"(&workData->mGlobalPos),"r"(&mOffsetPosition):"s0","s1","s2","memory");
++#else
+         mOffsetPosition.set(workData->mGlobalPos);
++#endif
+     }
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++    ddVelocity163(this,workData);
++#else
+     mVelType2.zero();
+ 
+@@ -216,4 +288,5 @@ bool JPABaseParticle::calc_p(JPAEmitterWorkData *workData)
+     f32 factor = mMoment * mDrag;
+     mVelocity.set(factor * (mVelType1.x + mVelType2.x), factor * (mVelType1.y + mVelType2.y), factor * (mVelType1.z + mVelType2.z));
++#endif
+ 
+     if (workData->mEmitter->mParticleCallback) {
+@@ -225,7 +298,45 @@ bool JPABaseParticle::calc_p(JPAEmitterWorkData *workData)
+     }
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++    {
++        auto *r=workData->mResource;
++        // Only appearance functions (scale, alpha, colour and tile) use
++        // this list. The next displayed tick evaluates them from absolute
++        // age. Never defer birth, linked children, or application callbacks.
++        extern bool ddIntermediateStep;
++        if(r->mCalcParticleFuncList && ddIntermediateStep && ddBudget253>=2 &&
++           mAge>0 && !r->getCsp() && !workData->mEmitter->mEmitterCallback &&
++           !workData->mEmitter->mParticleCallback){
++            ++ddHits253[2];
++        }else if (r->mCalcParticleFuncList) {
++            // B173 parent. Strip the shared final four from the reverse
++            // callback loop. Reload the array after every callback.
++            int i=r->mCalcParticleFuncListNum;
++            if (__builtin_expect(i>=4,1)) {
++                for(int j=i-1;j>=4;--j)r->mCalcParticleFuncList[j](workData,this);
++                r->mCalcParticleFuncList[3](workData,this);
++                r->mCalcParticleFuncList[2](workData,this);
++                r->mCalcParticleFuncList[1](workData,this);
++                r->mCalcParticleFuncList[0](workData,this);
++            }else{
++                if(i==3)r->mCalcParticleFuncList[2](workData,this);
++                if(i>=2)r->mCalcParticleFuncList[1](workData,this);
++                if(i)r->mCalcParticleFuncList[0](workData,this);
++            }
++        }
++    }
++#else
+     workData->mResource->calc_p(workData, this);
+-
++#endif
++
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++    static_assert(__builtin_offsetof(JPABaseParticle,mRotateAngle)==136 &&
++                  __builtin_offsetof(JPABaseParticle,mRotateSpeed)==138);
++    unsigned pair173;
++    __builtin_memcpy(&pair173,reinterpret_cast<const unsigned char*>(this)+136,4);
++    mRotateAngle=(u16)(pair173+(pair173>>16));
++#else
+     mRotateAngle += mRotateSpeed;
++#endif
+ 
+     int rate;
+@@ -238,8 +349,24 @@ bool JPABaseParticle::calc_p(JPAEmitterWorkData *workData)
+     }
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++    asm volatile(
++        "vldmia %[src],{s3-s11}\n"
++        "vldmia %[scale],{s12-s14}\n"
++        "vadd.f32 s3,s3,s9\n"
++        "vadd.f32 s4,s4,s10\n"
++        "vadd.f32 s5,s5,s11\n"
++        "vmla.f32 s6,s3,s12\n"
++        "vmla.f32 s7,s4,s13\n"
++        "vmla.f32 s8,s5,s14\n"
++        "vstmia %[src],{s3-s5}\n"
++        "vstmia %[p],{s6-s8}\n"
++        ::[p]"r"(this),[src]"r"(&mLocalPosition),[scale]"r"(&workData->mPublicScale)
++        :"s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","memory");
++#else
+     mLocalPosition.add(mVelocity);
+     mPosition.set(mOffsetPosition.x + (mLocalPosition.x * workData->mPublicScale.x),
+                   mOffsetPosition.y + (mLocalPosition.y * workData->mPublicScale.y),
+                   mOffsetPosition.z + (mLocalPosition.z * workData->mPublicScale.z));
++#endif
+     return false;
+ }
+@@ -260,4 +387,7 @@ bool JPABaseParticle::calc_c(JPAEmitterWorkData *workData)
+         mVelType1.y -= workData->mResource->getCsp()->getGravity();
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++        ddVelocity163(this,workData);
++#else
+         mVelType2.zero();
+ 
+@@ -271,4 +401,5 @@ bool JPABaseParticle::calc_c(JPAEmitterWorkData *workData)
+         f32 factor = mMoment * mDrag;
+         mVelocity.set(factor * (mVelType1.x + mVelType2.x), factor * (mVelType1.y + mVelType2.y), factor * (mVelType1.z + mVelType2.z));
++#endif
+     }
+ 
+@@ -281,12 +412,26 @@ bool JPABaseParticle::calc_c(JPAEmitterWorkData *workData)
+     }
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++    {
++        auto *r=workData->mResource;
++        if (r->mCalcParticleChildFuncList) {
++            for (int i=r->mCalcParticleChildFuncListNum-1; i>=0; --i)
++                r->mCalcParticleChildFuncList[i](workData,this);
++        }
++    }
++#else
+     workData->mResource->calc_c(workData, this);
++#endif
+ 
+     mRotateAngle += mRotateSpeed;
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__)
++    ddPosition163(this,workData);
++#else
+     mLocalPosition.add(mVelocity);
+     mPosition.set(mOffsetPosition.x + (mLocalPosition.x * workData->mPublicScale.x),
+                   mOffsetPosition.y + (mLocalPosition.y * workData->mPublicScale.y),
+                   mOffsetPosition.z + (mLocalPosition.z * workData->mPublicScale.z));
++#endif
+     return false;
+ }
+diff --git before/libs/JSystem/JParticle/JPAResource.cpp after/libs/JSystem/JParticle/JPAResource.cpp
+index fc90edf..e782914 100644
+--- before/libs/JSystem/JParticle/JPAResource.cpp
++++ after/libs/JSystem/JParticle/JPAResource.cpp
+@@ -1,2 +1,3 @@
++extern "C" { extern unsigned ddParticleActive; void ddFlushParticles(); }
+ #include "JSystem/JParticle/JPAResource.h"
+ #include "JSystem/JParticle/JPAEmitter.h"
+@@ -60,4 +61,61 @@ JPAResource::JPAResource()
+  // pBsp->isGlblTexAnm(); is typed u32, which i guess is a fakematch
+  // it's more likely some member or another temp is u32 instead of int
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++namespace { static void ddPrime166(JPAResource*); }
++#endif
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++// B180. Compile an exact reverse parent-particle list at resource init.
++// None of these built-ins calls a user callback or mutates the dispatch list.
++// Each particle still reads the current scale, color tables and alpha keys.
++namespace {
++template<unsigned Mode> static void chain180(JPAEmitterWorkData* w, JPABaseParticle* p) {
++    JPAExtraShape *esp=w->mResource->pEsp;
++    const f32 t=p->mTime;
++    w->mScaleAnm=t;
++    f32 x=p->mScaleOut;
++    if (t < esp->getScaleInTiming())
++        x = x * (esp->getScaleIncRateX() * t + esp->getScaleInValueX());
++    else if (t > esp->getScaleOutTiming())
++        x = x * (esp->getScaleDecRateX() * (t - esp->getScaleOutTiming()) + 1.f);
++    p->mParticleScaleX=x;
++    p->mParticleScaleY=x;
++    if constexpr (Mode>=2) {
++        auto *shape=w->mResource->getBsp();
++        const int idx=shape->getClrLoopOfst(p->mAnmRandom)+(Mode==3?p->mAge:0);
++        const int len=shape->getClrAnmMaxFrm()+1;
++        w->mClrKeyFrame=(idx>=0 && idx<len)?idx:idx%len;
++        shape->getEnvClr(w->mClrKeyFrame,&p->mEnvClr);
++        shape->getPrmClr(w->mClrKeyFrame,&p->mPrmClr);
++    }
++    if constexpr (Mode!=0) {
++        f32 alpha;
++        if (t < esp->getAlphaInTiming())
++            alpha=255.f*(esp->getAlphaInValue()+esp->getAlphaIncRate()*t);
++        else if (t > esp->getAlphaOutTiming())
++            alpha=255.f*((t-esp->getAlphaOutTiming())*esp->getAlphaDecRate()+esp->getAlphaBaseValue());
++        else alpha=255.f*esp->getAlphaBaseValue();
++        OSf32tou8(&alpha,&p->mPrmColorAlphaAnm);
++    }
++}
++static __attribute__((noinline,noclone)) void collapse180(JPAResource *r) {
++    const unsigned n=r->mCalcParticleFuncListNum;
++    auto f=r->mCalcParticleFuncList;
++    if((n!=4 && n!=3 && n!=7)||!f||r->mUsrIdx==0xd760||r->mUsrIdx==0xedb5)return;
++    if(f[n-1]!=JPACalcScaleAnmNormal||f[n-2]!=JPACalcScaleX||f[n-3]!=JPACalcScaleCopy)return;
++    if(n==3)f[0]=chain180<0>;
++    else {
++        if(f[0]!=JPACalcAlphaAnm)return;
++        if(n==4)f[0]=chain180<1>;
++        else {
++            if(f[1]!=JPACalcPrm||f[2]!=JPACalcEnv)return;
++            if(f[3]==JPACalcClrIdxRandom)f[0]=chain180<2>;
++            else if(f[3]==JPACalcClrIdxRepeat)f[0]=chain180<3>;
++            else return;
++        }
++    }
++    r->mCalcParticleFuncListNum=1;
++}
++}
++#endif
+ void JPAResource::init(JKRHeap *heap)
+ {
+@@ -680,6 +738,217 @@ void JPAResource::init(JKRHeap *heap)
+         mDrawParticleChildFuncList[func_no] = &JPARegistPrmAlphaEnv;
+     }
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++    if(mUsrIdx==0xd760)ddPrime166(this);
++    collapse180(this);
++#endif
+ }
+ 
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++// Exact steady camera snow integrator. Emitter creation/roof callback, keys,
++// traversal, expiration order, pool and RNG stay in their ordinary tick order.
++// Admission is once per actual emitter tick, not once per particle.
++namespace {
++extern "C" void ddSnowGravityFunc(void*,void*,void*,void*) asm("_ZN15JPAFieldGravity4calcEP18JPAEmitterWorkDataP13JPAFieldBlockP15JPABaseParticle");
++extern "C" void ddSnowRandomFunc(void*,void*,void*,void*) asm("_ZN14JPAFieldRandom4calcEP18JPAEmitterWorkDataP13JPAFieldBlockP15JPABaseParticle");
++static inline bool ddSnowConcrete(JPAFieldBase*p,const void*target){
++ if(!p)return false;const void*const*vt;__builtin_memcpy(&vt,p,sizeof(vt));return vt && vt[3]==target;
++}
++// Scratch contains only arithmetic results from the current live shape. No copied asset, samples, or emitter/particle pointers.
++struct DDRow166 {float t,mul,ccprobe;unsigned char flat,alpha,ok,pad;};
++struct DDTime166{unsigned src[11],mode,valid;DDRow166 rows[170];};static DDTime166 ddTime166;static unsigned ddHeld166;
++static inline unsigned ddFp166(){unsigned x;__asm__ volatile("vmrs %0,fpscr":"=r"(x)::"memory");return x;}
++static inline void ddPut166(unsigned f){__asm__ volatile("vmsr fpscr,%0"::"r"(f):"memory");}
++static bool ddLock166(){unsigned old=0;return __atomic_compare_exchange_n(&ddHeld166,&old,1u,false,__ATOMIC_ACQ_REL,__ATOMIC_RELAXED);}
++static void ddUnlock166(){__atomic_store_n(&ddHeld166,0u,__ATOMIC_RELEASE);}
++static bool ddPrepare166(JPAResource*r,unsigned fp,bool allowBuild){
++ auto*e=r->pEsp;const float src[]={e->getScaleInTiming(),e->getScaleOutTiming(),e->getScaleInValueX(),e->getScaleIncRateX(),e->getScaleDecRateX(),
++ e->getAlphaInTiming(),e->getAlphaOutTiming(),e->getAlphaInValue(),e->getAlphaBaseValue(),e->getAlphaIncRate(),e->getAlphaDecRate()};
++ const unsigned mode=fp&0x03000000u;
++ if(ddTime166.valid&&ddTime166.mode==mode&&!__builtin_memcmp(src,ddTime166.src,sizeof(src)))return true;
++ if(!allowBuild)return false;
++ JPAEmitterWorkData w;w.mResource=r;JPABaseParticle p;
++ for(unsigned i=0;i<170;i++){ddPut166(mode);auto &q=ddTime166.rows[i];q.flat=0;float age=float(i),life=170.f,t;
++ __asm__ volatile("vdiv.f32 %0,%1,%2":"=t"(t):"t"(age),"t"(life));p.mTime=q.t=t;
++ if(t<e->getScaleInTiming())q.mul=e->getScaleIncRateX()*t+e->getScaleInValueX();
++ else if(t>e->getScaleOutTiming())q.mul=e->getScaleDecRateX()*(t-e->getScaleOutTiming())+1.f;
++ else{q.flat=1;q.mul=1.f;}
++ JPACalcAlphaAnm(&w,&p);unsigned f=ddFp166(),cc=f>>28;q.alpha=p.mPrmColorAlphaAnm;q.ok=!(f&0x8Fu)&&(cc==8||cc==6||cc==2);q.ccprobe=cc==8?-1.f:cc==6?0.f:1.f;
++ }
++ __builtin_memcpy(ddTime166.src,src,sizeof(src));ddTime166.mode=mode;ddTime166.valid=1;ddPut166(fp);return true;
++}
++static void ddPrime166(JPAResource*r){unsigned fp=ddFp166();if(r&&r->pEsp&&r->pEsp->mData&&!(fp&0x04f79f00u)&&ddLock166()){ddPrepare166(r,fp,true);ddUnlock166();}}
++
++struct DDSnowFields {JPAFieldBlock*gravity,*random;JPAExtraShape*esp;};
++static inline bool ddSnowShape(JPAResource*r,JPABaseEmitter*e,DDSnowFields&f){
++ if(r->mUsrIdx!=0xd760 || e->mGroupID!=2 || e->mResource!=r || e->mParticleCallback || r->pCsp || !r->pEsp ||
++   !r->ppFld || r->fldNum!=2 || r->mCalcParticleFuncListNum!=4||!r->mCalcParticleFuncList)return false;
++ auto**fn=r->mCalcParticleFuncList;
++ if(fn[0]!=&JPACalcAlphaAnm||fn[1]!=&JPACalcScaleCopy||fn[2]!=&JPACalcScaleX||fn[3]!=&JPACalcScaleAnmNormal)return false;
++ f.gravity=r->ppFld[0];f.random=r->ppFld[1];f.esp=r->pEsp;
++ return f.gravity && f.random && f.gravity->mData && f.random->mData &&
++ f.gravity->mData->_08==0x20200u&&f.random->mData->_08==0x105u&&f.random->getCycle()==10 &&
++ ddSnowConcrete(f.gravity->pFld,(const void*)&ddSnowGravityFunc)&&ddSnowConcrete(f.random->pFld,(const void*)&ddSnowRandomFunc);
++}
++template<bool eligible> static inline __attribute__((always_inline)) bool ddSnowParticle(JPAEmitterWorkData*w,JPABaseEmitter*e,const DDSnowFields&f,JPABaseParticle*p,const DDTime166*clock){
++ if(++p->mAge >= (s16)p->mLifeTime)return true;
++ const auto*row=(eligible&&p->mLifeTime==170&&unsigned(p->mAge)<170u&&clock->rows[p->mAge].ok)?&clock->rows[p->mAge]:nullptr;
++ p->mTime=row?row->t:f32(p->mAge)/f32(p->mLifeTime);
++ if(p->checkStatus(0x20))p->mOffsetPosition.set(w->mGlobalPos);
++ p->mVelType2.zero();
++ if(!p->checkStatus(0x40)){
++  // Reverse real field-list order. Only actual 0/10/20... events consume any RNG;
++  // use original random virtual method, including its axis ordering & shared field scratch.
++  if(p->mAge%10==0)f.random->pFld->calc(w,f.random,p);
++  p->mVelType2.add(f.gravity->pFld->_04);
++ }
++ p->mVelType2.add(p->mVelType0);
++ p->mVelType1.scale(e->mAirResist);
++ float factor=p->mMoment*p->mDrag;
++ p->mVelocity.set(factor*(p->mVelType1.x+p->mVelType2.x),factor*(p->mVelType1.y+p->mVelType2.y),factor*(p->mVelType1.z+p->mVelType2.z));
++ if(p->checkStatus(2))return true;
++ w->mScaleAnm=p->mTime;
++ if(row){
++   p->mParticleScaleX=row->flat?p->mScaleOut:p->mScaleOut*row->mul; p->mParticleScaleY=p->mParticleScaleX;p->mPrmColorAlphaAnm=row->alpha;
++   // Original final VFP compare from alpha saturation. Reproduce immediately;
++   // later callbacks/expiry/special particle paths must never inherit another condition.
++   __asm__ volatile("vcmp.f32 %0,#0.0"::"t"(row->ccprobe):"cc","memory");
++ }else{
++ auto*esp=f.esp;
++ if(w->mScaleAnm<esp->getScaleInTiming())p->mParticleScaleX=p->mScaleOut*(esp->getScaleIncRateX()*w->mScaleAnm+esp->getScaleInValueX());
++ else if(w->mScaleAnm>esp->getScaleOutTiming())p->mParticleScaleX=p->mScaleOut*(esp->getScaleDecRateX()*(w->mScaleAnm-esp->getScaleOutTiming())+1.f);
++ else p->mParticleScaleX=p->mScaleOut;
++ p->mParticleScaleY=p->mParticleScaleX;
++ JPACalcAlphaAnm(w,p);
++ }
++ p->mRotateAngle+=p->mRotateSpeed;p->mLocalPosition.add(p->mVelocity);
++ p->mPosition.set(p->mOffsetPosition.x+p->mLocalPosition.x*w->mPublicScale.x,p->mOffsetPosition.y+p->mLocalPosition.y*w->mPublicScale.y,p->mOffsetPosition.z+p->mLocalPosition.z*w->mPublicScale.z);return false;
++}
++static __attribute__((noinline)) bool ddSnowBatch(JPAEmitterWorkData*w,JPABaseEmitter*e,JPAResource*r){
++ DDSnowFields f;if(!ddSnowShape(r,e,f))return false;
++ unsigned fp=ddFp166();DDTime166*clock=nullptr;
++ if(e->mAlivePtclBase.getNum()>=32&&(fp&0x04f79f10u)==16u&&ddLock166()){if(ddPrepare166(r,fp,false))clock=&ddTime166;else ddUnlock166();}
++
++ if(!clock){ for(auto*n=e->mAlivePtclBase.getFirst();n!=e->mAlivePtclBase.getEnd();){
++  auto*next=n->getNext();
++  if(ddSnowParticle<false>(w,e,f,n->getObject(),nullptr))e->mPtclPool->push_front(e->mAlivePtclBase.erase(n));
++  n=next;
++ }return true;}
++ for(auto*n=e->mAlivePtclBase.getFirst();n!=e->mAlivePtclBase.getEnd();){
++  auto*next=n->getNext();
++  if(ddSnowParticle<true>(w,e,f,n->getObject(),clock))e->mPtclPool->push_front(e->mAlivePtclBase.erase(n));
++  n=next;
++ }if(clock)ddUnlock166();return true;
++}
++}
++
++#endif
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++// Static cold air jets are not snow: their prepared gravity ADDS to the
++// persistent type-0 velocity with lifetime fade. Flicker keeps the real
++// per-particle random phase and original sine table.
++namespace {
++extern "C" void ddJetGravityImpl(void*,void*,void*,void*) asm("_ZN15JPAFieldGravity4calcEP18JPAEmitterWorkDataP13JPAFieldBlockP15JPABaseParticle");
++struct DDJetShape {JPAFieldBlock*gravity;JPAExtraShape*esp;};
++static inline bool ddJetLayout(JPAResource*r,JPABaseEmitter*e,DDJetShape&j){
++ if(r->mUsrIdx!=0xedb5||e->mGroupID!=0||e->mResource!=r||e->mEmitterCallback||e->mParticleCallback||
++    r->pCsp||!r->pEsp||!r->pEsp->mData||r->fldNum!=1||!r->ppFld||!r->mCalcParticleFuncList||r->mCalcParticleFuncListNum!=4)return false;
++ auto**p=r->mCalcParticleFuncList;
++ if(p[0]!=&JPACalcAlphaFlickAnm||p[1]!=&JPACalcScaleCopy||p[2]!=&JPACalcScaleX||p[3]!=&JPACalcScaleAnmNormal)return false;
++ j.gravity=r->ppFld[0];j.esp=r->pEsp;
++ if(!j.gravity||!j.gravity->mData||j.gravity->mData->_08!=0x00580000u||!j.gravity->pFld)return false;
++ const void*const*vt;__builtin_memcpy(&vt,j.gravity->pFld,sizeof(vt));return vt&&vt[3]==(const void*)&ddJetGravityImpl;
++}
++static inline __attribute__((always_inline)) bool ddJetParticle(JPAEmitterWorkData*w,JPABaseEmitter*e,const DDJetShape&j,JPABaseParticle*p){
++ if(++p->mAge>=(s16)p->mLifeTime)return true;
++ p->mTime=f32(p->mAge)/f32(p->mLifeTime);
++ if(p->checkStatus(0x20))p->mOffsetPosition.set(w->mGlobalPos);
++ p->mVelType2.zero();
++ if(!p->checkStatus(0x40)){
++  auto*b=j.gravity;JGeometry::TVec3f k=b->pFld->_04;
++  if(!p->checkStatus(4)){
++   float fade=1.f;
++   if(p->mTime < b->getEnTime()||p->mTime >= b->getDisTime())fade=0.f;
++   else if(p->mTime>=b->getFadeOutTime())fade=(b->getDisTime()-p->mTime)*b->getFadeOutRate();
++   k.scale(fade);
++  }
++  p->mVelType0.add(k);
++ }
++ p->mVelType2.add(p->mVelType0);p->mVelType1.scale(e->mAirResist);float a=p->mMoment*p->mDrag;
++ p->mVelocity.set(a*(p->mVelType1.x+p->mVelType2.x),a*(p->mVelType1.y+p->mVelType2.y),a*(p->mVelType1.z+p->mVelType2.z));
++ if(p->checkStatus(2))return true;
++ w->mScaleAnm=p->mTime;auto*esp=j.esp;
++ if(w->mScaleAnm<esp->getScaleInTiming())p->mParticleScaleX=p->mScaleOut*(esp->getScaleIncRateX()*w->mScaleAnm+esp->getScaleInValueX());
++ else if(w->mScaleAnm>esp->getScaleOutTiming())p->mParticleScaleX=p->mScaleOut*(esp->getScaleDecRateX()*(w->mScaleAnm-esp->getScaleOutTiming())+1.f);
++ else p->mParticleScaleX=p->mScaleOut;
++ p->mParticleScaleY=p->mParticleScaleX;JPACalcAlphaFlickAnm(w,p);
++ p->mRotateAngle+=p->mRotateSpeed;p->mLocalPosition.add(p->mVelocity);
++ p->mPosition.set(p->mOffsetPosition.x+p->mLocalPosition.x*w->mPublicScale.x,p->mOffsetPosition.y+p->mLocalPosition.y*w->mPublicScale.y,p->mOffsetPosition.z+p->mLocalPosition.z*w->mPublicScale.z);return false;
++}
++static __attribute__((noinline)) bool ddJetBatch(JPAEmitterWorkData*w,JPABaseEmitter*e,JPAResource*r){
++ if(e->mAlivePtclBase.getFirst()==e->mAlivePtclBase.getEnd())return true;
++ DDJetShape j;if(!ddJetLayout(r,e,j))return false;
++ for(auto*n=e->mAlivePtclBase.getFirst();n!=e->mAlivePtclBase.getEnd();){auto*next=n->getNext();
++  if(ddJetParticle(w,e,j,n->getObject()))e->mPtclPool->push_front(e->mAlivePtclBase.erase(n));n=next;
++ }return true;
++}
++}
++
++#endif
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++namespace {
++// These positive small integer pairs are rounded at compile time using the same IEEE RN division.
++// Never use a precomputed quotient when the user's FP environment could distinguish it.
++struct DDLifeQ {float v[33][32]{};constexpr DDLifeQ(){for(unsigned l=1;l<=32;l++)for(unsigned a=0;a<l;a++)v[l][a]=float(a)/float(l);}};
++static constexpr DDLifeQ ddLifeQ{};
++template<bool G> static inline __attribute__((always_inline)) bool ddStartP(JPAEmitterWorkData*w,JPABaseEmitter*e,JPAResource*r,JPABaseParticle*p,JPAFieldBase*g){
++ if(++p->mAge>=(s16)p->mLifeTime)return true;
++ unsigned a=(unsigned)p->mAge,l=(unsigned)p->mLifeTime;
++ const float t=(l<=32 && a<l)?ddLifeQ.v[l][a]:float(p->mAge)/float(p->mLifeTime);p->mTime=t;
++ if(p->checkStatus(0x20))p->mOffsetPosition.set(w->mGlobalPos);
++ p->mVelType2.zero();
++ if constexpr(G){if(!p->checkStatus(0x40))p->mVelType0.add(g->_04);}
++ // Exact order preserved from original ddVelocity163; in particular signed zeros go through the add.
++ asm volatile(
++    "vldr s12,[%[p],#112]\n vldr s13,[%[p],#116]\n vldmia %[src],{s3-s11}\n"
++    "vmul.f32 s12,s12,s13\n vldr s14,[%[air]]\n vadd.f32 s9,s9,s6\n vadd.f32 s10,s10,s7\n vadd.f32 s11,s11,s8\n"
++    "vmul.f32 s3,s14,s3\n vmul.f32 s4,s14,s4\n vmul.f32 s5,s14,s5\n vstmia %[field],{s9-s11}\n"
++    "vadd.f32 s0,s3,s9\n vadd.f32 s1,s4,s10\n vadd.f32 s2,s5,s11\n vmul.f32 s0,s0,s12\n vmul.f32 s1,s1,s12\n vmul.f32 s2,s2,s12\n vstmia %[dst],{s0-s5}"
++    ::[p]"r"(p),[src]"r"(&p->mVelType1),[air]"r"(&e->mAirResist),[field]"r"(&p->mVelType2),[dst]"r"(&p->mVelocity)
++    :"s0","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","memory");
++ if(p->checkStatus(2))return true;
++ if constexpr(!G){chain180<1>(w,p);}
++ else{
++  auto*esp=r->pEsp;auto*bsp=r->pBsp;w->mScaleAnm=t;
++  if(t<esp->getScaleInTiming()){p->mParticleScaleX=p->mScaleOut*(esp->getScaleIncRateX()*t+esp->getScaleInValueX());p->mParticleScaleY=p->mScaleOut*(esp->getScaleIncRateY()*t+esp->getScaleInValueY());}
++  else if(t>esp->getScaleOutTiming()){float d=t-esp->getScaleOutTiming();p->mParticleScaleX=p->mScaleOut*(esp->getScaleDecRateX()*d+1.f);p->mParticleScaleY=p->mScaleOut*(esp->getScaleDecRateY()*d+1.f);}
++  else{p->mParticleScaleX=p->mScaleOut;p->mParticleScaleY=p->mScaleOut;}
++  int max=bsp->getClrAnmMaxFrm()+1;
++  int k=(s32)(t*max)+bsp->getClrLoopOfst(p->mAnmRandom);
++  if((unsigned)k<(unsigned)max){}else if((unsigned)(k-max)<(unsigned)max)k-=max;else k%=max;
++  w->mClrKeyFrame=k;bsp->getEnvClr(k,&p->mEnvClr);bsp->getPrmClr(k,&p->mPrmClr);
++ }
++ p->mRotateAngle+=p->mRotateSpeed;
++ asm volatile("vldmia %[src],{s3-s11}\n vldmia %[scale],{s12-s14}\n vadd.f32 s3,s3,s9\n vadd.f32 s4,s4,s10\n vadd.f32 s5,s5,s11\n"
++   "vmla.f32 s6,s3,s12\n vmla.f32 s7,s4,s13\n vmla.f32 s8,s5,s14\n vstmia %[src],{s3-s5}\n vstmia %[p],{s6-s8}"
++   ::[p]"r"(p),[src]"r"(&p->mLocalPosition),[scale]"r"(&w->mPublicScale)
++   :"s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","memory");
++ return false;
++}
++template<bool G>static inline void ddStartLoop(JPAEmitterWorkData*w,JPABaseEmitter*e,JPAResource*r,JPAFieldBase*g){
++ for(auto*n=e->mAlivePtclBase.getFirst();n!=e->mAlivePtclBase.getEnd();){auto*next=n->getNext();if(ddStartP<G>(w,e,r,n->getObject(),g))e->mPtclPool->push_front(e->mAlivePtclBase.erase(n));n=next;}
++}
++extern "C" __attribute__((noinline)) bool ddStartBatch198(JPAEmitterWorkData*w,JPABaseEmitter*e,JPAResource*r){
++ if(e->mParticleCallback||r->pCsp||!r->pEsp||!r->pBsp||!r->mCalcParticleFuncList)return false;
++ auto*f=r->mCalcParticleFuncList;int n=r->mCalcParticleFuncListNum;
++ if((ddFp166()&0x07f79f10u)!=16u)return false;
++ if(!r->fldNum&&n==1&&f[0]==chain180<1>){ddStartLoop<false>(w,e,r,nullptr);return true;}
++ if(r->fldNum!=1||n!=6||f[0]!=JPACalcPrm||f[1]!=JPACalcEnv||f[2]!=(JPAParticleFunc)JPACalcClrIdxMerge||f[3]!=JPACalcScaleY||f[4]!=JPACalcScaleX||f[5]!=JPACalcScaleAnmNormal)return false;
++ auto*b=r->ppFld?r->ppFld[0]:nullptr;
++ if(!b||!b->mData||b->mData->_08!=0x20000u||!ddSnowConcrete(b->pFld,(const void*)&ddSnowGravityFunc)||r->pBsp->getClrAnmMaxFrm()<0)return false;
++ ddStartLoop<true>(w,e,r,b->pFld);return true;
++}
++}
++#endif
++
+ bool JPAResource::calc(JPAEmitterWorkData *data, JPABaseEmitter *emitter)
+ {
+@@ -745,4 +1014,11 @@ bool JPAResource::calc(JPAEmitterWorkData *data, JPABaseEmitter *emitter)
+         JPANode<JPABaseParticle>* node = emitter->mAlivePtclBase.getFirst();
+         JPANode<JPABaseParticle>* next;
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++        if((mUsrIdx!=0xd719 && mUsrIdx!=0xd718 && mUsrIdx!=0xcb6d && mUsrIdx!=0xcb6c) || !ddStartBatch198(data,emitter,this))
++        if(mUsrIdx!=0xd760 || !ddSnowBatch(data,emitter,this))
++#endif
++#if defined(__arm__) && defined(__ARM_ARCH_6K__) && defined(__VFP_FP__) && !defined(__thumb__) && __BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__
++        if(mUsrIdx!=0xedb5 || !ddJetBatch(data,emitter,this))
++#endif
+         while (node != emitter->mAlivePtclBase.getEnd()) {
+             next = node->getNext();
+@@ -768,6 +1044,42 @@ bool JPAResource::calc(JPAEmitterWorkData *data, JPABaseEmitter *emitter)
+ }
+ 
++// J233: keep the tag live only while emitting one JPA resource. No update,
++ // callback, random number or simulation state is skipped.
++extern "C" { unsigned ddFire233; }
++extern "C" {extern unsigned ddCastle296;extern int ddM1Pass;}
++static constexpr unsigned ddHash296(const char *p,unsigned v=0){
++    return *p?ddHash296(p+1,(31u*v+unsigned(*p))&65535u):v;
++}
++extern "C" __attribute__((noinline,noclone)) bool ddSkipEmitter296(unsigned mask,unsigned id){
++    switch(id){
++    case ddHash296("mk_bubble_a"):
++    case ddHash296("mk_bubbleLand_a"):case ddHash296("mk_bubbleLand_b"):return mask&1;
++    case ddHash296("mk_kpcFB"):return mask&2;
++    case ddHash296("mk_kpbball_a"):case ddHash296("mk_kpbball_b"):
++    case ddHash296("mk_kpbball_c"):case ddHash296("mk_kpbball_d"):
++    case ddHash296("mk_kpbballTail"):
++    case ddHash296("mk_koopaz_a"):case ddHash296("mk_koopaz_b"):return mask&4;
++    default:return false;
++    }
++}
++extern unsigned ddRaceId233 __asm__("_ZN6ResMgr10msCourseIDE");
++static JPAEmitterWorkData* ddTailWork233;
++extern "C" int ddBattleFxFull314();
+ void JPAResource::draw(JPAEmitterWorkData *work, JPABaseEmitter *emitter)
+ {
++    // DD_BATTLE314. Only shed excess world draws, never HUD emitters.
++    if(emitter->getGroupID()==0 && ddBattleFxFull314())return;
++    // Drop the entire world draw before preparing GX state or particle vertices.
++    if(ddCastle296 && !ddM1Pass && ddRaceId233==0x2f && emitter->getGroupID()==0 &&
++       ddSkipEmitter296(ddCastle296,mUsrIdx))return;
++    const unsigned previous233=ddFire233;
++    auto* const previousWork233=ddTailWork233;
++    ddFire233=0;ddTailWork233=nullptr;
++    if (emitter->getGroupID()==0 && ddRaceId233==0x2f) {
++        // JPEffectMgr::getHashValue gives 50106/50107 for mk_bubbleLand_a/b.
++        if(mUsrIdx==50106 || mUsrIdx==50107) ddFire233=1;
++        // mk_bubble_a is the trail. The actual lava ball is a separate model.
++        if(mUsrIdx==25327) ddTailWork233=work;
++    }
+     work->mEmitter   = emitter;
+     work->mResource  = this;
+@@ -783,6 +1095,38 @@ void JPAResource::draw(JPAEmitterWorkData *work, JPABaseEmitter *emitter)
+             drawC(work);
+     }
++    ddFire233=previous233;ddTailWork233=previousWork233;
+ }
+ 
++extern "C" {extern const void *ddJPAPage150;extern unsigned ddJPACrystal151;}
++// The packet must come from this live parent's own unmodified embedded TEX1.
++// No callback/texture-animation can edit or rebind it in this particle loop.
++static const void *ddJPABoundPage150(const JPAEmitterWorkData *d,const JPAResource *r) {
++ auto bank=d->mResourceMgr;auto b=r->pBsp;
++ if(!bank||!d->mEmitter||d->mEmitter->mParticleCallback||d->mResource!=r||
++    !b||!b->pBsd||b->isTexAnm()||!r->texIdxTbl||!bank->pTexAry)return nullptr;
++ unsigned id=b->getTexIdx();if(id>=r->texNum)return nullptr;
++ unsigned j=r->texIdxTbl[id];if(j>=bank->texRegNum||j>=bank->texMaxNum)return nullptr;
++ auto t=bank->pTexAry[j];if(!t||!t->mData||t->mTexture.getTexInfo()!=&t->mData->mResTIMG)return nullptr;
++ const auto raw=(const u8*)t->mData;auto &im=t->mData->mResTIMG;
++ unsigned magic,len;__builtin_memcpy(&magic,raw,4);__builtin_memcpy(&len,raw+4,4);
++ if(im.mIsMIPmapEnabled||im.mImageDataOffset!=32||magic!=0x54455831u||t->mTexture.mTexData!=raw+64)return nullptr;
++ // J233. Certify the live, immutable JPA page by the TEX1 length.
++ // All formats here have the same TEV inputs after hardware unpacking.
++ unsigned w233=im.getWidth(),h233=im.getHeight(),fmt233=im.mTextureFormat;
++ if(w233>=8&&w233<=256&&h233>=8&&h233<=256&&!(w233&(w233-1))&&!(h233&(h233-1))&&fmt233<=3){
++    unsigned bytes233=w233*h233;
++    if(!fmt233)bytes233/=2;
++    if(fmt233==3)bytes233*=2;
++    if(len!=64u+bytes233)return nullptr;
++    ddJPACrystal151=2;
++    return raw+64;
++ }
++ if(im.mTextureFormat==1){static const char name[20]="mk_kessyou02";
++   if(im.getWidth()!=128||im.getHeight()!=128||len!=64u+16384u||__builtin_memcmp(t->mData->mName,name,20))return nullptr;
++   ddJPACrystal151=1;
++ }else if((im.mTextureFormat!=0&&im.mTextureFormat!=3)||im.getWidth()!=64||im.getHeight()!=64||
++          len!=64u+(im.mTextureFormat?8192u:2048u))return nullptr;
++ return raw+64;
++}
+ void JPAResource::drawP(JPAEmitterWorkData *data)
+ {
+@@ -824,4 +1168,5 @@ void JPAResource::drawP(JPAEmitterWorkData *data)
+     }
+ 
++    ddJPACrystal151=0;    ddJPAPage150=ddJPABoundPage150(data,this);
+     if (pBsp->pBsd->mFlags & 0x200000) {
+         for (JPANode<JPABaseParticle>* node = data->mEmitter->mAlivePtclBase.getLast(); node; node = node->getPrev()) {
+@@ -844,5 +1189,7 @@ void JPAResource::drawP(JPAEmitterWorkData *data)
+         }
+     }
+-    GXSetMisc(GX_MT_XF_FLUSH, 0);
++    
++    ddFlushParticles();
++    ddJPAPage150=nullptr;ddJPACrystal151=0;
+     if (data->mEmitter->mEmitterCallback) {
+         data->mEmitter->mEmitterCallback->drawAfter(data->mEmitter);
+@@ -909,5 +1256,6 @@ void JPAResource::drawC(JPAEmitterWorkData *data)
+         }
+     }
+-    GXSetMisc(GX_MT_XF_FLUSH, 0);
++    
++    ddFlushParticles();
+     if (data->mEmitter->mEmitterCallback) {
+         data->mEmitter->mEmitterCallback->drawAfter(data->mEmitter);
+@@ -915,4 +1263,28 @@ void JPAResource::drawC(JPAEmitterWorkData *data)
+ }
+ 
++// Array selection belongs to the current particle pass, like GX state.
++static const u8 *quadPos, *quadTex;
++extern "C" int ddPackedParticle61(const u8*,const u8*,const u8*,unsigned);
++void ddParticleQuad(const u8 *dl, unsigned bytes) {
++    unsigned count=dl[2];
++    if (!quadPos || !quadTex || bytes<3+count*2 || (count!=4 && count!=8)) return;
++    if (ddTailWork233) {
++        auto* node=ddTailWork233->mpCurNode;
++        // Keep the head and a stable sample per live particle, across frames.
++        unsigned h=(unsigned long)node;
++        h=(h>>3)*2654435769u;
++        ddFire233=(node && node!=ddTailWork233->mEmitter->mAlivePtclBase.getFirst() && (h>>30)!=0)?2:0;
++    }
++    ddParticleActive=1;
++    GXBegin(GX_QUADS, GX_VTXFMT0, count);
++    if(!ddPackedParticle61(dl,quadPos,quadTex,count)) for (unsigned i=0;i<count;i++) {
++        const s8 *p=(const s8*)quadPos+3*dl[3+i*2];
++        const u8 *uv=quadTex+2*dl[4+i*2];
++        GXPosition3f32(p[0],p[1],p[2]);
++        GXTexCoord2f32(uv[0],uv[1]);
++    }
++    GXEnd();
++    ddParticleActive=0;
++}
+ void JPAResource::setPTev()
+ {
+@@ -933,6 +1305,6 @@ void JPAResource::setPTev()
+     int pos_offset = center_offset + base_plane_type * 0x6C;
+     int crd_offset = (pBsp->getTilingS() + 2 * pBsp->getTilingT()) * 8;
+-    GXSetArray(GX_VA_POS, jpa_pos + pos_offset, 3);
+-    GXSetArray(GX_VA_TEX0, jpa_crd + crd_offset, 2);
++    quadPos=jpa_pos + pos_offset;
++    quadTex=jpa_crd + crd_offset;
+     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+ 
+@@ -962,10 +1334,5 @@ void JPAResource::setPTev()
+     GXSetNumIndStages(nIndStages);
+ 
+-    if (pBsp->isClipOn()) {
+-        GXSetMisc(GX_MT_XF_FLUSH, 8);
+-        GXSetClipMode(GX_CLIP_ENABLE);
+-    } else {
+-        GXSetClipMode(GX_CLIP_DISABLE);
+-    }
++
+     GXSetNumTexGens(nTexGens);
+ }
+@@ -976,6 +1343,6 @@ void JPAResource::setCTev(JPAEmitterWorkData *data)
+         pCsp->getBasePlaneType() : 0;
+     int pos_offset = 0x30 + base_plane_type * 0x6C;
+-    GXSetArray(GX_VA_POS, jpa_pos + pos_offset, 3);
+-    GXSetArray(GX_VA_TEX0, jpa_crd, 2);
++    quadPos=jpa_pos + pos_offset;
++    quadTex=jpa_crd;
+     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR_NULL);
+     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3c, GX_FALSE, 0x7d);
+@@ -984,10 +1351,5 @@ void JPAResource::setCTev(JPAEmitterWorkData *data)
+     GXSetNumIndStages(0);
+ 
+-    if (pCsp->isClipOn()) {
+-        GXSetMisc(GX_MT_XF_FLUSH, 8);
+-        GXSetClipMode(GX_CLIP_ENABLE);
+-    } else {
+-        GXSetClipMode(GX_CLIP_DISABLE);
+-    }
++
+     GXSetNumTexGens(1);
+ 
+diff --git before/libs/JSystem/JUtility/JUTDbPrint.cpp after/libs/JSystem/JUtility/JUTDbPrint.cpp
+index 3c1c167..4da2ee5 100644
+--- before/libs/JSystem/JUtility/JUTDbPrint.cpp
++++ after/libs/JSystem/JUtility/JUTDbPrint.cpp
+@@ -121,5 +121,5 @@ void JUTReport(int x, int y, const char *fmt, ...)
+     char buf[256];
+     enter_(x, y, 1, buf, vsnprintf(buf, sizeof(buf), fmt, vl));
+-    va_end();
++    va_end(vl);
+ }
+ 
+diff --git before/libs/JSystem/JUtility/JUTException.cpp after/libs/JSystem/JUtility/JUTException.cpp
+index ee80b72..4effbb0 100644
+--- before/libs/JSystem/JUtility/JUTException.cpp
++++ after/libs/JSystem/JUtility/JUTException.cpp
+@@ -84,5 +84,5 @@ JUTException *JUTException::create(JUTDirectPrint *directPrint) {
+ void *JUTException::run()
+ {
+-    PPCMtmsr(PPCMfmsr() & ~0x0900);
++    __asm__ volatile("vmrs r0, fpscr; bic r0, r0, #0x1f00; vmsr fpscr, r0" ::: "r0");
+     OSInitMessageQueue(&sMessageQueue, sMessageBuffer, 1);
+     OSMessage message;
+@@ -120,15 +120,9 @@ void *JUTException::run()
+ void JUTException::errorHandler(OSError error, OSContext *context, u32 dsisr, u32 dar)
+ {
+-    msr = PPCMfmsr();
+-    fpscr = context->fpscr;
++    __asm__ volatile("mrs %0, cpsr" : "=r"(msr));
+     OSFillFPUContext(context);
++    fpscr = context->fpscr;
+     OSSetErrorHandler(error, nullptr);
+-    if (error == OS_ERROR_PROTECTION)
+-    {
+-        OSProtectRange(0, nullptr, 0, 3);
+-        OSProtectRange(1, nullptr, 0, 3);
+-        OSProtectRange(2, nullptr, 0, 3);
+-        OSProtectRange(3, nullptr, 0, 3);
+-    }
++    
+ 
+     exCallbackObject.callback = sPreUserCallback;
+@@ -139,5 +133,5 @@ void JUTException::errorHandler(OSError error, OSContext *context, u32 dsisr, u3
+ 
+     OSSendMessage(&sMessageQueue, &exCallbackObject, OS_MESSAGE_BLOCK);
+-    OSEnableScheduler();
++    
+     OSYieldThread();
+ }
+diff --git before/libs/JSystem/JUtility/JUTFader.cpp after/libs/JSystem/JUtility/JUTFader.cpp
+index a685f28..234dde5 100644
+--- before/libs/JSystem/JUtility/JUTFader.cpp
++++ after/libs/JSystem/JUtility/JUTFader.cpp
+@@ -1,2 +1,4 @@
++extern "C" int ddSetLCD(int);
++extern unsigned ddDisplayTicks;
+ #include "types.h"
+ #include "JSystem/JUtility/JUTFader.h"
+@@ -17,4 +19,5 @@ JUTFader::JUTFader(int p1, int p2, int p3, int p4, JUtility::TColor color)
+ void JUTFader::control()
+ {
++    for(unsigned step=0;step<ddDisplayTicks;++step){
+     if (0 <= mEStatus && mEStatus-- == 0)
+         mStatus = _28;
+@@ -45,7 +48,10 @@ void JUTFader::control()
+         break;
+     }
++    }
++    if(mStatus==Status_In)return;
+     draw();
+ }
+ 
++extern "C" void ddWhiteDraw179();
+ void JUTFader::draw()
+ {
+@@ -54,6 +60,8 @@ void JUTFader::draw()
+ 
+     J2DOrthoGraph orthograph;
++    if(mColor.r==255&&mColor.g==255&&mColor.b==255)ddWhiteDraw179();
+     orthograph.setColor(mColor);
+     orthograph.fillBox(mViewBox);
++    if(ddSetLCD(1)){orthograph.fillBox(mViewBox);ddSetLCD(0);}
+ }
+ 
+diff --git before/libs/JSystem/JUtility/JUTGamePad.cpp after/libs/JSystem/JUtility/JUTGamePad.cpp
+index 10ca7b4..0ceca3d 100644
+--- before/libs/JSystem/JUtility/JUTGamePad.cpp
++++ after/libs/JSystem/JUtility/JUTGamePad.cpp
+@@ -1,2 +1,3 @@
++// DD_J311
+ #include "JSystem/JUtility/JUTGamePad.h"
+ #include "JSystem/JKernel/JKRHeap.h"
+@@ -169,4 +170,11 @@ u32 JUTGamePad::read()
+                                   << 0x10);
+ 
++                // Present one navigation stream to menus that only read stick bits.
++                // PADStatus and the compressed steering/throw axes stay untouched.
++                if(i==0){
++                    const u32 arrows=padStatus->button&15u;
++                    if(arrows&3u)stick_buttons=(stick_buttons&~0x03000000u)|((arrows&3u)<<24);
++                    if(arrows&12u)stick_buttons=(stick_buttons&~0x0c000000u)|((arrows&12u)<<24);
++                }
+                 mPadButton[i].update(padStatus, stick_buttons);
+             }
+diff --git before/libs/JSystem/JUtility/JUTResFont.cpp after/libs/JSystem/JUtility/JUTResFont.cpp
+index ba0666f..8f65aac 100644
+--- before/libs/JSystem/JUtility/JUTResFont.cpp
++++ after/libs/JSystem/JUtility/JUTResFont.cpp
+@@ -156,5 +156,5 @@ void JUTResFont::setBlock()
+         switch (magic)
+         {
+-        case 'INF1':
++        case 'INF1': {
+             mInfoBlock = (ResFONT::InfoBlock *)data;
+             u32 u = mInfoBlock->mFontType;
+@@ -164,4 +164,5 @@ void JUTResFont::setBlock()
+             break;
+ 
++}
+         case 'WID1':
+             mWidthBlocks[widthNum] = (ResFONT::WidthBlock *)data;
+@@ -202,7 +203,7 @@ void JUTResFont::setGX()
+ 
+     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_CLR_RGBA, GX_RGBA4, 0);
++    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, 0);
+     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_CLR_RGBA, GX_RGBX8, 15);
++    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_U16, 15);
+ 
+     GXClearVtxDesc();
+@@ -244,5 +245,5 @@ void JUTResFont::setGX(JUtility::TColor color0, JUtility::TColor color1)
+         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, 0);
+         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_CLR_RGBA, GX_RGBX8, 15);
++        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_U16, 15);
+ 
+         GXClearVtxDesc();
+@@ -253,4 +254,71 @@ void JUTResFont::setGX(JUtility::TColor color0, JUtility::TColor color1)
+ }
+ 
++// J2DPrint::parse keeps one font and transform throughout the drawing pass.
++// Merge only the PAL 24px I4 font, leaving standalone glyphs and other
++// formats on the normal JUTResFont path. All calls are on the GX producer.
++namespace {
++struct DDLetter {
++    f32 x0,y0,x1,y1;
++    u16 u,v;
++    GXColor colors[4];
++};
++static DDLetter letters[80];
++static unsigned letterCount;
++static bool printing;
++static const u8 *atlasSource;
++static u8 atlasPixels[512*512/2] __attribute__((aligned(32)));
++static GXTexObj atlasImage;
++
++void emitLetters(DDVertex *out,unsigned count,int,const void *){
++    const u8 order[]={0,1,2,3};
++    for(unsigned i=0;i<count/4;i++){
++        const auto &g=letters[i];
++        for(auto j:order){
++            bool right=j==1||j==2, bottom=j>=2;
++            const auto &c=g.colors[j];
++            *out++=DDVertex{{right?g.x1:g.x0,bottom?g.y1:g.y0,0},
++                            {c.r,c.g,c.b,c.a},
++                            {(g.u+24*right)/512.f,(g.v+24*bottom)/512.f},{0,0,1}};
++        }
++    }
++}
++void flushLetters(){
++    if(!letterCount)return;
++    GXLoadTexObj(&atlasImage,GX_TEXMAP0);
++    ddPrimitive(GX_QUADS,letterCount*4,emitLetters,nullptr);
++    letterCount=0;
++}
++bool useAtlas(const ResFONT::GlyphBlock *g){
++    if(atlasSource)return atlasSource==g->mData;
++    if(g->mCellWidth!=24||g->mCellHeight!=24||g->mTextureFormat!=GX_TF_I4||
++       g->mTextureWidth!=128||g->mTextureHeight!=128||g->mTextureSize!=8192||
++       g->mNumRows!=5||g->mNumColumns!=5||g->mStartCode!=0||g->mEndCode!=224||
++       g->mSize!=32+9*8192)return false;
++    // Copy 8x8 I4 tile rows. Leave an eight-pixel gutter on all sides
++    // and extend the left/top edges for the bilinear filter.
++    for(unsigned page=0;page<9;page++){
++        const u8 *src=g->mData+page*8192;
++        unsigned ox=(page%3)*18+1,oy=(page/3)*18+1;
++        for(unsigned row=0;row<16;row++){
++            u8 *dst=atlasPixels+((oy+row)*64+ox)*32;
++            __builtin_memcpy(dst,src+row*512,512);
++            for(unsigned y=0;y<8;y++){
++                u8 edge=dst[4*y]>>4;
++                __builtin_memset(dst-32+4*y,edge*17,4);
++            }
++            if(!row)for(int tile=-1;tile<16;tile++)
++                for(unsigned y=0;y<8;y++)
++                    __builtin_memcpy(dst-2048+tile*32+4*y,dst+tile*32,4);
++        }
++    }
++    GXInitTexObj(&atlasImage,atlasPixels,512,512,GX_TF_I4,GX_CLAMP,GX_CLAMP,0);
++    GXInitTexObjLOD(&atlasImage,GX_LINEAR,GX_LINEAR,0,0,0,0,0,GX_ANISO_1);
++    atlasSource=g->mData;
++    return true;
++}
++}
++extern "C" void ddBeginLetters(){printing=true;}
++extern "C" void ddEndLetters(){flushLetters();printing=false;}
++
+ f32 JUTResFont::drawChar_scale(f32 pos_x, f32 pos_y, f32 scale_x, f32 scale_y, int chr, bool flag)
+ {
+@@ -296,4 +364,13 @@ f32 JUTResFont::drawChar_scale(f32 pos_x, f32 pos_y, f32 scale_x, f32 scale_y, i
+     // glyph section
+     ResFONT::GlyphBlock *used_glyphs = mGlyphBlocks[_66];
++
++    if(printing && useAtlas(used_glyphs)){
++        if(letterCount==80)flushLetters();
++        unsigned page=_44;
++        letters[letterCount++]={posMinX,posMinY,posMaxX,posMaxY,
++            (u16)(8+(page%3)*144+mWidth),(u16)(8+(page/3)*144+mHeight),
++            {mColor1,mColor2,mColor4,mColor3}};
++        return retval;
++    }
+     u16 tex_width = used_glyphs->mTextureWidth;
+     u16 tex_height = used_glyphs->mTextureHeight;
+@@ -303,5 +380,5 @@ f32 JUTResFont::drawChar_scale(f32 pos_x, f32 pos_y, f32 scale_x, f32 scale_y, i
+     int texMinX = (t_width << 15) / tex_width;
+     int texMinY = (t_height << 15) / tex_height;
+-    int shift_height = t_height + used_glyphs->mCellHeight << 15;
++    int shift_height = (t_height + used_glyphs->mCellHeight) << 15;
+     const u32 texMaxX = shift_width / tex_width;
+     const u32 texMaxY = shift_height / tex_height;
+@@ -315,20 +392,20 @@ f32 JUTResFont::drawChar_scale(f32 pos_x, f32 pos_y, f32 scale_x, f32 scale_y, i
+     GXPosition3f32(posMinX, posMinY, zero_f);
+     GXColor1u32(mColor1);
+-    GXPosition2u16(texMinX, texMinY);
++    GXTexCoord2u16(texMinX, texMinY);
+ 
+     // Bottom right
+     GXPosition3f32(posMaxX, posMinY, zero_f);
+     GXColor1u32(mColor2);
+-    GXPosition2u16(texMaxX, texMinY);
++    GXTexCoord2u16(texMaxX, texMinY);
+ 
+     // Top right
+     GXPosition3f32(posMaxX, posMaxY, zero_f);
+     GXColor1u32(mColor4);
+-    GXPosition2u16(texMaxX, texMaxY);
++    GXTexCoord2u16(texMaxX, texMaxY);
+ 
+     // Top left
+     GXPosition3f32(posMinX, posMaxY, zero_f);
+     GXColor1u32(mColor3);
+-    GXPosition2u16(texMinX, texMaxY);
++    GXTexCoord2u16(texMinX, texMaxY);
+     GXEnd();
+ 
+@@ -438,5 +515,5 @@ int JUTResFont::getFontCode(int chr) const
+             {
+                 
+-                u16 *leading_temp = &mMapBlocks[i]->mLeading;
++                auto *leading_temp = &mMapBlocks[i]->mLeading;
+                 int phi_r5 = 0;
+                 int phi_r6_2 = mMapBlocks[i]->mNumEntries - 1;
+@@ -464,8 +541,8 @@ int JUTResFont::getFontCode(int chr) const
+             else if (mMapBlocks[i]->mMappingMethod == 1)
+             {
+-                u16 *phi_r5_2 = nullptr;
++                u16 lead=0, *phi_r5_2 = nullptr;
+                 if (mMapBlocks[i]->mNumEntries == 1)
+                 {
+-                    phi_r5_2 = &mMapBlocks[i]->mLeading;
++                    lead=mMapBlocks[i]->mLeading; phi_r5_2=&lead;
+                 }
+                 ret = JUTResFont::convertSjis(chr, phi_r5_2);
+@@ -505,5 +582,5 @@ void JUTResFont::loadImage(int code, GXTexMapID id)
+     {
+         GXInitTexObj(&_24, &mGlyphBlocks[i]->mData[pageIdx * mGlyphBlocks[i]->mTextureSize], mGlyphBlocks[i]->mTextureWidth,
+-                     mGlyphBlocks[i]->mTextureHeight, (GXTexFmt)mGlyphBlocks[i]->mTextureFormat, GX_CLAMP, GX_CLAMP, 0);
++                     mGlyphBlocks[i]->mTextureHeight, (GXTexFmt)(u16)mGlyphBlocks[i]->mTextureFormat, GX_CLAMP, GX_CLAMP, 0);
+ 
+         GXInitTexObjLOD(&_24, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0U, 0U, GX_ANISO_1);
+diff --git before/libs/JSystem/JUtility/JUTVideo.cpp after/libs/JSystem/JUtility/JUTVideo.cpp
+index e166b0f..2dde6da 100644
+--- before/libs/JSystem/JUtility/JUTVideo.cpp
++++ after/libs/JSystem/JUtility/JUTVideo.cpp
+@@ -15,4 +15,8 @@ JUTVideo *JUTVideo::createManager(const _GXRenderModeObj *renderModeObj)
+     {
+         sManager = new JUTVideo(renderModeObj);
++        int enabled = OSDisableInterrupts();
++        sManager->mPreviousPostRetraceCallback = VISetPostRetraceCallback(postRetraceProc);
++        sManager->mPreviousPreRetraceCallback = VISetPreRetraceCallback(preRetraceProc);
++        OSRestoreInterrupts(enabled);
+     }
+     return sManager;
+@@ -23,5 +27,7 @@ void JUTVideo::destroyManager()
+     if (sManager != nullptr)
+     {
++        int enabled = OSDisableInterrupts();
+         delete sManager;
++        OSRestoreInterrupts(enabled);
+         sManager = nullptr;
+     }
+@@ -43,6 +49,6 @@ JUTVideo::JUTVideo(const _GXRenderModeObj *renderModeObj)
+     sVideoLastTick = OSGetTick();
+     sVideoInterval = 670000;
+-    mPreviousPreRetraceCallback = VISetPreRetraceCallback(preRetraceProc);
+-    mPreviousPostRetraceCallback = VISetPostRetraceCallback(postRetraceProc);
++    mPreviousPreRetraceCallback = nullptr;
++    mPreviousPostRetraceCallback = nullptr;
+     mPreRetraceCallback = nullptr;
+     mPostRetraceCallback = nullptr;
+diff --git before/libs/PowerPC_EABI_Support/include/ctype.h after/libs/PowerPC_EABI_Support/include/ctype.h
+index 1c48db5..d54fe1a 100644
+--- before/libs/PowerPC_EABI_Support/include/ctype.h
++++ after/libs/PowerPC_EABI_Support/include/ctype.h
+@@ -10,12 +10,12 @@ extern "C" {
+ #endif
+ 
+-__declspec(weak) int isalpha(int __c);
+-__declspec(weak) int isdigit(int __c);
+-__declspec(weak) int isspace(int __c);
+-__declspec(weak) int isupper(int __c);
+-__declspec(weak) int isxdigit(int __c);
++__attribute__((weak)) int isalpha(int __c);
++__attribute__((weak)) int isdigit(int __c);
++__attribute__((weak)) int isspace(int __c);
++__attribute__((weak)) int isupper(int __c);
++__attribute__((weak)) int isxdigit(int __c);
+ 
+-__declspec(weak) int tolower(int __c);
+-__declspec(weak) int toupper(int __c);
++__attribute__((weak)) int tolower(int __c);
++__attribute__((weak)) int toupper(int __c);
+ 
+ // added underscore to avoid naming conflicts
+diff --git before/libs/PowerPC_EABI_Support/include/float.h after/libs/PowerPC_EABI_Support/include/float.h
+index e90e6b5..1a13fdd 100644
+--- before/libs/PowerPC_EABI_Support/include/float.h
++++ after/libs/PowerPC_EABI_Support/include/float.h
+@@ -23,5 +23,5 @@ extern int __float_epsilon[];
+ #define FLT_MIN 0x1.000000P-126F
+ 
+-#define FLT_MAX     (*(float*)__float_max)
++#define FLT_MAX     __FLT_MAX__
+ #define FLT_EPSILON (*(float*)__float_epsilon)
+ 
+diff --git before/libs/PowerPC_EABI_Support/include/math.h after/libs/PowerPC_EABI_Support/include/math.h
+index e6a7cc1..b0c4220 100644
+--- before/libs/PowerPC_EABI_Support/include/math.h
++++ after/libs/PowerPC_EABI_Support/include/math.h
+@@ -12,7 +12,7 @@ extern "C" {
+ #ifndef __MWERKS__
+ // Get clangd to shut up about __fabs being undefined.
+-#define __fabs(x)    (x)
+-#define __fabsf(x)   (x)
+-#define __frsqrte(x) (x)
++#define __fabs(x) __builtin_fabs(x)
++#define __fabsf(x) __builtin_fabsf(x)
++#define __frsqrte(x) (1.0/__builtin_sqrt((double)(x)))
+ #endif
+ 

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.patch -text
+resources/textures.pak binary
+port/native/tables/*.inc linguist-generated=true
+project/sources.json linguist-generated=true
+
+*.bat text eol=crlf
+config/MKDD.rsf -text

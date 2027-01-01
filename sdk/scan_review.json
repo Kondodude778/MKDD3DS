@@ -1,0 +1,90 @@
+{
+ "sdk_object": "80dd5bb27295f022d2936143e0f01b27558eb0bc09c951a7fb2433396b8ce0f4",
+ "guard_object": "e88ced3cd5c26842be397b934809d65893ebd94f5cff8b5827cfefffd70f71bc",
+ "source_before": "560afdbf76360ed3a8dc73ac3fbbe30ca483bc59ece5098e24af5c7d130314ac",
+ "patch_assembly": "4bd0effaefbbb3191ecdc39a5aa49b93ac78ed709504074df76755931057b065",
+ "post_object": "63cb9e37fd172ef9eb5a589ab7fed772deb28bf9082b6f8685ff8622580d1449",
+ "relocations": [
+  [
+   204,
+   28,
+   "GPUCMD_Add"
+  ],
+  [
+   232,
+   28,
+   "GPUCMD_Add"
+  ],
+  [
+   264,
+   28,
+   "memset"
+  ],
+  [
+   284,
+   28,
+   "memset"
+  ],
+  [
+   380,
+   28,
+   "GPUCMD_Add"
+  ],
+  [
+   484,
+   28,
+   "GPUCMD_Add"
+  ],
+  [
+   592,
+   28,
+   "GPUCMD_Add"
+  ],
+  [
+   620,
+   2,
+   ".bss.C3Di_ShaderFVecData"
+  ],
+  [
+   624,
+   2,
+   "C3D_FVUnifDirty"
+  ],
+  [
+   628,
+   2,
+   "C3D_FVUnif"
+  ],
+  [
+   632,
+   2,
+   ".bss.C3Di_FVUnifEverDirty"
+  ],
+  [
+   636,
+   2,
+   "C3D_IVUnifDirty"
+  ],
+  [
+   640,
+   2,
+   "C3D_IVUnif"
+  ],
+  [
+   644,
+   2,
+   ".bss.C3Di_IVUnifEverDirty"
+  ],
+  [
+   648,
+   2,
+   "C3D_BoolUnifsDirty"
+  ],
+  [
+   652,
+   2,
+   "C3D_BoolUnifs"
+  ]
+ ],
+ "scope": "Only the private staged pinned SDK member. No disabled checks, no changes to installed libraries or code in other programs."
+}

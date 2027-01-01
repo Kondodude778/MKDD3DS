@@ -1,0 +1,3464 @@
+diff --git before/include/Inagaki/GameAudioAnimator.h after/include/Inagaki/GameAudioAnimator.h
+index de41cb5..d71768e 100644
+--- before/include/Inagaki/GameAudioAnimator.h
++++ after/include/Inagaki/GameAudioAnimator.h
+@@ -10,4 +10,5 @@ class CustomAnimationSoundStarter : public JAISoundStarter {
+ public:
+     CustomAnimationSoundStarter();
++    void ddPlayer46(u8 player) { _4=player; }
+     bool startSound(JAISoundID soundID, JAISoundHandle *handle, const JGeometry::TVec3f *);
+ private:
+diff --git before/include/Inagaki/GameAudioAudience.h after/include/Inagaki/GameAudioAudience.h
+index 28a2ae6..6c15506 100644
+--- before/include/Inagaki/GameAudioAudience.h
++++ after/include/Inagaki/GameAudioAudience.h
+@@ -10,4 +10,6 @@ class CustomAudience : public JAUDopplerAudience<N> {
+ public:
+     CustomAudience();
++    u32 calcPriority(JAIAudible*) override;
++    void mixChannelOut(const JASSoundParams&,JAIAudible*,int) override;
+     ~CustomAudience(); // 08, override
+     JAIAudible *newAudible(const JGeometry::TVec3f &p1, JAISoundID soundID, const JGeometry::TVec3f *p3, u32 channel); // 0C, override
+@@ -31,7 +33,7 @@ public:
+ 
+     void initSlopesAndThresholds() { // fabricated
+-        const f32& minVolume = setting_.minVolume;
+-        const f32& refDistance = setting_._04;
+-        const f32& nearDistance = setting_._08;
++        const f32& minVolume = this->setting_.minVolume;
++        const f32& refDistance = this->setting_._04;
++        const f32& nearDistance = this->setting_._08;
+ 
+         f32 fullVolume = 1.0f;
+diff --git before/include/Inagaki/GameAudioMain.h after/include/Inagaki/GameAudioMain.h
+index 1ed70bc..aa7b56e 100644
+--- before/include/Inagaki/GameAudioMain.h
++++ after/include/Inagaki/GameAudioMain.h
+@@ -78,5 +78,5 @@ public:
+     void checkResetInner();
+     void setGoalProcess();
+-    void processSeqCallback(JASTrack *, u16);
++    static u16 processSeqCallback(JASTrack *, u16);
+ 
+     f32 getTHPOptionVolume() { return getMasterVolumeValue() / 2; };
+@@ -129,4 +129,5 @@ public:
+ 
+     
++    bool ddDopplerPaused() const{return mPauseStatus==1;}
+     static Main *getAudio() { return msBasic; };
+ 
+diff --git before/include/Inagaki/GameAudioMgr.h after/include/Inagaki/GameAudioMgr.h
+index 72477d8..1793cf1 100644
+--- before/include/Inagaki/GameAudioMgr.h
++++ after/include/Inagaki/GameAudioMgr.h
+@@ -6,5 +6,5 @@
+ namespace GameAudio {
+ 
+-class CustomMgr : public JAUSoundMgr {
++class CustomMgr : public JAUSoundMgr { public:
+     CustomMgr();
+     ~CustomMgr() {}
+diff --git before/include/Inagaki/GameSoundMgr.h after/include/Inagaki/GameSoundMgr.h
+index fed7d72..91625f5 100644
+--- before/include/Inagaki/GameSoundMgr.h
++++ after/include/Inagaki/GameSoundMgr.h
+@@ -418,4 +418,5 @@ public:
+ 
+     static CustomAudience<4> *getAudience() { return smAudience; }
++    static void setAudience(CustomAudience<4>* p){smAudience=p;}
+ private:
+     static CustomAudience<4> *smAudience; // 0x80416278
+diff --git before/include/Inagaki/GameSoundTable.h after/include/Inagaki/GameSoundTable.h
+index acca7c4..27b6cdd 100644
+--- before/include/Inagaki/GameSoundTable.h
++++ after/include/Inagaki/GameSoundTable.h
+@@ -12,4 +12,5 @@ namespace GameAudio
+     {
+     public:
++        CustomSoundTable():JAISoundInfo(true),JAUSoundInfo(true) {}
+         virtual u32 getSoundType(JAISoundID soundID) const;
+         virtual int getCategory(JAISoundID soundID) const;
+diff --git before/include/JSystem/J2D/J2DAnimation.h after/include/JSystem/J2D/J2DAnimation.h
+index 6e79f84..3b8de3e 100644
+--- before/include/JSystem/J2D/J2DAnimation.h
++++ after/include/JSystem/J2D/J2DAnimation.h
+@@ -492,5 +492,12 @@ template <>
+ inline f32 J2DHermiteInterpolation<f32>(f32 f1, f32 *f2, f32 *f3, f32 *f4, f32 *f5, f32 *f6, f32 *f7)
+ {
+-    return JMAHermiteInterpolation(f1, *f2, *f3, *f4, *f5, *f6, *f7);
++    auto f=[](f32 a,f32 b,f32 c){return f32(double(a)*double(b)+double(c));};
++    const f32 dt=f1-*f2, r=dt/(*f5-*f2), sq=r*r,k=sq-r;
++    float v=f(r+r,k,-sq);
++    float z=f(*f4,k,*f4);
++    v=f(v,*f3-*f6,*f3);
++    z=f(*f7,k,z);
++    z=f(r,*f4,-z);
++    return -f(dt,z,-v);
+ }
+ 
+@@ -499,45 +506,10 @@ inline f32 J2DHermiteInterpolation<s16>(register f32 pp1, register s16 *pp2, reg
+                                         register s16 *pp6, register s16 *pp7)
+ {
+-    register f32 p1 = pp1;
+-    register f32 ff8;
+-    register f32 ff7;
+-    register f32 ff6;
+-    register f32 ff5;
+-    register f32 ff4;
+-    register f32 ff3;
+-    register f32 ff2;
+-    register f32 ff0;
+-    register f32 fout;
+-    register s16 *p2 = pp2;
+-    register s16 *p3 = pp3;
+-    register s16 *p4 = pp4;
+-    register s16 *p5 = pp5;
+-    register s16 *p6 = pp6;
+-    register s16 *p7 = pp7;
+-    // clang-format off
+-    __asm {
+-        psq_l ff2, 0(p2), 0x1, 5
+-        psq_l ff0, 0(p5), 0x1, 5
+-        psq_l ff7, 0(p3), 0x1, 5
+-        fsubs ff5, ff0, ff2
+-        psq_l ff6, 0(p6), 0x1, 5
+-        fsubs ff3, p1, ff2
+-        psq_l ff0, 0(p7), 0x1, 5
+-        fsubs ff4, ff6, ff7
+-        fdivs ff3, ff3, ff5
+-        psq_l fout, 0(p4), 0x1, 5
+-        fmadds ff0, ff0, ff5, ff7
+-        fmuls ff2, ff3, ff3
+-        fnmsubs ff4, ff5, fout, ff4
+-        fsubs ff0, ff0, ff6
+-        fsubs ff0, ff0, ff4
+-        fmuls ff0, ff2, ff0
+-        fmadds fout, ff5, fout, ff0
+-        fmadds fout, fout, ff3, ff7
+-        fmadds fout, ff4, ff2, fout
+-        fsubs fout, fout, ff0
+-    }
+-    // clang-format on
+-    return fout;
++    auto f=[](f32 a,f32 b,f32 c){return f32(double(a)*double(b)+double(c));};
++    float a=*pp3,b=*pp6,left=*pp4,right=*pp7,span=float(*pp5)-float(*pp2),dt=pp1-*pp2;
++    float r=dt/span,sq=r*r,k=-f(span,left,-(b-a));
++    float v=sq*((f(right,span,a)-b)-k);
++    float p=f(span,left,v);p=f(p,r,a);p=f(k,sq,p);
++    return p-v;
+ }
+ 
+diff --git before/include/JSystem/J2D/J2DPane.h after/include/JSystem/J2D/J2DPane.h
+index fece5f0..c9111b0 100644
+--- before/include/JSystem/J2D/J2DPane.h
++++ after/include/JSystem/J2D/J2DPane.h
+@@ -1,2 +1,3 @@
++// LCD184
+ #ifndef _JSYSTEM_J2D_J2DPANE_H
+ #define _JSYSTEM_J2D_J2DPANE_H
+@@ -240,5 +241,5 @@ struct J2DPane
+     J2DPane *getFirstChildPane();
+     J2DPane *getNextChildPane();
+-    J2DPane *getParentPane();
++    f32 lcdLeft184() const{return mBounds.i.x;} u64 lcdTag() const{return mTag;} J2DPane *getParentPane();
+     JSUTree<J2DPane> *getPaneTree() { return &mTree; }
+     JSUTree<J2DPane> *getFirstChild() { return mTree.getFirstChild(); }
+diff --git before/include/JSystem/J2D/J2DScreen.h after/include/JSystem/J2D/J2DScreen.h
+index b6b24dd..0d4d822 100644
+--- before/include/JSystem/J2D/J2DScreen.h
++++ after/include/JSystem/J2D/J2DScreen.h
+@@ -45,4 +45,5 @@ struct J2DScreen : public J2DPane {
+     bool set(const char*, u32, JKRArchive*);
+     bool set(JSURandomInputStream*, u32);
++    bool ddSetDecoded(JSURandomInputStream*,u32,JKRArchive*);
+     bool private_set(JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
+     bool setPriority(const char *path, u32 flags, JKRArchive *archive);
+diff --git before/include/JSystem/J3D/J3DColorBlock.h after/include/JSystem/J3D/J3DColorBlock.h
+index fd9c083..7fca434 100644
+--- before/include/JSystem/J3D/J3DColorBlock.h
++++ after/include/JSystem/J3D/J3DColorBlock.h
+@@ -8,176 +8,12 @@
+ 
+ struct J3DColorBlock {
+-    virtual void load();                                 // _08 (weak)
+-    virtual void reset(J3DColorBlock*);                  // _0C (weak)
+-    virtual void patch();                                // _10 (weak)
+-    virtual void patchMatColor();                        // _14 (weak)
+-    virtual void patchLight();                           // _18 (weak)
+-    virtual void diff(u32);                              // _1C (weak)
+-    virtual void diffMatColor();                         // _20 (weak)
+-    virtual void diffLight();                            // _24 (weak)
+-    virtual u32 countDLSize();                           // _28 (weak)
+-    virtual JBlockType getType() = 0;                    // _2C
+-    virtual void setMatColor(u32, const J3DGXColor*);    // _30 (weak)
+-    virtual void setMatColor(u32, J3DGXColor);           // _34 (weak)
+-    virtual J3DGXColor* getMatColor(u32);                // _38 (weak)
+-    virtual void setAmbColor(u32, const J3DGXColor*);    // _3C (weak)
+-    virtual void setAmbColor(u32, J3DGXColor);           // _40 (weak)
+-    virtual J3DGXColor* getAmbColor(u32);                // _44 (weak)
+-    virtual void setColorChanNum(u8);                    // _48 (weak)
+-    virtual void setColorChanNum(const u8*);             // _4C (weak)
+-    virtual u8 getColorChanNum() const;                  // _50 (weak)
+-    virtual void setColorChan(u32, const J3DColorChan&); // _54 (weak)
+-    virtual void setColorChan(u32, const J3DColorChan*); // _58 (weak)
+-    virtual J3DColorChan* getColorChan(u32);             // _5C (weak)
+-    virtual void setLight(u32, J3DLightObj*);            // _60 (weak)
+-    virtual J3DLightObj* getLight(u32);                  // _64 (weak)
+-    virtual void setCullMode(const u8*);                 // _68 (weak)
+-    virtual void setCullMode(u8);                        // _6C (weak)
+-    virtual u8 getCullMode() const;                      // _70 (weak)
+-    virtual u32 getMatColorOffset() const;               // _74 (weak)
+-    virtual u32 getColorChanOffset() const;              // _78 (weak)
+-    virtual void setMatColorOffset(u32);                 // _7C (weak)
+-    virtual void setColorChanOffset(u32);                // _80 (weak)
+-    virtual ~J3DColorBlock() {};                         // _84 (weak)
+-
+-    // _00 = VTBL
+-};
+-
+-struct J3DColorBlockLightOff : public J3DColorBlock {
+-    inline J3DColorBlockLightOff()
+-        : J3DColorBlock()
+-        , mMaterialColors()
+-        , mColorChannels()
+-    {
+-        initialize();
+-    }
+-
+-    virtual void load();                                 // _08
+-    virtual void reset(J3DColorBlock*);                  // _0C
+-    virtual void patch();                                // _10
+-    virtual void patchMatColor();                        // _14
+-    virtual void patchLight();                           // _18
+-    virtual void diff(u32);                              // _1C
+-    virtual void diffMatColor();                         // _20
+-    virtual void diffLight();                            // _24
+-    virtual u32 countDLSize();                           // _28
+-    virtual JBlockType getType();                        // _2C (weak)
+-    virtual void setMatColor(u32, const J3DGXColor*);    // _30 (weak)
+-    virtual void setMatColor(u32, J3DGXColor);           // _34 (weak)
+-    virtual J3DGXColor* getMatColor(u32);                // _38 (weak)
+-    virtual void setColorChanNum(u8);                    // _48 (weak)
+-    virtual void setColorChanNum(const u8*);             // _4C (weak)
+-    virtual u8 getColorChanNum() const;                  // _50 (weak)
+-    virtual void setColorChan(u32, const J3DColorChan&); // _54 (weak)
+-    virtual void setColorChan(u32, const J3DColorChan*); // _58 (weak)
+-    virtual J3DColorChan* getColorChan(u32);             // _5C (weak)
+-    virtual void setCullMode(const u8*);                 // _68 (weak)
+-    virtual void setCullMode(u8);                        // _6C (weak)
+-    virtual u8 getCullMode() const;                      // _70 (weak)
+-    virtual u32 getMatColorOffset() const;               // _74 (weak)
+-    virtual u32 getColorChanOffset() const;              // _78 (weak)
+-    virtual void setMatColorOffset(u32);                 // _7C (weak)
+-    virtual void setColorChanOffset(u32);                // _80 (weak)
+-    virtual ~J3DColorBlockLightOff() {};                 // _84 (weak)
+-
+-    void initialize();
+-
+-    // _00 = VTBL
+-    J3DGXColor mMaterialColors[2];  // _04
+-    u8 mColorChannelNum;            // _0C
+-    u8 _0D;                         // _0D
+-    J3DColorChan mColorChannels[4]; // _0E
+-    u8 mCullMode;                   // _16
+-    u32 mMaterialColorOffset;       // _18
+-    u32 mColorChannelOffset;        // _1C
+-};
+-
+-struct J3DColorBlockAmbientOn : public J3DColorBlockLightOff {
+-    inline J3DColorBlockAmbientOn()
+-        : J3DColorBlockLightOff()
+-        , mAmbientColors()
+-    {
+-        initialize();
+-    }
+-
+-    virtual void load();                              // _08
+-    virtual void reset(J3DColorBlock*);               // _0C
+-    virtual u32 countDLSize();                        // _28
+-    virtual JBlockType getType();                     // _2C (weak)
+-    virtual void setAmbColor(u32, const J3DGXColor*); // _3C (weak)
+-    virtual void setAmbColor(u32, J3DGXColor);        // _40 (weak)
+-    virtual J3DGXColor* getAmbColor(u32);             // _44 (weak)
+-    virtual ~J3DColorBlockAmbientOn() {};             // _84 (weak)
+-
+-    void initialize();
+-
+-    // _00     = VTBL
+-    // _00-_20 = J3DColorBlockLightOff
+-    J3DGXColor mAmbientColors[2]; // _20
+-};
+-
+-struct J3DColorBlockLightOn : public J3DColorBlock {
+-    inline J3DColorBlockLightOn()
+-        : J3DColorBlock()
+-        , mMaterialColors()
+-        , mAmbientColors()
+-        , mColorChannels()
+-    {
+-        initialize();
+-    }
+-
+-    virtual void load();                                 // _08
+-    virtual void reset(J3DColorBlock*);                  // _0C
+-    virtual void patch();                                // _10
+-    virtual void patchMatColor();                        // _14
+-    virtual void patchLight();                           // _18
+-    virtual void diff(u32);                              // _1C
+-    virtual void diffMatColor();                         // _20
+-    virtual void diffLight();                            // _24
+-    virtual u32 countDLSize();                           // _28
+-    virtual JBlockType getType();                        // _2C (weak)
+-    virtual void setMatColor(u32, const J3DGXColor*);    // _30 (weak)
+-    virtual void setMatColor(u32, J3DGXColor);           // _34 (weak)
+-    virtual J3DGXColor* getMatColor(u32);                // _38 (weak)
+-    virtual void setAmbColor(u32, const J3DGXColor*);    // _3C (weak)
+-    virtual void setAmbColor(u32, J3DGXColor);           // _40 (weak)
+-    virtual J3DGXColor* getAmbColor(u32);                // _44 (weak)
+-    virtual void setColorChanNum(u8);                    // _48 (weak)
+-    virtual void setColorChanNum(const u8*);             // _4C (weak)
+-    virtual u8 getColorChanNum() const;                  // _50 (weak)
+-    virtual void setColorChan(u32, const J3DColorChan&); // _54 (weak)
+-    virtual void setColorChan(u32, const J3DColorChan*); // _58 (weak)
+-    virtual J3DColorChan* getColorChan(u32);             // _5C (weak)
+-    virtual void setLight(u32, J3DLightObj*);            // _60 (weak)
+-    virtual J3DLightObj* getLight(u32);                  // _64 (weak)
+-    virtual void setCullMode(const u8*);                 // _68 (weak)
+-    virtual void setCullMode(u8);                        // _6C (weak)
+-    virtual u8 getCullMode() const;                      // _70 (weak)
+-    virtual u32 getMatColorOffset() const;               // _74 (weak)
+-    virtual u32 getColorChanOffset() const;              // _78 (weak)
+-    virtual void setMatColorOffset(u32);                 // _7C (weak)
+-    virtual void setColorChanOffset(u32);                // _80 (weak)
+-    virtual ~J3DColorBlockLightOn() {};                  // _84 (weak)
+-
+-    void initialize();
+-
+-    // _00 = VTBL
+-    J3DGXColor mMaterialColors[2];  // _04
+-    J3DGXColor mAmbientColors[2];   // _0C
+-    u8 mColorChannelNum;            // _14
+-    u8 _15;                         // _15
+-    J3DColorChan mColorChannels[4]; // _16
+-    J3DLightObj* mLights[8];        // _20
+-    u8 mCullMode;                   // _40
+-    u32 mMaterialColorOffset;       // _44
+-    u32 mColorChannelOffset;        // _48
++    J3DGXColor colors[2];
++    J3DColorChan channels[4];
++    u8 count,cull;
++    u8 getCullMode() const{return cull;}
++    void setCullMode(u8 v){cull=v;}
++    u8 getColorChanNum() const{return count;}
++    J3DColorChan *getColorChan(u32 i){return i<4?channels+i:nullptr;}
++    J3DGXColor *getMatColor(u32 i){return i<2?colors+i:nullptr;}
+ };
+-
+-struct J3DColorBlockNull : public J3DColorBlock {
+-    virtual JBlockType getType();    // _2C (weak)
+-    virtual ~J3DColorBlockNull() { } // _84 (weak)
+-
+-    // _00 = VTBL
+-};
+-
+ #endif
+diff --git before/include/JSystem/J3D/J3DDrawBuffer.h after/include/JSystem/J3D/J3DDrawBuffer.h
+index bea4d0f..bb9d178 100644
+--- before/include/JSystem/J3D/J3DDrawBuffer.h
++++ after/include/JSystem/J3D/J3DDrawBuffer.h
+@@ -76,5 +76,6 @@ struct J3DDrawBuffer
+     f32 mZRatio;                // _18
+     Mtx *mZMtx;                    // _1C
+-    J3DPacket *mCallBackPacket; // _20
++    J3DPacket *mCallBackPacket;
++    unsigned generation; // _20
+ };
+ 
+diff --git before/include/JSystem/J3D/J3DMaterial.h after/include/JSystem/J3D/J3DMaterial.h
+index 4c156f9..1aa56c7 100644
+--- before/include/JSystem/J3D/J3DMaterial.h
++++ after/include/JSystem/J3D/J3DMaterial.h
+@@ -157,5 +157,6 @@ struct J3DMaterial
+     J3DMaterialAnm *mAnm;             // _3C
+     J3DCurrentMtx mCurrentMtx;         // _40
+-    J3DDisplayListObj *mSharedDLObj; // _48
++    J3DDisplayListObj *mSharedDLObj;
++    struct DDNativeMaterial *native = nullptr; // _48
+ };
+ 
+@@ -220,5 +221,5 @@ struct J3DMaterialTable
+ 
+     J3DErrType allocTexMtxAnimator(J3DAnmTextureSRTKey *, J3DTexMtxAnm **);
+-    void entryTexMtxAnimator(J3DAnmTextureSRTKey *);
++    J3DErrType entryTexMtxAnimator(J3DAnmTextureSRTKey *);
+     void removeTexMtxAnimator(J3DAnmTextureSRTKey *);
+ 
+diff --git before/include/JSystem/J3D/J3DModel.h after/include/JSystem/J3D/J3DModel.h
+index 7b7fc9b..e8d60c6 100644
+--- before/include/JSystem/J3D/J3DModel.h
++++ after/include/JSystem/J3D/J3DModel.h
+@@ -147,5 +147,5 @@ struct J3DModel
+     virtual void calcDiffTexMtx(); // _18
+     virtual void viewCalc();       // _1C
+-    virtual ~J3DModel() {}         // _20 (weak)
++    virtual ~J3DModel();         // _20 (weak)
+ 
+     void initialize();
+diff --git before/include/JSystem/J3D/J3DPE.h after/include/JSystem/J3D/J3DPE.h
+index 0e679ab..d668960 100644
+--- before/include/JSystem/J3D/J3DPE.h
++++ after/include/JSystem/J3D/J3DPE.h
+@@ -58,201 +58,8 @@ struct J3DFog {
+  */
+ struct J3DPEBlock {
+-    virtual void reset(J3DPEBlock*);                // _08 (weak)
+-    virtual void load() = 0;                        // _0C
+-    virtual void patch();                           // _10 (weak)
+-    virtual void diff(unsigned long);               // _14 (weak)
+-    virtual void diffFog();                         // _18 (weak)
+-    virtual void diffBlend();                       // _1C (weak)
+-    virtual u32 countDLSize();                      // _20 (weak)
+-    virtual JBlockType getType() = 0;               // _24
+-    virtual void setFog(J3DFog);                    // _28 (weak)
+-    virtual void setFog(J3DFog*);                   // _2C (weak)
+-    virtual J3DFog* getFog();                       // _30 (weak)
+-    virtual void setAlphaComp(const J3DAlphaComp*); // _34 (weak)
+-    virtual void setAlphaComp(const J3DAlphaComp&); // _38 (weak)
+-    virtual J3DAlphaComp* getAlphaComp();           // _3C (weak)
+-    virtual void setBlend(const J3DBlend*);         // _40 (weak)
+-    virtual void setBlend(const J3DBlend&);         // _44 (weak)
+-    virtual J3DBlend* getBlend();                   // _48 (weak)
+-    virtual void setZMode(const J3DZMode*);         // _4C (weak)
+-    virtual void setZMode(J3DZMode);                // _50 (weak)
+-    virtual J3DZMode* getZMode();                   // _54 (weak)
+-    virtual void setZCompLoc(const unsigned char*); // _58 (weak)
+-    virtual void setZCompLoc(unsigned char);        // _5C (weak)
+-    virtual u8 getZCompLoc() const;                 // _60 (weak)
+-    virtual void setDither(const unsigned char*);   // _64 (weak)
+-    virtual void setDither(unsigned char);          // _68 (weak)
+-    virtual u8 getDither() const;                   // _6C (weak)
+-    virtual u32 getFogOffset() const;               // _70 (weak)
+-    virtual void setFogOffset(unsigned long);       // _74 (weak)
+-    virtual ~J3DPEBlock() { }                       // _78 (weak)
++    J3DZMode depth;
++    J3DFog fog;
++    J3DZMode *getZMode(){return &depth;}
++    J3DFog *getFog(){return &fog;}
+ };
+-
+-struct J3DPEBlockFogOff : public J3DPEBlock {
+-    virtual void reset(J3DPEBlock*);                // _08
+-    virtual void load();                            // _0C
+-    virtual void diff(unsigned long);               // _14 (weak)
+-    virtual void diffBlend();                       // _1C
+-    virtual u32 countDLSize();                      // _20
+-    virtual JBlockType getType();                   // _24 (weak)
+-    virtual void setAlphaComp(const J3DAlphaComp*); // _34 (weak)
+-    virtual void setAlphaComp(const J3DAlphaComp&); // _38 (weak)
+-    virtual J3DAlphaComp* getAlphaComp();           // _3C (weak)
+-    virtual void setBlend(const J3DBlend*);         // _40 (weak)
+-    virtual void setBlend(const J3DBlend&);         // _44 (weak)
+-    virtual J3DBlend* getBlend();                   // _48 (weak)
+-    virtual void setZMode(const J3DZMode*);         // _4C (weak)
+-    virtual void setZMode(J3DZMode);                // _50 (weak)
+-    virtual J3DZMode* getZMode();                   // _54 (weak)
+-    virtual void setZCompLoc(const unsigned char*); // _58 (weak)
+-    virtual void setZCompLoc(unsigned char);        // _5C (weak)
+-    virtual u8 getZCompLoc() const;                 // _60 (weak)
+-    virtual void setDither(const unsigned char*);   // _64 (weak)
+-    virtual void setDither(unsigned char);          // _68 (weak)
+-    virtual u8 getDither() const;                   // _6C (weak)
+-    virtual ~J3DPEBlockFogOff() { }                 // _78 (weak)
+-
+-    void initialize();
+-
+-    J3DAlphaComp mAlphaComp; // _04
+-    J3DBlend mBlend;         // _08
+-    J3DZMode mZMode;         // _0C
+-    u8 _0E;                  // _0E
+-    u8 mDither;              // _0F
+-};
+-
+-struct J3DPEBlockFull : public J3DPEBlock {
+-    virtual void reset(J3DPEBlock*);  // _08
+-    virtual void load();              // _0C
+-    virtual void patch();             // _10
+-    virtual void diff(unsigned long); // _14
+-    virtual void diffFog();           // _18
+-    virtual void diffBlend();         // _1C
+-    virtual u32 countDLSize();        // _20
+-    /**
+-     * @reifiedAddress{800816D0}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual JBlockType getType() // _24 (weak)
+-    {
+-        return JBT_PEFull;
+-    }
+-    virtual void setFog(J3DFog);                    // _28 (weak)
+-    virtual void setFog(J3DFog*);                   // _2C (weak)
+-    virtual J3DFog* getFog();                       // _30 (weak)
+-    virtual void setAlphaComp(const J3DAlphaComp*); // _34 (weak)
+-    virtual void setAlphaComp(const J3DAlphaComp&); // _38 (weak)
+-    virtual J3DAlphaComp* getAlphaComp();           // _3C (weak)
+-    virtual void setBlend(const J3DBlend*);         // _40 (weak)
+-    virtual void setBlend(const J3DBlend&);         // _44 (weak)
+-    virtual J3DBlend* getBlend();                   // _48 (weak)
+-    virtual void setZMode(const J3DZMode*);         // _4C (weak)
+-    virtual void setZMode(J3DZMode);                // _50 (weak)
+-    virtual J3DZMode* getZMode();                   // _54 (weak)
+-    virtual void setZCompLoc(const unsigned char*); // _58 (weak)
+-    virtual void setZCompLoc(unsigned char);        // _5C (weak)
+-    virtual u8 getZCompLoc() const;                 // _60 (weak)
+-    /**
+-     * @reifiedAddress{80081910}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual void setDither(const unsigned char* dither) // _64 (weak)
+-    {
+-        mDither = *dither;
+-    }
+-    /**
+-     * @reifiedAddress{80081908}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual void setDither(unsigned char dither) // _68 (weak)
+-    {
+-        mDither = dither;
+-    }
+-    /**
+-     * @reifiedAddress{8008191C}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual u8 getDither() const // _6C (weak)
+-    {
+-        return mDither;
+-    }
+-    /**
+-     * @reifiedAddress{80081924}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual u32 getFogOffset() const // _70 (weak)
+-    {
+-        return mFogOffset;
+-    }
+-    /**
+-     * @reifiedAddress{8008192C}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual void setFogOffset(unsigned long fogOffset) // _74 (weak)
+-    {
+-        mFogOffset = fogOffset;
+-    }
+-    /**
+-     * @reifiedAddress{80081934}
+-     * @reifiedFile{JSystem/J3D/J3DMatBlock.cpp}
+-     */
+-    virtual ~J3DPEBlockFull() {}; // _78 (weak)
+-
+-    void initialize();
+-
+-    J3DFog mFog;             // _04
+-    J3DAlphaComp mAlphaComp; // _30
+-    J3DBlend mBlend;         // _34
+-    J3DZMode mZMode;         // _38
+-    u8 _3A;                  // _3A
+-    u8 mDither;              // _3B
+-    u32 mFogOffset;          // _3C
+-};
+-
+-/**
+- * @size{0x4}
+- */
+-struct J3DPEBlockNull : public J3DPEBlock {
+-    virtual void load() { } // _0C (weak)
+-    /**
+-     * @reifiedAddress{8006F448}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual JBlockType getType() // _24 (weak)
+-    {
+-        return JBT_PENull;
+-    }
+-    virtual ~J3DPEBlockNull() { } // _78 (weak)
+-};
+-
+-/**
+- * @size{0x4}
+- */
+-struct J3DPEBlockOpa : public J3DPEBlock {
+-    virtual void load();          // _0C
+-    virtual u32 countDLSize();    // _20
+-    virtual JBlockType getType(); // _24 (weak)
+-    virtual ~J3DPEBlockOpa() { }  // _78 (weak)
+-};
+-
+-/**
+- * @size{0x4}
+- */
+-struct J3DPEBlockTexEdge : public J3DPEBlock {
+-    virtual void load();             // _0C
+-    virtual u32 countDLSize();       // _20
+-    virtual JBlockType getType();    // _24 (weak)
+-    virtual ~J3DPEBlockTexEdge() { } // _78 (weak)
+-};
+-
+-/**
+- * @size{0x4}
+- */
+-struct J3DPEBlockXlu : public J3DPEBlock {
+-    virtual void load();          // _0C
+-    virtual u32 countDLSize();    // _20
+-    virtual JBlockType getType(); // _24 (weak)
+-    virtual ~J3DPEBlockXlu() { }  // _78 (weak)
+-};
+-
+ #endif
+diff --git before/include/JSystem/J3D/J3DPacket.h after/include/JSystem/J3D/J3DPacket.h
+index 7508eb1..23c0fa7 100644
+--- before/include/JSystem/J3D/J3DPacket.h
++++ after/include/JSystem/J3D/J3DPacket.h
+@@ -136,5 +136,6 @@ struct J3DMatPacket : public J3DDrawPacket {
+     u32 mDiffFlag;                    // _34
+     J3DTexture* mTexture;             // _38
+-    J3DMaterialAnm* mMaterialAnm;     // _3C
++    J3DMaterialAnm* mMaterialAnm;
++    struct DDQueuedState *queued;     // _3C
+ };
+ 
+diff --git before/include/JSystem/J3D/J3DShape.h after/include/JSystem/J3D/J3DShape.h
+index 9575172..1e9ad14 100644
+--- before/include/JSystem/J3D/J3DShape.h
++++ after/include/JSystem/J3D/J3DShape.h
+@@ -113,5 +113,8 @@ struct J3DShape
+     J3DJos32Tree *mTree2;          // _5C, TP has this as Mtx33** mNrmMtx
+     u32 *mCurrentViewNumber;      // _60
+-    int mBumpMtxOffset;              // _64
++    int mBumpMtxOffset;
++    const struct DDMesh *nativeMesh = nullptr;
++    struct J3DMtxBuffer *nativeBuffer = nullptr;
++              // _64
+ };
+ 
+diff --git before/include/JSystem/J3D/J3DTevBlock.h after/include/JSystem/J3D/J3DTevBlock.h
+index 5a8eed4..17fd785 100644
+--- before/include/JSystem/J3D/J3DTevBlock.h
++++ after/include/JSystem/J3D/J3DTevBlock.h
+@@ -8,459 +8,16 @@
+ 
+ struct J3DTevBlock {
+-    virtual void reset(J3DTevBlock*);                      // _08 (weak)
+-    virtual void load();                                   // _0C (weak)
+-    virtual void diff(u32);                                // _10
+-    virtual void diffTexNo() { }                           // _14 (weak)
+-    virtual void diffTevReg() { }                          // _18 (weak)
+-    virtual void diffTexCoordScale() { }                   // _1C (weak)
+-    virtual void diffTevStage() { }                        // _20 (weak)
+-    virtual void diffTevStageIndirect() { }                // _24 (weak)
+-    virtual void patch() { }                               // _28 (weak)
+-    virtual void patchTexNo() { }                          // _2C (weak)
+-    virtual void patchTevReg() { }                         // _30 (weak)
+-    virtual void patchTexNoAndTexCoordScale() { }          // _34 (weak)
+-    virtual void ptrToIndex()    = 0;                      // _38 (weak)
+-    virtual void indexToPtr()    = 0;                      // _3C (weak)
+-    virtual JBlockType getType() = 0;                      // _40 (weak)
+-    virtual u32 countDLSize();                             // _44 (weak)
+-    virtual void setTexNo(u32 index, const u16* texNo) { } // _48 (weak)
+-    /**
+-     * @reifiedAddress{8006A360}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialAnm.cpp}
+-     */
+-    virtual void setTexNo(u32 index, u16 texNo) { }                     // _4C (weak)
+-    virtual u16 getTexNo(u32 index) const { return 0xFFFF; }            // _50 (weak)
+-    virtual void setTevOrder(u32 index, const J3DTevOrder* order) { }   // _54 (weak)
+-    virtual void setTevOrder(u32 index, J3DTevOrder order) { }          // _58 (weak)
+-    virtual J3DTevOrder* getTevOrder(u32 index) { return nullptr; }     // _5C (weak)
+-    virtual void setTevColor(u32 index, const J3DGXColorS10* color) { } // _60 (weak)
+-    virtual void setTevColor(u32 index, J3DGXColorS10 color) { }        // _64 (weak)
+-    /**
+-     * @reifiedAddress{8006A358}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialAnm.cpp}
+-     */
+-    virtual J3DGXColorS10 *getTevColor(u32 index) { return nullptr; } // _68 (weak)
+-    virtual void setTevKColor(u32 index, const J3DGXColor* color) { } // _6C (weak)
+-    virtual void setTevKColor(u32 index, J3DGXColor color) { }        // _70 (weak)
+-    /**
+-     * @reifiedAddress{8006A350}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialAnm.cpp}
+-     */
+-    virtual J3DGXColor* getTevKColor(u32 index) { return nullptr; }               // _74 (weak)
+-    virtual void setTevKColorSel(u32 index, const u8* sel) { }                    // _78 (weak)
+-    virtual void setTevKColorSel(u32 index, u8 sel) { }                           // _7C (weak)
+-    virtual GXTevKColorSel getTevKColorSel(u32 index) { return GX_TEV_KCSEL_K0; } // _80 (weak)
+-    virtual void setTevKAlphaSel(u32 index, const u8* sel) { }                    // _84 (weak)
+-    virtual void setTevKAlphaSel(u32 index, u8 sel) { }                           // _88 (weak)
+-    virtual u8 getTevKAlphaSel(u32 index) { return 0; }                           // _8C (weak)
+-    virtual void setTevStageNum(const u8* stageNum) { }                           // _90 (weak)
+-    virtual void setTevStageNum(u8 stageNum) { }                                  // _94 (weak)
+-    /**
+-     * @reifiedAddress{800602C8}
+-     * @reifiedFile{JSystem/J3D/J3DPacket.cpp}
+-     */
+-    virtual u8 getTevStageNum() const { return 1; };                                  // _98 (weak)
+-    virtual void setTevStage(u32 index, const J3DTevStage* stage) { }                 // _9C (weak)
+-    virtual void setTevStage(u32 index, J3DTevStage stage) { }                        // _A0 (weak)
+-    virtual J3DTevStage* getTevStage(u32 index);                                      // _A4 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, const J3DTevSwapModeInfo* info) { }    // _A8 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, J3DTevSwapModeInfo info) { }           // _AC (weak)
+-    virtual void setTevSwapModeTable(u32 index, const J3DTevSwapModeTable* table) { } // _B0 (weak)
+-    virtual void setTevSwapModeTable(u32 index, J3DTevSwapModeTable table) { }        // _B4 (weak)
+-    virtual J3DTevSwapModeTable* getTevSwapModeTable(u32 index) { return nullptr; }   // _B8 (weak)
+-    virtual void setIndTevStage(u32 index, const J3DIndTevStage* stage) { }           // _BC (weak)
+-    virtual void setIndTevStage(u32 index, J3DIndTevStage stage) { }                  // _C0 (weak)
+-    virtual J3DIndTevStage* getIndTevStage(u32 index) { return nullptr; }             // _C4 (weak)
+-    virtual u32 getTexNoOffset() const { return 0; }                                  // _C8 (weak)
+-    virtual u32 getTevRegOffset() const { return 0; }                                 // _CC (weak)
+-    virtual void setTexNoOffset(u32 offset);                                          // _D0 (weak)
+-    virtual void setTevRegOffset(u32 offset);                                         // _D4 (weak)
+-    virtual ~J3DTevBlock() { }                                                        // _D8 (weak)
+-
+-    void indexToPtr_private(u32);
+-
+-    u32 mTexNoOffset; // _04
+-};
+-
+-struct J3DTevBlock1 : public J3DTevBlock {
+-    inline J3DTevBlock1() { initialize(); }
+-
+-    virtual void reset(J3DTevBlock*);                                    // _08
+-    virtual void load();                                                 // _0C
+-    virtual void diffTexNo();                                            // _14
+-    virtual void diffTevReg();                                           // _18
+-    virtual void diffTexCoordScale();                                    // _1C
+-    virtual void diffTevStage();                                         // _20
+-    virtual void diffTevStageIndirect();                                 // _24
+-    virtual void patch();                                                // _28
+-    virtual void patchTexNo();                                           // _2C
+-    virtual void patchTevReg();                                          // _30
+-    virtual void patchTexNoAndTexCoordScale();                           // _34
+-    virtual void ptrToIndex();                                           // _38 (weak)
+-    virtual void indexToPtr();                                           // _3C (weak)
+-    virtual JBlockType getType();                                        // _40 (weak)
+-    virtual u32 countDLSize();                                           // _44
+-    virtual void setTexNo(u32 index, const u16* texNo);                  // _48 (weak)
+-    virtual void setTexNo(u32 index, u16 texNo);                         // _4C (weak)
+-    virtual u16 getTexNo(u32 index) const;                               // _50 (weak)
+-    virtual void setTevOrder(u32 index, const J3DTevOrder* order);       // _54 (weak)
+-    virtual void setTevOrder(u32 index, J3DTevOrder order);              // _58 (weak)
+-    virtual J3DTevOrder* getTevOrder(u32 index);                         // _5C (weak)
+-    virtual void setTevStageNum(const u8* stageNum);                     // _90 (weak)
+-    virtual void setTevStageNum(u8 stageNum);                            // _94 (weak)
+-    virtual u8 getTevStageNum() const;                                   // _98 (weak)
+-    virtual void setTevStage(u32 index, const J3DTevStage* stage);       // _9C (weak)
+-    virtual void setTevStage(u32 index, J3DTevStage stage);              // _A0 (weak)
+-    virtual J3DTevStage* getTevStage(u32 index);                         // _A4 (weak)
+-    virtual void setIndTevStage(u32 index, const J3DIndTevStage* stage); // _BC (weak)
+-    virtual void setIndTevStage(u32 index, J3DIndTevStage stage);        // _C0 (weak)
+-    virtual J3DIndTevStage* getIndTevStage(u32 index);                   // _C4 (weak)
+-    virtual u32 getTexNoOffset() const;                                  // _C8 (weak)
+-    virtual ~J3DTevBlock1();                                             // _D8 (weak)
+-
+-    void initialize();
+-
+-    u16 mTexIndices[1];           // _08
+-    J3DTevOrder mOrders[1];       // _0A
+-    J3DTevStage mStages[1];       // _0E
+-    u8 _16[2];                    // _16
+-    J3DIndTevStage mIndStages[1]; // _18
+-};
+-
+-/**
+- * @size{0x6C}
+- */
+-struct J3DTevBlock2 : public J3DTevBlock {
+-    inline J3DTevBlock2() { initialize(); }
+-
+-    virtual void reset(J3DTevBlock*);                                              // _08
+-    virtual void load();                                                           // _0C
+-    virtual void diffTexNo();                                                      // _14
+-    virtual void diffTevReg();                                                     // _18
+-    virtual void diffTexCoordScale();                                              // _1C
+-    virtual void diffTevStage();                                                   // _20
+-    virtual void diffTevStageIndirect();                                           // _24
+-    virtual void patch();                                                          // _28
+-    virtual void patchTexNo();                                                     // _2C
+-    virtual void patchTevReg();                                                    // _30
+-    virtual void patchTexNoAndTexCoordScale();                                     // _34
+-    virtual void ptrToIndex();                                                     // _38 (weak)
+-    virtual void indexToPtr();                                                     // _3C (weak)
+-    virtual JBlockType getType();                                                  // _40 (weak)
+-    virtual u32 countDLSize();                                                     // _44
+-    virtual void setTexNo(u32 index, const u16* texNo);                            // _48 (weak)
+-    virtual void setTexNo(u32 index, u16 texNo);                                   // _4C (weak)
+-    virtual u16 getTexNo(u32 index) const;                                         // _50 (weak)
+-    virtual void setTevOrder(u32 index, const J3DTevOrder* order);                 // _54 (weak)
+-    virtual void setTevOrder(u32 index, J3DTevOrder order);                        // _58 (weak)
+-    virtual J3DTevOrder* getTevOrder(u32 index);                                   // _5C (weak)
+-    virtual void setTevColor(u32 index, const J3DGXColorS10* color);               // _60 (weak)
+-    virtual void setTevColor(u32 index, J3DGXColorS10 color);                      // _64 (weak)
+-    virtual J3DGXColorS10* getTevColor(u32 index);                                 // _68 (weak)
+-    virtual void setTevKColor(u32 index, const J3DGXColor* color);                 // _6C (weak)
+-    virtual void setTevKColor(u32 index, J3DGXColor color);                        // _70 (weak)
+-    virtual J3DGXColor* getTevKColor(u32 index);                                   // _74 (weak)
+-    virtual void setTevKColorSel(u32 index, const u8* sel);                        // _78 (weak)
+-    virtual void setTevKColorSel(u32 index, u8 sel);                               // _7C (weak)
+-    virtual GXTevKColorSel getTevKColorSel(u32 index);                             // _80 (weak)
+-    virtual void setTevKAlphaSel(u32 index, const u8* sel);                        // _84 (weak)
+-    virtual void setTevKAlphaSel(u32 index, u8 sel);                               // _88 (weak)
+-    virtual u8 getTevKAlphaSel(u32 index);                                         // _8C (weak)
+-    virtual void setTevStageNum(const u8* stageNum);                               // _90 (weak)
+-    virtual void setTevStageNum(u8 stageNum);                                      // _94 (weak)
+-    virtual u8 getTevStageNum() const;                                             // _98 (weak)
+-    virtual void setTevStage(u32 index, const J3DTevStage* stage);                 // _9C (weak)
+-    virtual void setTevStage(u32 index, J3DTevStage stage);                        // _A0 (weak)
+-    virtual J3DTevStage* getTevStage(u32 index);                                   // _A4 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, const J3DTevSwapModeInfo* info);    // _A8 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, J3DTevSwapModeInfo info);           // _AC (weak)
+-    virtual void setTevSwapModeTable(u32 index, const J3DTevSwapModeTable* table); // _B0 (weak)
+-    virtual void setTevSwapModeTable(u32 index, J3DTevSwapModeTable table);        // _B4 (weak)
+-    virtual J3DTevSwapModeTable* getTevSwapModeTable(u32 index);                   // _B8 (weak)
+-    virtual void setIndTevStage(u32 index, const J3DIndTevStage* stage);           // _BC (weak)
+-    virtual void setIndTevStage(u32 index, J3DIndTevStage stage);                  // _C0 (weak)
+-    virtual J3DIndTevStage* getIndTevStage(u32 index);                             // _C4 (weak)
+-    virtual u32 getTexNoOffset() const;                                            // _C8 (weak)
+-    virtual u32 getTevRegOffset() const;                                           // _CC (weak)
+-    virtual void setTevRegOffset(u32 offset);                                      // _D4 (weak)
+-    virtual ~J3DTevBlock2();                                                       // _D8 (weak)
+-
+-    void initialize();
+-
+-    u16 mTexIndices[2];                     // _08
+-    J3DTevOrder mOrders[2];                 // _0C
+-    J3DGXColorS10 mColors[4];               // _14
+-    u8 mStageNum;                           // _34
+-    J3DTevStage mStages[2];                 // _35
+-    J3DGXColor mKColors[4];                 // _45
+-    u8 mKColorSels[2];                      // _55
+-    u8 mKAlphaSels[2];                      // _57
+-    J3DTevSwapModeTable mSwapModeTables[4]; // _59
+-    u8 _5D[3];                              // _5D
+-    J3DIndTevStage mIndStages[2];           // _60
+-    u32 mRegOffset;                         // _68
+-};
+-
+-/**
+- * @size{0x94}
+- */
+-struct J3DTevBlock4 : public J3DTevBlock {
+-    inline J3DTevBlock4() { initialize(); }
+-
+-    virtual void reset(J3DTevBlock*);                                              // _08
+-    virtual void load();                                                           // _0C
+-    virtual void diffTexNo();                                                      // _14
+-    virtual void diffTevReg();                                                     // _18
+-    virtual void diffTexCoordScale();                                              // _1C
+-    virtual void diffTevStage();                                                   // _20
+-    virtual void diffTevStageIndirect();                                           // _24
+-    virtual void patch();                                                          // _28
+-    virtual void patchTexNo();                                                     // _2C
+-    virtual void patchTevReg();                                                    // _30
+-    virtual void patchTexNoAndTexCoordScale();                                     // _34
+-    virtual void ptrToIndex();                                                     // _38 (weak)
+-    virtual void indexToPtr();                                                     // _3C (weak)
+-    virtual JBlockType getType();                                                  // _40 (weak)
+-    virtual u32 countDLSize();                                                     // _44
+-    virtual void setTexNo(u32 index, const u16* texNo);                            // _48 (weak)
+-    virtual void setTexNo(u32 index, u16 texNo);                                   // _4C (weak)
+-    virtual u16 getTexNo(u32 index) const;                                         // _50 (weak)
+-    virtual void setTevOrder(u32 index, const J3DTevOrder* order);                 // _54 (weak)
+-    virtual void setTevOrder(u32 index, J3DTevOrder order);                        // _58 (weak)
+-    virtual J3DTevOrder* getTevOrder(u32 index);                                   // _5C (weak)
+-    virtual void setTevColor(u32 index, const J3DGXColorS10* color);               // _60 (weak)
+-    virtual void setTevColor(u32 index, J3DGXColorS10 color);                      // _64 (weak)
+-    virtual J3DGXColorS10* getTevColor(u32 index);                                 // _68 (weak)
+-    virtual void setTevKColor(u32 index, const J3DGXColor* color);                 // _6C (weak)
+-    virtual void setTevKColor(u32 index, J3DGXColor color);                        // _70 (weak)
+-    virtual J3DGXColor* getTevKColor(u32 index);                                   // _74 (weak)
+-    virtual void setTevKColorSel(u32 index, const u8* sel);                        // _78 (weak)
+-    virtual void setTevKColorSel(u32 index, u8 sel);                               // _7C (weak)
+-    virtual GXTevKColorSel getTevKColorSel(u32 index);                             // _80 (weak)
+-    virtual void setTevKAlphaSel(u32 index, const u8* sel);                        // _84 (weak)
+-    virtual void setTevKAlphaSel(u32 index, u8 sel);                               // _88 (weak)
+-    virtual u8 getTevKAlphaSel(u32 index);                                         // _8C (weak)
+-    virtual void setTevStageNum(const u8* stageNum);                               // _90 (weak)
+-    virtual void setTevStageNum(u8 stageNum);                                      // _94 (weak)
+-    virtual u8 getTevStageNum() const;                                             // _98 (weak)
+-    virtual void setTevStage(u32 index, const J3DTevStage* stage);                 // _9C (weak)
+-    virtual void setTevStage(u32 index, J3DTevStage stage);                        // _A0 (weak)
+-    virtual J3DTevStage* getTevStage(u32 index);                                   // _A4 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, const J3DTevSwapModeInfo* info);    // _A8 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, J3DTevSwapModeInfo info);           // _AC (weak)
+-    virtual void setTevSwapModeTable(u32 index, const J3DTevSwapModeTable* table); // _B0 (weak)
+-    virtual void setTevSwapModeTable(u32 index, J3DTevSwapModeTable table);        // _B4 (weak)
+-    virtual J3DTevSwapModeTable* getTevSwapModeTable(u32 index);                   // _B8 (weak)
+-    virtual void setIndTevStage(u32 index, const J3DIndTevStage* stage);           // _BC (weak)
+-    virtual void setIndTevStage(u32 index, J3DIndTevStage stage);                  // _C0 (weak)
+-    virtual J3DIndTevStage* getIndTevStage(u32 index);                             // _C4 (weak)
+-    virtual u32 getTexNoOffset() const;                                            // _C8 (weak)
+-    virtual u32 getTevRegOffset() const;                                           // _CC (weak)
+-    virtual void setTevRegOffset(u32 offset);                                      // _D4 (weak)
+-    virtual ~J3DTevBlock4();                                                       // _D8 (weak)
+-
+-    void initialize();
+-
+-    u16 mTexIndices[4];                     // _08
+-    J3DTevOrder mOrders[4];                 // _10
+-    u8 mStageNum;                           // _20
+-    J3DTevStage mStages[4];                 // _21
+-    u8 _41;                                 // _41
+-    J3DGXColorS10 mColors[4];               // _42
+-    J3DGXColor mKColors[4];                 // _62
+-    u8 mKColorSels[4];                      // _72
+-    u8 mKAlphaSels[4];                      // _76
+-    J3DTevSwapModeTable mSwapModeTables[4]; // _7A
+-    u8 _7E[2];                              // _7E
+-    J3DIndTevStage mIndStages[4];           // _80
+-    u32 mRegOffset;                         // _90
+-};
+-
+-/**
+- * @size{0x174}
+- */
+-struct J3DTevBlock16 : public J3DTevBlock {
+-    inline J3DTevBlock16() { initialize(); }
+-
+-    virtual void reset(J3DTevBlock*);                                // _08
+-    virtual void load();                                             // _0C
+-    virtual void diffTexNo();                                        // _14
+-    virtual void diffTevReg();                                       // _18
+-    virtual void diffTexCoordScale();                                // _1C
+-    virtual void diffTevStage();                                     // _20
+-    virtual void diffTevStageIndirect();                             // _24
+-    virtual void patch();                                            // _28
+-    virtual void patchTexNo();                                       // _2C
+-    virtual void patchTevReg();                                      // _30
+-    virtual void patchTexNoAndTexCoordScale();                       // _34
+-    virtual void ptrToIndex();                                       // _38
+-    virtual void indexToPtr();                                       // _3C (weak)
+-    virtual JBlockType getType();                                    // _40 (weak)
+-    virtual u32 countDLSize();                                       // _44
+-    virtual void setTexNo(u32 index, const u16* texNo);              // _48 (weak)
+-    virtual void setTexNo(u32 index, u16 texNo);                     // _4C (weak)
+-    virtual u16 getTexNo(u32 index) const;                           // _50 (weak)
+-    virtual void setTevOrder(u32 index, const J3DTevOrder* order);   // _54 (weak)
+-    virtual void setTevOrder(u32 index, J3DTevOrder order);          // _58 (weak)
+-    virtual J3DTevOrder* getTevOrder(u32 index);                     // _5C (weak)
+-    virtual void setTevColor(u32 index, const J3DGXColorS10* color); // _60 (weak)
+-    virtual void setTevColor(u32 index, J3DGXColorS10 color);        // _64 (weak)
+-    /**
+-     * @reifiedAddress{8006A358}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialAnm.cpp}
+-     */
+-    virtual J3DGXColorS10* getTevColor(u32 index);                 // _68 (weak)
+-    virtual void setTevKColor(u32 index, const J3DGXColor* color); // _6C (weak)
+-    virtual void setTevKColor(u32 index, J3DGXColor color);        // _70 (weak)
+-    /**
+-     * @reifiedAddress{8006A350}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialAnm.cpp}
+-     */
+-    virtual J3DGXColor* getTevKColor(u32 index);                                   // _74 (weak)
+-    virtual void setTevKColorSel(u32 index, const u8* sel);                        // _78 (weak)
+-    virtual void setTevKColorSel(u32 index, u8 sel);                               // _7C (weak)
+-    virtual GXTevKColorSel getTevKColorSel(u32 index);                             // _80 (weak)
+-    virtual void setTevKAlphaSel(u32 index, const u8* sel);                        // _84 (weak)
+-    virtual void setTevKAlphaSel(u32 index, u8 sel);                               // _88 (weak)
+-    virtual u8 getTevKAlphaSel(u32 index);                                         // _8C (weak)
+-    virtual void setTevStageNum(const u8* stageNum);                               // _90 (weak)
+-    virtual void setTevStageNum(u8 stageNum);                                      // _94 (weak)
+-    virtual u8 getTevStageNum() const;                                             // _98 (weak)
+-    virtual void setTevStage(u32 index, const J3DTevStage* stage);                 // _9C (weak)
+-    virtual void setTevStage(u32 index, J3DTevStage stage);                        // _A0 (weak)
+-    virtual J3DTevStage* getTevStage(u32 index);                                   // _A4 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, const J3DTevSwapModeInfo* info);    // _A8 (weak)
+-    virtual void setTevSwapModeInfo(u32 index, J3DTevSwapModeInfo info);           // _AC (weak)
+-    virtual void setTevSwapModeTable(u32 index, const J3DTevSwapModeTable* table); // _B0 (weak)
+-    virtual void setTevSwapModeTable(u32 index, J3DTevSwapModeTable table);        // _B4 (weak)
+-    virtual J3DTevSwapModeTable* getTevSwapModeTable(u32 index);                   // _B8 (weak)
+-    virtual void setIndTevStage(u32 index, const J3DIndTevStage* stage);           // _BC (weak)
+-    virtual void setIndTevStage(u32 index, J3DIndTevStage stage);                  // _C0 (weak)
+-    virtual J3DIndTevStage* getIndTevStage(u32 index);                             // _C4 (weak)
+-    virtual u32 getTexNoOffset() const;                                            // _C8 (weak)
+-    virtual u32 getTevRegOffset() const;                                           // _CC (weak)
+-    virtual void setTevRegOffset(u32 offset);                                      // _D4 (weak)
+-    virtual ~J3DTevBlock16();                                                      // _D8 (weak)
+-
+-    void initialize();
+-
+-    u16 mTexIndices[8];                     // _08
+-    J3DTevOrder mOrders[16];                // _18
+-    u8 mStageNum;                           // _58
+-    J3DTevStage mStages[16];                // _59
+-    u8 _D9;                                 // _D9
+-    J3DGXColorS10 mColors[4];               // _DA
+-    J3DGXColor mKColors[4];                 // _FA
+-    u8 mKColorSels[0x10];                   // _10A
+-    u8 mKAlphaSels[0x10];                   // _11A
+-    J3DTevSwapModeTable mSwapModeTables[4]; // _12A
+-    u8 _12E[2];                             // _12E
+-    J3DIndTevStage mIndStages[16];          // _130
+-    u32 mRegOffset;                         // _170
+-};
+-
+-/**
+- * @size{0x8}
+- */
+-struct J3DTevBlockNull : public J3DTevBlock {
+-    inline J3DTevBlockNull()
+-        : J3DTevBlock()
+-    {
+-        initialize();
+-    }
+-
+-    /**
+-     * @reifiedAddress{8006F4B0}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual void reset(J3DTevBlock*) {}; // _08 (weak)
+-    /**
+-     * @reifiedAddress{8006F4B4}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual void ptrToIndex() {}; // _38 (weak)
+-    /**
+-     * @reifiedAddress{8006F4B8}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual void indexToPtr() { indexToPtr_private(mTexNoOffset); }; // _3C (weak)
+-    /**
+-     * @reifiedAddress{8006F4DC}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual JBlockType getType() { return JBT_TevNull; } // _40 (weak)
+-    /**
+-     * @reifiedAddress{8006F4E8}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual ~J3DTevBlockNull() {}; // _D8 (weak)
+-
+-    void initialize();
+-};
+-
+-/**
+- * @size{0xD8}
+- */
+-struct J3DTevBlockPatched : public J3DTevBlock {
+-    virtual void reset(J3DTevBlock*);                                    // _08
+-    virtual void load();                                                 // _0C (weak)
+-    virtual void diffTexNo();                                            // _14
+-    virtual void diffTevReg();                                           // _18
+-    virtual void diffTexCoordScale();                                    // _1C
+-    virtual void diffTevStage();                                         // _20
+-    virtual void diffTevStageIndirect();                                 // _24
+-    virtual void patch();                                                // _28
+-    virtual void patchTexNo();                                           // _2C
+-    virtual void patchTevReg();                                          // _30
+-    virtual void patchTexNoAndTexCoordScale();                           // _34
+-    virtual void ptrToIndex();                                           // _38
+-    virtual void indexToPtr();                                           // _3C (weak)
+-    virtual JBlockType getType();                                        // _40 (weak)
+-    virtual u32 countDLSize();                                           // _44
+-    virtual void setTexNo(u32 index, const u16* texNo);                  // _48 (weak)
+-    virtual void setTexNo(u32 index, u16 texNo);                         // _4C (weak)
+-    virtual u16 getTexNo(u32 index) const;                               // _50 (weak)
+-    virtual void setTevOrder(u32 index, const J3DTevOrder* order);       // _54 (weak)
+-    virtual void setTevOrder(u32 index, J3DTevOrder order);              // _58 (weak)
+-    virtual J3DTevOrder* getTevOrder(u32 index);                         // _5C (weak)
+-    virtual void setTevColor(u32 index, const J3DGXColorS10* color);     // _60 (weak)
+-    virtual void setTevColor(u32 index, J3DGXColorS10 color);            // _64 (weak)
+-    virtual J3DGXColorS10* getTevColor(u32 index);                       // _68 (weak)
+-    virtual void setTevKColor(u32 index, const J3DGXColor* color);       // _6C (weak)
+-    virtual void setTevKColor(u32 index, J3DGXColor color);              // _70 (weak)
+-    virtual J3DGXColor* getTevKColor(u32 index);                         // _74 (weak)
+-    virtual void setTevKColorSel(u32 index, const u8* sel);              // _78 (weak)
+-    virtual void setTevKColorSel(u32 index, u8 sel);                     // _7C (weak)
+-    virtual GXTevKColorSel getTevKColorSel(u32 index);                   // _80 (weak)
+-    virtual void setTevStageNum(const u8* stageNum);                     // _90 (weak)
+-    virtual void setTevStageNum(u8 stageNum);                            // _94 (weak)
+-    virtual u8 getTevStageNum() const;                                   // _98 (weak)
+-    virtual void setTevStage(u32 index, const J3DTevStage* stage);       // _9C (weak)
+-    virtual void setTevStage(u32 index, J3DTevStage stage);              // _A0 (weak)
+-    virtual J3DTevStage* getTevStage(u32 index);                         // _A4 (weak)
+-    virtual void setIndTevStage(u32 index, const J3DIndTevStage* stage); // _BC (weak)
+-    virtual void setIndTevStage(u32 index, J3DIndTevStage stage);        // _C0 (weak)
+-    virtual J3DIndTevStage* getIndTevStage(u32 index);                   // _C4 (weak)
+-    virtual u32 getTexNoOffset() const;                                  // _C8 (weak)
+-    virtual u32 getTevRegOffset() const;                                 // _CC (weak)
+-    virtual void setTevRegOffset(u32 offset);                            // _D4 (weak)
+-    virtual ~J3DTevBlockPatched();                                       // _D8 (weak)
+-
+-    void initialize();
+-
+-    u16 mTexIndices[8];           // _08
+-    J3DTevOrder mOrders[8];       // _18
+-    J3DTevStage mStages[8];       // _38
+-    J3DIndTevStage mIndStages[8]; // _78
+-    J3DGXColorS10 mColors[4];     // _98
+-    J3DGXColor mKColors[4];       // _B8
+-    u8 _C8[0x8];                  // _C8
+-    u8 mStageNum;                 // _D0
+-    u32 mRegOffset;               // _D4
++    u16 textures[8];
++    J3DGXColorS10 colors[4];
++    J3DGXColor constants[4];
++    u16 getTexNo(u32 i) const{return i<8?textures[i]:0xffff;}
++    void setTexNo(u32 i,u16 v){if(i<8)textures[i]=v;}
++    void setTexNo(u32 i,const u16 *v){if(v)setTexNo(i,*v);}
++    J3DGXColorS10 *getTevColor(u32 i){return i<4?colors+i:nullptr;}
++    void setTevColor(u32 i,const J3DGXColorS10 &v){if(i<4)colors[i]=v;}
++    void setTevColor(u32 i,const J3DGXColorS10 *v){if(v)setTevColor(i,*v);}
++    J3DGXColor *getTevKColor(u32 i){return i<4?constants+i:nullptr;}
++    void setTevKColor(u32 i,const J3DGXColor &v){if(i<4)constants[i]=v;}
++    void setTevKColor(u32 i,const J3DGXColor *v){if(v)setTevKColor(i,*v);}
+ };
+-
+-void loadTexNo(u32, const u16&);
+-bool isTexNoReg(void*);
+-u16 getTexNoReg(void*);
+-
+ #endif
+diff --git before/include/JSystem/J3D/J3DTexGenBlock.h after/include/JSystem/J3D/J3DTexGenBlock.h
+index aa1a458..bdad28a 100644
+--- before/include/JSystem/J3D/J3DTexGenBlock.h
++++ after/include/JSystem/J3D/J3DTexGenBlock.h
+@@ -9,153 +9,10 @@ struct J3DTexMtx;
+ 
+ struct J3DTexGenBlock {
+-    virtual void reset(J3DTexGenBlock*);                             // _08 (weak)
+-    virtual void calc(const f32 (*)[4])                         = 0; // _0C
+-    virtual void calcWithoutViewMtx(const f32 (*)[4])           = 0; // _10
+-    virtual void calcPostTexMtx(const f32 (*)[4])               = 0; // _14
+-    virtual void calcPostTexMtxWithoutViewMtx(const f32 (*)[4]) = 0; // _18
+-    virtual void load()                                         = 0; // _1C
+-    virtual void patch()                                        = 0; // _20
+-    virtual void diff(u32)                                      = 0; // _24
+-    virtual void diffTexMtx()                                   = 0; // _28
+-    virtual void diffTexGen()                                   = 0; // _2C
+-    virtual u32 countDLSize();                                       // _30 (weak)
+-    virtual JBlockType getType() = 0;                                // _34
+-    virtual void setTexGenNum(const u32*);                           // _38 (weak)
+-    virtual void setTexGenNum(u32);                                  // _3C (weak)
+-    /**
+-     * @reifiedAddress{800602D0}
+-     * @reifiedFile{JSystem/J3D/J3DPacket.cpp}
+-     */
+-    virtual u32 getTexGenNum() const // _40 (weak)
+-    {
+-        return 0;
+-    }
+-    virtual void setTexCoord(u32, const J3DTexCoord*); // _44 (weak)
+-    virtual J3DTexCoord* getTexCoord(u32);             // _48 (weak)
+-    virtual void setTexMtx(u32, J3DTexMtx*);           // _4C (weak)
+-    virtual J3DTexMtx* getTexMtx(u32);                 // _50 (weak)
+-    virtual void setNBTScale(const J3DNBTScale*);      // _54 (weak)
+-    virtual void setNBTScale(J3DNBTScale);             // _58 (weak)
+-    virtual J3DNBTScale* getNBTScale();                // _5C (weak)
+-    virtual u32 getTexMtxOffset() const;               // _60 (weak)
+-    virtual void setTexMtxOffset(u32);                 // _64 (weak)
+-    /**
+-     * @reifiedAddress{80061A24}
+-     * @reifiedFile{JSystem/J3D/J3DMaterial.cpp}
+-     */
+-    virtual ~J3DTexGenBlock() {}; // _68 (weak)
+-
+-    // VTBL _00
+-};
+-
+-/**
+- * @size{0x4}
+- */
+-struct J3DTexGenBlockNull : public J3DTexGenBlock {
+-    virtual void calc(const f32 (*)[4]);                         // _0C (weak)
+-    virtual void calcWithoutViewMtx(const f32 (*)[4]);           // _10 (weak)
+-    virtual void calcPostTexMtx(const f32 (*)[4]);               // _14 (weak)
+-    virtual void calcPostTexMtxWithoutViewMtx(const f32 (*)[4]); // _18 (weak)
+-    virtual void load();                                         // _1C (weak)
+-    virtual void patch();                                        // _20 (weak)
+-    virtual void diff(u32);                                      // _24 (weak)
+-    virtual void diffTexMtx();                                   // _28 (weak)
+-    virtual void diffTexGen();                                   // _2C (weak)
+-    virtual JBlockType getType();                                // _34 (weak)
+-    /**
+-     * @reifiedAddress{8006F5FC}
+-     * @reifiedFile{JSystem/J3D/J3DMaterialFactory.cpp}
+-     */
+-    virtual ~J3DTexGenBlockNull() {}; // _68 (weak)
+-};
+-
+-struct J3DTexGenBlockPatched : public J3DTexGenBlock {
+-    inline J3DTexGenBlockPatched()
+-        : J3DTexGenBlock()
+-        , mTexCoords()
+-    {
+-        initialize();
+-    }
+-
+-    virtual void reset(J3DTexGenBlock*);                         // _08
+-    virtual void calc(const f32 (*)[4]);                         // _0C
+-    virtual void calcWithoutViewMtx(const f32 (*)[4]);           // _10
+-    virtual void calcPostTexMtx(const f32 (*)[4]);               // _14
+-    virtual void calcPostTexMtxWithoutViewMtx(const f32 (*)[4]); // _18
+-    virtual void load();                                         // _1C (weak)
+-    virtual void patch();                                        // _20
+-    virtual void diff(u32);                                      // _24
+-    virtual void diffTexMtx();                                   // _28
+-    virtual void diffTexGen();                                   // _2C
+-    virtual u32 countDLSize();                                   // _30
+-    virtual JBlockType getType();                                // _34 (weak)
+-    virtual void setTexGenNum(const u32*);                       // _38 (weak)
+-    virtual void setTexGenNum(u32);                              // _3C (weak)
+-    virtual u32 getTexGenNum() const;                            // _40 (weak)
+-    virtual void setTexCoord(u32, const J3DTexCoord*);           // _44 (weak)
+-    virtual J3DTexCoord* getTexCoord(u32);                       // _48 (weak)
+-    virtual void setTexMtx(u32, J3DTexMtx*);                     // _4C (weak)
+-    virtual J3DTexMtx* getTexMtx(u32);                           // _50 (weak)
+-    virtual u32 getTexMtxOffset() const;                         // _60 (weak)
+-    virtual void setTexMtxOffset(u32);                           // _64 (weak)
+-    /**
+-     * @reifiedAddress{800619A0}
+-     * @reifiedFile{JSystem/J3D/J3DMaterial.cpp}
+-     */
+-    virtual ~J3DTexGenBlockPatched() {}; // _68 (weak)
+-
+-    void initialize();
+-
+-    // VTBL _00
+-    u32 mTexgenCnt;             // _04
+-    J3DTexCoord mTexCoords[8];  // _08
+-    J3DTexMtx* mTexMatrices[8]; // _38
+-    u32 mDlistOffs;             // _58
+-};
+-
+-struct J3DTexGenBlockBasic : public J3DTexGenBlockPatched {
+-    inline J3DTexGenBlockBasic()
+-        : J3DTexGenBlockPatched()
+-        , mNbtScale()
+-    {
+-        initialize();
+-    }
+-
+-    virtual void reset(J3DTexGenBlock*);          // _08
+-    virtual void load();                          // _1C
+-    virtual void patch();                         // _20
+-    virtual u32 countDLSize();                    // _30
+-    virtual JBlockType getType();                 // _34 (weak)
+-    virtual void setNBTScale(const J3DNBTScale*); // _54 (weak)
+-    virtual void setNBTScale(J3DNBTScale);        // _58 (weak)
+-    virtual J3DNBTScale* getNBTScale();           // _5C (weak)
+-    virtual ~J3DTexGenBlockBasic() {};            // _68 (weak)
+-
+-    void initialize();
+-
+-    J3DNBTScale mNbtScale; // _5C
++    J3DTexCoord coord[8];
++    J3DTexMtx *matrices[10];
++    J3DNBTScale scale;
++    J3DTexCoord *getTexCoord(u32 i){return i<8?coord+i:nullptr;}
++    J3DTexMtx *getTexMtx(u32 i){return i<10?matrices[i]:nullptr;}
++    J3DNBTScale *getNBTScale(){return &scale;}
+ };
+-
+-struct J3DTexGenBlock4 : public J3DTexGenBlockPatched {
+-    inline J3DTexGenBlock4()
+-        : J3DTexGenBlockPatched()
+-        , mNbtScale()
+-    {
+-        initialize();
+-    }
+-    virtual void reset(J3DTexGenBlock*);          // _08
+-    virtual void load();                          // _1C
+-    virtual void patch();                         // _20
+-    virtual u32 countDLSize();                    // _30
+-    virtual JBlockType getType();                 // _34 (weak)
+-    virtual void setNBTScale(const J3DNBTScale*); // _54 (weak)
+-    virtual void setNBTScale(J3DNBTScale);        // _58 (weak)
+-    virtual J3DNBTScale* getNBTScale();           // _5C (weak)
+-    virtual ~J3DTexGenBlock4() {};                // _68 (weak)
+-
+-    void initialize();
+-
+-    J3DNBTScale mNbtScale; // _5C
+-};
+-
+ #endif
+diff --git before/include/JSystem/J3D/J3DTransform.h after/include/JSystem/J3D/J3DTransform.h
+index 7ce7521..8ffa8d1 100644
+--- before/include/JSystem/J3D/J3DTransform.h
++++ after/include/JSystem/J3D/J3DTransform.h
+@@ -30,18 +30,5 @@ inline void J3DPSMtx33Copy
+     register Mtx33 dst
+ )
+-{
+-    __asm {
+-        psq_l       fp4, 0(src),   0, 0
+-        psq_l       fp3, 8(src),   0, 0
+-        psq_l       fp2, 16(src),  0, 0
+-        psq_l       fp1, 24(src),  0, 0
+-        lfs         fp0, 32(src)
+-        psq_st      fp4, 0(dst),   0, 0
+-        psq_st      fp3, 8(dst),   0, 0
+-        psq_st      fp2, 16(dst),  0, 0
+-        psq_st      fp1, 24(dst),  0, 0
+-        stfs        fp0, 32(dst)
+-    }
+-}
++{ __builtin_memmove(dst,src,36); }
+ // clang-format on
+ 
+diff --git before/include/JSystem/JAudio/Interface/JAISe.h after/include/JSystem/JAudio/Interface/JAISe.h
+index e369ffb..a72395b 100644
+--- before/include/JSystem/JAudio/Interface/JAISe.h
++++ after/include/JSystem/JAudio/Interface/JAISe.h
+@@ -10,5 +10,5 @@
+ class JAISeMgr;
+ 
+-class JAISe : JASPoolAllocObject<JAISe>, public JSULink<JAISe>, public JAISound
++class JAISe : public JASPoolAllocObject<JAISe>, public JSULink<JAISe>, public JAISound
+ {
+ public:
+diff --git before/include/JSystem/JAudio/Interface/JAISound.h after/include/JSystem/JAudio/Interface/JAISound.h
+index 85032eb..bd164c2 100644
+--- before/include/JSystem/JAudio/Interface/JAISound.h
++++ after/include/JSystem/JAudio/Interface/JAISound.h
+@@ -64,13 +64,9 @@ public:
+         struct
+         {
+-            u8 mSectionId;
+-            u8 mGroupId;
+-            u8 b2;
+-            u8 b3;
++            u8 b3,b2,mGroupId,mSectionId;
+         } mBytes;
+         struct
+         {
+-            u16 mSoundType;
+-            u16 mShortId;
++            u16 mShortId,mSoundType;
+         } mAdvancedId; // Debug doesn't have an inline for referencing the short ID so I assume
+                        // it's similar to this
+@@ -287,5 +283,5 @@ public:
+ };
+ 
+-class JAISoundChild : JASPoolAllocObject<JAISoundChild>
++class JAISoundChild : public JASPoolAllocObject<JAISoundChild>
+ {
+ public:
+diff --git before/include/JSystem/JAudio/JAUAudioArchive.h after/include/JSystem/JAudio/JAUAudioArchive.h
+index 968684b..b7ce271 100644
+--- before/include/JSystem/JAudio/JAUAudioArchive.h
++++ after/include/JSystem/JAudio/JAUAudioArchive.h
+@@ -31,5 +31,5 @@ public:
+     u32 readU32_()
+     {
+-        u32 val = *(u32 *)mReadPtr;
++        const u8 *p=mReadPtr;u32 val=(u32(p[0])<<24)|(u32(p[1])<<16)|(u32(p[2])<<8)|p[3];
+         mReadPtr += 4;
+         return val;
+diff --git before/include/JSystem/JAudio/JAUSoundTable.h after/include/JSystem/JAudio/JAUSoundTable.h
+index 69c6a5e..9a001a2 100644
+--- before/include/JSystem/JAudio/JAUSoundTable.h
++++ after/include/JSystem/JAudio/JAUSoundTable.h
+@@ -130,5 +130,5 @@ struct JAUSoundTableGroup
+             return 0xff;
+         }
+-        return mTypeIds[index * 4];
++        return mTypeIds[index * 4+3];
+     }
+ 
+diff --git before/include/JSystem/JAudio/System/JASChannel.h after/include/JSystem/JAudio/System/JASChannel.h
+index f152a4e..d1a15a7 100644
+--- before/include/JSystem/JAudio/System/JASChannel.h
++++ after/include/JSystem/JAudio/System/JASChannel.h
+@@ -77,7 +77,7 @@ public:
+         struct
+         {
+-            u8 upper;
+-            u8 lower0 : 4;
+-            u8 lower1 : 4;
++            u16 lower1 : 4;
++            u16 lower0 : 4;
++            u16 upper : 8;
+         } parts;
+     };
+@@ -163,4 +163,5 @@ public:
+         int mPtr;          // 28, 104
+     } mWaveData;
++    JASOscillator::Data mReleaseData46[OSC_NUM];
+ 
+     static OSMessageQueue sBankDisposeMsgQ;
+diff --git before/include/JSystem/JAudio/System/JASHeapCtrl.h after/include/JSystem/JAudio/System/JASHeapCtrl.h
+index f248b01..922eff2 100644
+--- before/include/JSystem/JAudio/System/JASHeapCtrl.h
++++ after/include/JSystem/JAudio/System/JASHeapCtrl.h
+@@ -1,2 +1,3 @@
++class JKRHeap; namespace JASKernel { JKRHeap *getSystemHeap(); }
+ #ifndef JAUDIO_JASHEAPCTRL_H
+ #define JAUDIO_JASHEAPCTRL_H
+@@ -45,15 +46,15 @@ struct JASMemPool : public JASGenericMemPool
+ 
+     int getTotalMemCount() const {
+-        JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock(*this);
++        typename JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock lock(*this);
+         return JASGenericMemPool::getTotalMemCount();
+     }
+ 
+     int getFreeMemCount() const {
+-        JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock(*this);
++        typename JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock lock(*this);
+         return JASGenericMemPool::getFreeMemCount();
+     }
+ 
+     void newMemPool(int count) {
+-        JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock(*this);
++        typename JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock lock(*this);
+         JASGenericMemPool::newMemPool(sizeof(T), count);
+     }
+@@ -62,5 +63,5 @@ struct JASMemPool : public JASGenericMemPool
+ #line 187
+         JUT_ASSERT(n == sizeof(T));
+-        JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock(*this);
++        typename JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock lock(*this);
+         JASGenericMemPool::free(p, n);
+     }
+@@ -69,5 +70,5 @@ struct JASMemPool : public JASGenericMemPool
+     {
+         JUT_ASSERT(n == sizeof(T));
+-        JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock(*this);
++        typename JASThreadingModel::SingleThreaded<JASMemPoolT>::Lock lock(*this);
+         return (T*)JASGenericMemPool::alloc(n); // evil cast fixes stuff
+     }
+@@ -233,10 +234,10 @@ struct JASPoolAllocObject
+     }
+ 
+-    static void operator delete(void *mem, u32 n)
++    static void operator delete(void *mem, __SIZE_TYPE__ n)
+     {
+         memPool_.free(mem, n);
+     }
+ 
+-    static void *operator new(u32 n) {
++    static void *operator new(__SIZE_TYPE__ n) {
+         return memPool_.alloc(n);
+     }
+@@ -288,9 +289,9 @@ struct JASPoolAllocObject_MultiThreaded
+     }
+ 
+-    static void *operator new(u32 n)
++    static void *operator new(__SIZE_TYPE__ n)
+     {
+         return memPool_.alloc(n);
+     }
+-    static void operator delete(void *mem, u32 n)
++    static void operator delete(void *mem, __SIZE_TYPE__ n)
+     {
+         memPool_.free(mem, n);
+diff --git before/include/JSystem/JAudio/System/JASSeqReader.h after/include/JSystem/JAudio/System/JASSeqReader.h
+index 5d497ae..5cbd572 100644
+--- before/include/JSystem/JAudio/System/JASSeqReader.h
++++ after/include/JSystem/JAudio/System/JASSeqReader.h
+@@ -29,5 +29,5 @@ public:
+     u32 get24(u32 offset) const
+     {
+-        return (*(u32 *)((u8 *)mBase + offset - 1)) & 0xffffff;
++        const u8 *p=mBase+offset;return (u32(p[0])<<16)|(u32(p[1])<<8)|p[2];
+     }
+ 
+@@ -35,20 +35,17 @@ public:
+     void *getAddr(u32 offset) { return (u8 *)mBase + offset; }
+     u8 getByte(u32 offset) const { return *(mBase + offset); }
+-    u16 get16(u32 offset) const { return *(u16 *)((u8 *)mBase + offset); }
+-    u32 get32(u32 offset) const { return *(u32 *)((u8 *)mBase + offset); }
++    u16 get16(u32 offset) const { const u8 *p=mBase+offset;return (u16(p[0])<<8)|p[1]; }
++    u32 get32(u32 offset) const { const u8 *p=mBase+offset;return (u32(p[0])<<24)|(u32(p[1])<<16)|(u32(p[2])<<8)|p[3]; }
+     u8 *getCur() { return mReadPtr; }
+     u8 readByte() { return *mReadPtr++; }
+     u32 read16()
+     {
+-        u16 *tmp = (u16 *)mReadPtr;
++        const u8 *tmp=mReadPtr;
+         mReadPtr += 2;
+-        return *tmp;
++        return (u16(tmp[0])<<8)|tmp[1];
+     }
+     u32 read24()
+     {
+-        mReadPtr--;
+-        u32 *tmp = (u32 *)mReadPtr;
+-        mReadPtr += 4;
+-        return *tmp & 0x00ffffff;
++        const u8 *p=mReadPtr;mReadPtr+=3;return (u32(p[0])<<16)|(u32(p[1])<<8)|p[2];
+     }
+     u16 getLoopCount() const { 
+diff --git before/include/JSystem/JAudio/System/JASTrack.h after/include/JSystem/JAudio/System/JASTrack.h
+index 1ca9e5e..b683689 100644
+--- before/include/JSystem/JAudio/System/JASTrack.h
++++ after/include/JSystem/JAudio/System/JASTrack.h
+@@ -220,5 +220,5 @@ public:
+     JASRegisterParam mRegisterParam;   // 080
+ #ifndef __clang__
+-    union {
++    union MoveStorage { MoveStorage():array{}{} 
+         struct {
+ #endif
+diff --git before/include/JSystem/JGeometry/Matrix.h after/include/JSystem/JGeometry/Matrix.h
+index c1cc3b9..4d1a0af 100644
+--- before/include/JSystem/JGeometry/Matrix.h
++++ after/include/JSystem/JGeometry/Matrix.h
+@@ -158,10 +158,10 @@ namespace JGeometry {
+ 
+         void setEulerXYZ(f32 x, f32 y, f32 z) { // fabricated? might actually exist
+-            f32 cr = std::cosf(x); // f26
+-            f32 cp = std::cosf(y); // f31
+-            f32 cy = std::cosf(z); // f30
+-            f32 sr = std::sinf(x);   // f29
+-            f32 sp = std::sinf(y); // f28
+-            f32 sy = std::sinf(z); // f7
++            f32 cr = ::cosf(x); // f26
++            f32 cp = ::cosf(y); // f31
++            f32 cy = ::cosf(z); // f30
++            f32 sr = ::sinf(x);   // f29
++            f32 sp = ::sinf(y); // f28
++            f32 sy = ::sinf(z); // f7
+ 
+             // ???
+@@ -356,5 +356,5 @@ namespace JGeometry {
+             this->ref(0, 3) = (rLookAt[0][3] * this->mMtx[0][0]) - (rLookAt[1][3] * this->mMtx[0][1]) + rLookAt[2][3] * this->mMtx[0][2];
+             this->ref(1, 3) = (rLookAt[0][3] * this->mMtx[1][0]) - (rLookAt[1][3] * this->mMtx[1][1]) + rLookAt[2][3] * this->mMtx[1][2];
+-            this->ref(2, 3) = (rLookAt[0][3] * this->mMtx[2][0]) - (rLookAt[1][3] * this->mMtx[2][1]) + rLookAt[0][3] * this->mMtx[2][2];
++            this->ref(2, 3) = (rLookAt[0][3] * this->mMtx[2][0]) - (rLookAt[1][3] * this->mMtx[2][1]) + rLookAt[2][3] * this->mMtx[2][2];
+         }
+ 
+diff --git before/include/JSystem/JGeometry/Quat.h after/include/JSystem/JGeometry/Quat.h
+index def4532..5d6db2c 100644
+--- before/include/JSystem/JGeometry/Quat.h
++++ after/include/JSystem/JGeometry/Quat.h
+@@ -14,5 +14,5 @@ namespace JGeometry {
+     struct TQuat4 : public TVec4< T > {
+     public:
+-        TQuat4() {}
++        using TVec4<T>::x; using TVec4<T>::y; using TVec4<T>::z; using TVec4<T>::w; TQuat4() {}
+         TQuat4(f32 _x, f32 _y, f32 _z, f32 _w)
+         {
+@@ -120,5 +120,5 @@ namespace JGeometry {
+ 
+             // clang-format off
+-            JGeometry::TQuat4f q;
++            JGeometry::TQuat4<f32> q;
+             q.x =  w *  0 + y * vz - z * vy + w * vx;
+             q.y = -x * vz + y *  0 + z * vx + w * vy;
+@@ -126,5 +126,5 @@ namespace JGeometry {
+             q.w = -x * vx - y * vy - z * vz + w *  0;
+ 
+-            JGeometry::TQuat4f q2;
++            JGeometry::TQuat4<f32> q2;
+             q2.x =  q.x *  w + q.y * -z - q.z * -y + q.w * -x;
+             q2.y = -q.x * -z + q.y *  w + q.z * -x + q.w * -y;
+@@ -149,8 +149,8 @@ namespace JGeometry {
+         void slerp(const TQuat4 &other, f32 t) {
+             // Normalize both quaternions
+-            TQuat4f q1;
++            TQuat4<f32> q1;
+             q1.normalize(*this);
+ 
+-            TQuat4f q2;
++            TQuat4<f32> q2;
+             q2.normalize(other);
+ 
+diff --git before/include/JSystem/JGeometry/Util.h after/include/JSystem/JGeometry/Util.h
+index 17b229a..7aa23b8 100644
+--- before/include/JSystem/JGeometry/Util.h
++++ after/include/JSystem/JGeometry/Util.h
+@@ -33,22 +33,8 @@ namespace JGeometry {
+ 
+         static f32 sqrt(f32 x)
+-        {
+-            if (x <= 0.0f)
+-                return x;
+-
+-            f32 y = __frsqrte(x);
+-            y = 0.5f * y * (3.0f - (x * (y * y)));
+-            return x * y;
+-        }
++        { return x>0 ? __builtin_sqrtf(x) : x; }
+ 
+         static f32 inv_sqrt(f32 x)
+-        {
+-            if (x <= 0.0f)
+-                return x;
+-            
+-            f32 y = __frsqrte(x);
+-            y = 0.5f * y * (3.0f - (x * (y * y)));
+-            return y;
+-        }
++        { return x>0 ? 1.f/__builtin_sqrtf(x) : x; }
+ 
+         static T one() { return (T)1; }
+diff --git before/include/JSystem/JGeometry/Vec.h after/include/JSystem/JGeometry/Vec.h
+index 807349e..25918d3 100644
+--- before/include/JSystem/JGeometry/Vec.h
++++ after/include/JSystem/JGeometry/Vec.h
+@@ -7,48 +7,11 @@
+ namespace JGeometry {
+     inline void setTVec3f(register const f32 *src, register f32 *dst)
+-    {
+-#ifdef __MWERKS__
+-        register f32 xy, z;
+-        __asm {
+-            // clang-format off
+-            psq_l xy, 0(src), 0, 0
+-            lfs z, 8(src)
+-            psq_st xy, 0(dst), 0, 0
+-            stfs z, 8(dst)
+-            // clang-format on
+-        }
+-#endif
+-    }
++    { for(int i=0;i<3;i++)dst[i]=src[i]; }
+ 
+     inline void negateInternal(register const f32 *src, register f32 *dst)
+-    {
+-#ifdef __MWERKS__
+-        register f32 xy;
+-        __asm {
+-            // clang-format off
+-            psq_l xy, 0(src), 0, 0
+-            ps_neg xy, xy
+-            psq_st xy, 0(dst), 0, 0
+-            // clang-format on
+-        }
+-        dst[2] = -src[2];
+-#endif
+-    }
++    { for(int i=0;i<3;i++)dst[i]=-src[i]; }
+ 
+     inline void mulInternal(register const f32 *vec1, register const f32 *vec2, register f32 *dst) 
+-    {
+-#ifdef __MWERKS__
+-        register f32 xy1, xy2, res;
+-        __asm {
+-            // clang-format off
+-            psq_l xy1, 0(vec1), 0, 0
+-            psq_l xy2, 0(vec2), 0, 0
+-            ps_mul res, xy1, xy2
+-            psq_st res, 0(dst), 0, 0
+-            // clang-format on
+-        }
+-        dst[2] = vec1[2] * vec2[2];
+-#endif
+-    }
++    { for(int i=0;i<3;i++)dst[i]=vec1[i]*vec2[i]; }
+ 
+     template <typename T>
+@@ -419,5 +382,5 @@ namespace JGeometry {
+         void scale(T val);
+ 
+-        TVec3<T>& xyz() { return (JGeometry::TVec3f&)*this; }
++        TVec3<T>& xyz() { return (JGeometry::TVec3<T>&)*this; }
+     };
+ 
+@@ -435,6 +398,6 @@ namespace JGeometry {
+     // These need to be specialized or explicitly instantiated here to emit them in the right order in RaceMgr, and
+     // MWCC doesn't allow explicitly instantiating template constructors, so they're probably both specialized
+-    template <> template <> inline TVec3f::TVec3(f32 X, f32 Y, f32 Z) { set(X, Y, Z); }
+-    template <> template <> inline void TVec3f::set(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = Z; }
++
++
+ }
+ 
+diff --git before/include/JSystem/JMath/Inline.h after/include/JSystem/JMath/Inline.h
+index 7a2b1e4..5e224f1 100644
+--- before/include/JSystem/JMath/Inline.h
++++ after/include/JSystem/JMath/Inline.h
+@@ -7,82 +7,13 @@
+ namespace JMathInlineVEC {
+ inline void PSVECAdd(register const Vec* vec1, register const Vec* vec2, register Vec* dst)
+-{
+-	register f32 v1xy, v2xy, d1xy, v1z, v2z, d1z;
+-	// clang-format off
+-	__asm {            
+-		psq_l     v1xy, 0(vec1), 0, 0
+-		psq_l     v2xy, 0(vec2), 0, 0
+-		ps_add    d1xy, v1xy, v2xy
+-		psq_st    d1xy, 0(dst), 0, 0
+-		
+-		psq_l     v1z,   8(vec1), 1, 0
+-		psq_l     v2z,   8(vec2), 1, 0
+-		ps_add    d1z, v1z, v2z
+-		psq_st    d1z,  8(dst), 1, 0
+-	}
+-	// clang-format on
+-}
++{ dst->x = vec1->x + vec2->x; dst->y = vec1->y + vec2->y; dst->z = vec1->z + vec2->z; }
+ inline void PSVECSubtract(register const Vec* vec1, register const Vec* vec2, register Vec* dst)
+-{
+-	// clang-format off
+-	register f32 v1xy, v2xy, dxy, v1z, v2z, dz;
+-	__asm {
+-		psq_l     v1xy, 0(vec1), 0, 0
+-		psq_l     v2xy, 0(vec2), 0, 0
+-		ps_sub    dxy, v1xy, v2xy
+-		psq_st    dxy, 0(dst), 0, 0
+-		
+-		psq_l     v1z,   8(vec1), 1, 0
+-		psq_l     v2z,   8(vec2), 1, 0
+-		ps_sub    dz, v1z, v2z
+-		psq_st    dz,  8(dst), 1, 0            
+-	}
+-	// clang-format on
+-}
++{ dst->x = vec1->x - vec2->x; dst->y = vec1->y - vec2->y; dst->z = vec1->z - vec2->z; }
+ inline void PSVECScale(register const Vec* src, register Vec* dst, register f32 scalar)
+-{
+-	// clang-format off
+-	register f32 vxy, vz, rxy, rz;
+-	__asm {
+-		
+-		psq_l       vxy, 0(src), 0, 0
+-		psq_l       vz,  8(src), 1, 0
+-		ps_muls0    rxy, vxy, scalar
+-		psq_st      rxy, 0(dst), 0, 0
+-		ps_muls0    rz,  vz,  scalar                        
+-		psq_st      rz,  8(dst), 1, 0
+-	}
+-	// clang-format on
+-}
++{ dst->x = src->x * scalar; dst->y = src->y * scalar; dst->z = src->z * scalar; }
+ inline f32 PSVECDotProduct(register const Vec* vec1, register const Vec* vec2)
+-{
+-	register f32 dp, v1yz, v2yz, v2xy, v1xy;
+-	// clang-format off
+-	__asm {            
+-		psq_l    v1yz, 4(vec1), 0, 0
+-		psq_l    v2yz, 4(vec2), 0, 0
+-		ps_mul   v1yz, v1yz, v2yz
+-		psq_l    v1xy, 0(vec1), 0, 0
+-		psq_l    v2xy, 0(vec2), 0, 0
+-		ps_madd  v2yz, v1xy, v2xy, v1yz
+-		ps_sum0  dp, v2yz, v1yz, v1yz
+-	}
+-	// clang-format on
+-	return dp;
+-}
++{ return (vec1->x*vec2->x + vec1->y*vec2->y) + vec1->z*vec2->z; }
+ inline f32 PSVECSquareMag(register const Vec* src)
+-{
+-	register f32 xy, z, ret;
+-	// clang-format off
+-	__asm {
+-		psq_l xy, 0(src), 0, 0
+-		ps_mul xy, xy, xy
+-		lfs z, 8(src)            
+-		ps_madd ret, z, z, xy
+-		ps_sum0 ret, ret, xy, xy            
+-	}
+-	// clang-format on
+-	return ret;
+-}
++{ return (src->z*src->z + src->x*src->x) + src->y*src->y; }
+ } // namespace JMathInlineVEC
+ 
+diff --git before/include/JSystem/JMath/JMath.h after/include/JSystem/JMath/JMath.h
+index 4e182cb..67b996a 100644
+--- before/include/JSystem/JMath/JMath.h
++++ after/include/JSystem/JMath/JMath.h
+@@ -14,29 +14,5 @@ namespace JMath
+ {
+     inline void gekko_ps_copy12(register void *pDest, register const void *pSrc)
+-    {
+-        register f32 rxxyx;
+-        register f32 rzxtx;
+-        register f32 rxyyy;
+-        register f32 rzyty;
+-        register f32 rxzyz;
+-        register f32 rzztz;
+-        
+-        __asm {
+-            // clang-format off
+-            psq_l     rxxyx, 0(pSrc), 0, 0
+-            psq_l     rzxtx, 8(pSrc), 0, 0
+-            psq_l     rxyyy, 0x10(pSrc), 0, 0
+-            psq_l     rzyty, 0x18(pSrc), 0, 0
+-            psq_l     rxzyz, 0x20(pSrc), 0, 0
+-            psq_l     rzztz, 0x28(pSrc), 0, 0
+-            psq_st    rxxyx, 0(pDest), 0, 0
+-            psq_st    rzxtx, 8(pDest), 0, 0
+-            psq_st    rxyyy, 0x10(pDest), 0, 0
+-            psq_st    rzyty, 0x18(pDest), 0, 0
+-            psq_st    rxzyz, 0x20(pDest), 0, 0
+-            psq_st    rzztz, 0x28(pDest), 0, 0
+-            // clang-format on
+-        }
+-    }
++    { __builtin_memmove(pDest,pSrc,48); }
+ 
+     template <typename T>
+@@ -112,5 +88,5 @@ namespace JMath
+             }
+             mTable[0] = 0.0f;
+-            mTable2[0] = TAngleConstant_<f32>::RADIAN_DEG180() / 4;
++            mTable[1024] = TAngleConstant_<f32>::RADIAN_DEG180() / 4;
+         }
+ 
+@@ -175,6 +151,6 @@ namespace JMath
+         }
+ 
+-        f32 mTable[1024];
+-        f32 mTable2[8];
++        f32 mTable[1025];
++        f32 mTable2[7];
+     };
+ 
+@@ -263,44 +239,11 @@ inline f32 JMASSin(s16 v) { return JMASinShort(v); }
+ inline f32 JMAHermiteInterpolation(register f32 p1, register f32 p2, register f32 p3, register f32 p4, register f32 p5, register f32 p6,
+                                    register f32 p7)
+-{
+-    register f32 ff25;
+-    register f32 ff31;
+-    register f32 ff30;
+-    register f32 ff29;
+-    register f32 ff28;
+-    register f32 ff27;
+-    register f32 ff26;
+-    // clang-format off
+-    __asm {
+-        fsubs   ff31, p1, p2
+-        fsubs   ff30, p5, p2
+-        fdivs   ff29, ff31, ff30
+-        fmuls   ff28,ff29,ff29
+-        fadds   ff25,ff29,ff29
+-        fsubs   ff27,ff28,ff29
+-        fsubs   ff30, p3, p6
+-        fmsubs  ff26,ff25,ff27,ff28
+-        fmadds  ff25,p4,ff27,p4
+-        fmadds  ff26,ff26,ff30,p3
+-        fmadds  ff25,p7,ff27,ff25
+-        fmsubs  ff25,ff29,p4,ff25
+-        fnmsubs ff25,ff31,ff25,ff26
+-
+-    }
+-    // clang-format on
+-    return ff25;
+-}
++{ 
++            const f32 delta=p1-p2, t=delta/(p5-p2), t2=t*t, q=t2-t;
++            const f32 value=((t+t)*q-t2)*(p3-p6)+p3;
++            return value-delta*(t*p4-(p7*q+(p4*q+p4))); }
+ 
+ inline f32 JMAFastSqrt(register f32 x)
+-{
+-    register f32 recip;
+-
+-    if (x > 0.0f)
+-    {
+-        __asm { frsqrte recip, x }
+-        return recip * x;
+-    }
+-    return x;
+-}
++{ return x>0 ? __builtin_sqrtf(x) : x; }
+ 
+ void JMAEulerToQuat(s16, s16, s16, Quaternion *);
+diff --git before/include/JSystem/JSupport/JSUList.h after/include/JSystem/JSupport/JSUList.h
+index 303cc71..1436ba1 100644
+--- before/include/JSystem/JSupport/JSUList.h
++++ after/include/JSystem/JSupport/JSUList.h
+@@ -170,17 +170,17 @@ public:
+     ~JSUTree() {}
+ 
+-    bool appendChild(JSUTree<T> *child) { return append(child); }
+-    bool prependChild(JSUTree<T> *child) { return prepend(child); }
+-    bool removeChild(JSUTree<T> *child) { return remove(child); }
+-    bool insertChild(JSUTree<T> *before, JSUTree<T> *child) { return insert(before, child); }
++    bool appendChild(JSUTree<T> *child) { return this->append(child); }
++    bool prependChild(JSUTree<T> *child) { return this->prepend(child); }
++    bool removeChild(JSUTree<T> *child) { return this->remove(child); }
++    bool insertChild(JSUTree<T> *before, JSUTree<T> *child) { return this->insert(before, child); }
+ 
+     JSUTree<T> *getEndChild() const { return nullptr; }
+-    JSUTree<T> *getFirstChild() const { return (JSUTree<T> *)getFirstLink(); }
+-    JSUTree<T> *getLastChild() const { return (JSUTree<T> *)getLastLink(); }
+-    JSUTree<T> *getNextChild() const { return (JSUTree<T> *)mNext; }
+-    JSUTree<T> *getPrevChild() const { return (JSUTree<T> *)mPrev; }
+-    u32 getNumChildren() const { return mLinkCount; } // In TP Debug getNumLinks() gets called here, however that kills something in JKRHeap::find(inline depth?)
+-    T *getObject() const { return (T *)mData; }
+-    JSUTree<T> *getParent() const { return (JSUTree<T> *)mPtrList; }
++    JSUTree<T> *getFirstChild() const { return (JSUTree<T> *)this->getFirstLink(); }
++    JSUTree<T> *getLastChild() const { return (JSUTree<T> *)this->getLastLink(); }
++    JSUTree<T> *getNextChild() const { return (JSUTree<T> *)this->mNext; }
++    JSUTree<T> *getPrevChild() const { return (JSUTree<T> *)this->mPrev; }
++    u32 getNumChildren() const { return this->mLinkCount; } // In TP Debug getNumLinks() gets called here, however that kills something in JKRHeap::find(inline depth?)
++    T *getObject() const { return (T *)this->mData; }
++    JSUTree<T> *getParent() const { return (JSUTree<T> *)this->mPtrList; }
+ };
+ 
+diff --git before/include/JSystem/JUtility/JUTAssert.h after/include/JSystem/JUtility/JUTAssert.h
+index 76f0c75..a6e0fae 100644
+--- before/include/JSystem/JUtility/JUTAssert.h
++++ after/include/JSystem/JUtility/JUTAssert.h
+@@ -88,4 +88,6 @@ JUTAssertion::setWarningMessage_f(1, __FILE__, __LINE__, __VA_ARGS__);
+ #define JUT_WARNING(...)
+ #define JUT_WARNING_F(...)
++#define JUT_WARNING_F1(...) JUT_WARNING_F2(__VA_ARGS__)
++#define JUT_WARNING_F3(...) JUT_WARNING_F2(__VA_ARGS__)
+ #define JUT_WARNING_F2(...) // remove condintional?
+ #define JUT_CRITICAL_WARNING_F(...)
+diff --git before/include/JSystem/JUtility/JUTFont.h after/include/JSystem/JUtility/JUTFont.h
+index a252223..f5dfa22 100644
+--- before/include/JSystem/JUtility/JUTFont.h
++++ after/include/JSystem/JUtility/JUTFont.h
+@@ -140,4 +140,11 @@ struct JUTRomFont : public JUTFont
+ };
+ 
++template<class T> struct DDFontBE {
++    T bytes;
++    operator T() const {
++        if constexpr(sizeof(T)==2)return __builtin_bswap16(bytes);
++        else return __builtin_bswap32(bytes);
++    }
++};
+ struct BlockHeader
+ {
+@@ -148,6 +155,6 @@ struct BlockHeader
+     }
+ 
+-    u32 mMagic; // _00
+-    u32 mSize;  // _04
++    DDFontBE<u32> mMagic; // _00
++    DDFontBE<u32> mSize;  // _04
+ };
+ 
+@@ -158,10 +165,10 @@ struct ResFONT
+     {
+         // _00 = BlockHeader
+-        u16 mFontType;    // _08
+-        u16 mAscent;      // _0A
+-        u16 mDescent;     // _0C
+-        u16 mWidth;       // _0E
+-        u16 mLeading;     // _10
+-        u16 mDefaultCode; // _12
++        DDFontBE<u16> mFontType;    // _08
++        DDFontBE<u16> mAscent;      // _0A
++        DDFontBE<u16> mDescent;     // _0C
++        DDFontBE<u16> mWidth;       // _0E
++        DDFontBE<u16> mLeading;     // _10
++        DDFontBE<u16> mDefaultCode; // _12
+     };
+ 
+@@ -170,6 +177,6 @@ struct ResFONT
+     {
+         // _00 = BlockHeader
+-        u16 mStartCode;               // _08
+-        u16 mEndCode;                 // _0A
++        DDFontBE<u16> mStartCode;               // _08
++        DDFontBE<u16> mEndCode;                 // _0A
+         JUTFont::TWidth mChunkNum[2]; // _0C
+     };
+@@ -179,9 +186,9 @@ struct ResFONT
+     {
+         // _00 = BlockHeader
+-        u16 mMappingMethod; // _08
+-        u16 mStartCode;     // _0A
+-        u16 mEndCode;       // _0C
+-        u16 mNumEntries;    // _0E
+-        u16 mLeading;       // _10
++        DDFontBE<u16> mMappingMethod; // _08
++        DDFontBE<u16> mStartCode;     // _0A
++        DDFontBE<u16> mEndCode;       // _0C
++        DDFontBE<u16> mNumEntries;    // _0E
++        DDFontBE<u16> mLeading;       // _10
+     };
+ 
+@@ -190,21 +197,21 @@ struct ResFONT
+     {
+         // _00 = BlockHeader
+-        u16 mStartCode;     // _08
+-        u16 mEndCode;       // _0A
+-        u16 mCellWidth;     // _0C
+-        u16 mCellHeight;    // _0E
+-        u32 mTextureSize;   // _10
+-        u16 mTextureFormat; // _14
+-        u16 mNumRows;       // _16
+-        u16 mNumColumns;    // _18
+-        u16 mTextureWidth;  // _1A
+-        u16 mTextureHeight; // _1C
+-        u16 mPadding;       // _1E
++        DDFontBE<u16> mStartCode;     // _08
++        DDFontBE<u16> mEndCode;       // _0A
++        DDFontBE<u16> mCellWidth;     // _0C
++        DDFontBE<u16> mCellHeight;    // _0E
++        DDFontBE<u32> mTextureSize;   // _10
++        DDFontBE<u16> mTextureFormat; // _14
++        DDFontBE<u16> mNumRows;       // _16
++        DDFontBE<u16> mNumColumns;    // _18
++        DDFontBE<u16> mTextureWidth;  // _1A
++        DDFontBE<u16> mTextureHeight; // _1C
++        DDFontBE<u16> mPadding;       // _1E
+         u8 mData[];         // _20
+     };
+ 
+     u64 mMagic;        // _00
+-    u32 mFileSize;     // _08
+-    u32 mNumBlocks;    // _0C
++    DDFontBE<u32> mFileSize;     // _08
++    DDFontBE<u32> mNumBlocks;    // _0C
+     u8 mPadding[0x10]; // _10
+     u8 mData[];        // _20
+@@ -214,4 +221,6 @@ struct ResFONT
+  * @size{0x70}
+  */
++static_assert(sizeof(ResFONT)==32 && sizeof(ResFONT::GlyphBlock)==32);
++static_assert(sizeof(ResFONT::InfoBlock)==20 && sizeof(BlockHeader)==8);
+ struct JUTResFont : public JUTFont
+ {
+diff --git before/include/JSystem/JUtility/TColor.h after/include/JSystem/JUtility/TColor.h
+index 13611ad..72338c0 100644
+--- before/include/JSystem/JUtility/TColor.h
++++ after/include/JSystem/JUtility/TColor.h
+@@ -37,5 +37,5 @@ namespace JUtility
+ 
+         operator u32() const { return toUInt32(); }
+-        u32 toUInt32() const { return *(u32 *)&r; }
++        u32 toUInt32() const { return ((u32)r<<24)|((u32)g<<16)|((u32)b<<8)|a; }
+ 
+         void set(u8 cR, u8 cG, u8 cB, u8 cA)
+@@ -47,5 +47,5 @@ namespace JUtility
+         }
+ 
+-        void set(u32 u32Color) { *(u32 *)&r = u32Color; }
++        void set(u32 u32Color) { set(u32Color>>24,u32Color>>16,u32Color>>8,u32Color); }
+ 
+         void set(GXColor gxColor) { *(GXColor *)&r = gxColor; }
+diff --git before/include/JSystem/ResTIMG.h after/include/JSystem/ResTIMG.h
+index efaf3d8..665c69f 100644
+--- before/include/JSystem/ResTIMG.h
++++ after/include/JSystem/ResTIMG.h
+@@ -9,4 +9,15 @@ typedef u8 _JUTTransparency;
+ #endif
+ 
++// BTI and embedded TEX1 records share the same on-disc layout, including
++// runtime-constructed headers passed back through the same resource API.
++template<class T> struct DDBig {
++    T raw;
++    static T swap(T n) {
++        if constexpr(sizeof(T)==2)return (T)__builtin_bswap16((unsigned short)n);
++        else return (T)__builtin_bswap32((unsigned)n);
++    }
++    operator T() const {return swap(raw);}
++    DDBig &operator=(T n){raw=swap(n);return *this;}
++};
+ struct ResTIMG
+ {
+@@ -18,12 +29,12 @@ struct ResTIMG
+     u8 mTextureFormat;              // _00
+     _JUTTransparency mTransparency; // _01
+-    u16 mSizeX;                     // _02
+-    u16 mSizeY;                     // _04
++    DDBig<u16> mSizeX;                     // _02
++    DDBig<u16> mSizeY;                     // _04
+     u8 mWrapS;                      // _06
+     u8 mWrapT;                      // _07
+     u8 mPaletteFormat;              // _08
+     u8 mLutFormat;                  // _09
+-    u16 mPaletteEntryCount;         // _0A
+-    u32 mPaletteOffset;             // _0C
++    DDBig<u16> mPaletteEntryCount;         // _0A
++    DDBig<u32> mPaletteOffset;             // _0C
+     GXBool mIsMIPmapEnabled;        // _10
+     GXBool mDoEdgeLOD;              // _11
+@@ -36,8 +47,9 @@ struct ResTIMG
+     u8 mTotalImageCount;            // _18
+     u8 _19;                         // _19, unknown
+-    s16 mLODBias;                   // _1A
+-    u32 mImageDataOffset;           // _1C
++    DDBig<s16> mLODBias;                   // _1A
++    DDBig<u32> mImageDataOffset;           // _1C
+ };
+ 
++static_assert(sizeof(ResTIMG)==32);
+ struct ResTIMGPair
+ {
+diff --git before/include/Kameda/CharacterSelect3D.h after/include/Kameda/CharacterSelect3D.h
+index eb54a06..8f53e0e 100644
+--- before/include/Kameda/CharacterSelect3D.h
++++ after/include/Kameda/CharacterSelect3D.h
+@@ -33,6 +33,6 @@ public:
+     void setCharacterStatus(int player, int position, CHARACTER_STATUS);              // 0x80185d20
+     void setKart(int, EKartID, JGeometry::TVec3f, JGeometry::TVec3f, f32);            // 0x80185ef0
+-    void isCancel(int);                                                               // 0x80186054
+-    void isNext(int);                                                                 // 0x801860a8
++    bool isCancel(int);                                                               // 0x80186054
++    bool isNext(int);                                                                 // 0x801860a8
+     MtxPtr getCameraMatrix();                                                           // 0x801860fc
+     f32 getFovy();                                                                    // 0x80186104
+diff --git before/include/Kameda/Goal2D.h after/include/Kameda/Goal2D.h
+index 1156678..b824a13 100644
+--- before/include/Kameda/Goal2D.h
++++ after/include/Kameda/Goal2D.h
+@@ -40,5 +40,5 @@ public:
+ 
+     void reset() { init(); }
+-    int getAnmFrame(int status) const { return mAnmFrame[status*4]; }
++    int getAnmFrame(int status) const { return mAnmFrame[status]; }
+ private:
+     PLACEHOLDER_BYTES(0, 0xb0);
+diff --git before/include/Kameda/PreRace2D.h after/include/Kameda/PreRace2D.h
+index 2c0f2d0..add3d34 100644
+--- before/include/Kameda/PreRace2D.h
++++ after/include/Kameda/PreRace2D.h
+@@ -46,7 +46,7 @@ public:
+     int getWipeType() const { return mWipeType; }
+ private:
+-    PLACEHOLDER_BYTES(0, 0x24);
++    u8 _0[8]; float mRootFrame; u8 _c[8]; float mPictureFrame; u8 _18[12];
+     int mStatus; // 24
+-    PLACEHOLDER_BYTES(0x28, 0x2c);
++    int mFrame;
+     int mWipeType; // 2c
+     PLACEHOLDER_BYTES(0x30, 0xe0);
+diff --git before/include/Kameda/PrintMemoryCard.h after/include/Kameda/PrintMemoryCard.h
+index c3fd3d5..4a168bc 100644
+--- before/include/Kameda/PrintMemoryCard.h
++++ after/include/Kameda/PrintMemoryCard.h
+@@ -4,4 +4,5 @@
+ #include <JSystem/JKernel/JKRHeap.h>
+ 
++class PrintWindow;
+ class PrintMemoryCard
+ {
+@@ -71,8 +72,8 @@ public:
+     void closeWindowNoSe(); // 0x8016c9f8
+     void setBmgPtr();       // 0x8016ca9c
+-    void isMessage();       // 0x8016cb0c
+-    void getChoiceType();   // 0x8016cb98
+-    void getWindowSize();   // 0x8016cc34
+-    void getWindowColor();  // 0x8016cd00
++    bool isMessage();       // 0x8016cb0c
++    int getChoiceType();   // 0x8016cb98
++    int getWindowSize();   // 0x8016cc34
++    int getWindowColor();  // 0x8016cd00
+     // Inline/Unused
+     // void initWindow();
+@@ -93,16 +94,16 @@ public:
+ private:
+     //  TODO
+-    u8 _0[0x4];
++    void *colors;
+     void *mpBmg; // 0x4
+-    u8 _8[0xc - 0x8];
++    PrintWindow *window;
+     u8 _c;
+     u8 _d;
+     u8 _e;
+-    u8 _f[0x14 - 0xf];
++    u8 pending; int message;
+     int _14;
+-    u8 _18[4];
++    int cursor;
+     int _1c;
+     int _20;
+-    u8 _24[0x30 - 0x24];
++    int openStyle,closeStyle;u32 promptVisible;
+ }; // Size: 0x30
+ 
+diff --git before/include/Kameda/SceneMenu.h after/include/Kameda/SceneMenu.h
+index 77e75e3..55c8bb2 100644
+--- before/include/Kameda/SceneMenu.h
++++ after/include/Kameda/SceneMenu.h
+@@ -74,5 +74,5 @@ public:
+     void getRndCharSel(int &, int &);    // 0x80182d14
+     void changeText();                   // 0x80182e8c
+-private:
++public:
+     static const u32 mCharVoice[20];             // 0x80371338
+     static const u32 mCharGoVoice[20];           // 0x80371388
+diff --git before/include/Kameda/SequenceInfo.h after/include/Kameda/SequenceInfo.h
+index 7bca7fb..9209cfb 100644
+--- before/include/Kameda/SequenceInfo.h
++++ after/include/Kameda/SequenceInfo.h
+@@ -124,5 +124,5 @@ public:
+     }
+ 
+-private:
++public:
+     JMARandFast mRnd;          // 00
+     int mStartNo[8];           // 004
+@@ -158,5 +158,5 @@ public:
+     int _350;                  // 350 (number of [human] players?)
+ 
+-private:
++public:
+     int _354;                  //
+     ERaceLevel mLevel;         //
+diff --git before/include/Kameda/WipeManager.h after/include/Kameda/WipeManager.h
+index 07833c4..37a1c54 100644
+--- before/include/Kameda/WipeManager.h
++++ after/include/Kameda/WipeManager.h
+@@ -73,4 +73,6 @@ public:
+     int getScreenCount() const { return mScrnCount; }
+ 
++    Mario *getPreRaceMask() const { return mMario; }
++    TWipeCircle *getResultWipe() const { return mWipeCircle; }
+     static WipeManager *getManager() { return mThis; }
+ 
+diff --git before/include/Kaneshige/Course/Course.h after/include/Kaneshige/Course/Course.h
+index 5e64b2e..546da9c 100644
+--- before/include/Kaneshige/Course/Course.h
++++ after/include/Kaneshige/Course/Course.h
+@@ -180,4 +180,5 @@ public:
+ 
+     // Inline Functions
++    f32 getHUDMapUpY() const { return mYNorm.y; }
+     ECourseID getCourseID() const { return mCrsID; }
+     Sector *getStartSector() const { return &mSectors[0]; }
+@@ -186,4 +187,10 @@ public:
+     int getTrackSectorNumber() const { return mTrackSectorNum; }
+     CrsData *getCrsData() const { return mCrsData; }
++    void ddCopyBasis148(unsigned*q)const{__builtin_memcpy(q,&mXNorm,12);__builtin_memcpy(q+3,&mYNorm,12);__builtin_memcpy(q+6,&mZNorm,12);__builtin_memcpy(q+9,&mPos,12);}
++    bool ddSameBasis148(const unsigned*q)const{
++        unsigned d=0;
++        auto ck=[&](const JGeometry::TVec3f& x,unsigned i){unsigned f[3];__builtin_memcpy(f,&x,12);d|=(f[0]^q[i])|(f[1]^q[i+1])|(f[2]^q[i+2]);};
++        ck(mXNorm,0);ck(mYNorm,3);ck(mZNorm,6);ck(mPos,9);return !d;
++    }
+ 
+     u32 getAppendGroundAttr() const { return mAppendGndAttr; }
+@@ -220,4 +227,5 @@ public:
+ 
+     bool isShaking() const { return getCrsData()->isShaking(); }
++    const JGeometry::TVec3f &ddRollTableUp() const {return mDirY;}
+     void disableShaking() { mShakeEnabled = false; }
+ 
+diff --git before/include/Kaneshige/Course/CrsData.h after/include/Kaneshige/Course/CrsData.h
+index 91f7ba1..094bc67 100644
+--- before/include/Kaneshige/Course/CrsData.h
++++ after/include/Kaneshige/Course/CrsData.h
+@@ -371,4 +371,6 @@ public:
+     CrsData(SColHeader *, SOblHeader *);
+     bool isAvailableObj() const;
++    SObject *ddObjects() const {return mObjectData?(SObject*)((u8*)mObjectData+mObjectData->objectsOffset):nullptr;}
++    int ddObjectCount() const {return mObjectData?mObjectData->objEntries:0;}
+     bool isAvailableCol() const { return  mCollionData != nullptr; }
+     void getAmbientColor(JUtility::TColor *) const;
+@@ -411,4 +413,5 @@ public:
+     int getStartPointNumber() const { return mObjectData->startPointNum; }
+     bool isDummyStartLineOn() const  { return mObjectData->dummyStartLineOn != 0; } 
++    bool isSnowEnabled() const { return mObjectData && mObjectData->snowEnabled; }
+     bool isSkyFollow() const { return mObjectData->skyMode != 0; }
+     bool isShaking() const { return mObjectData->shaking != 0; }
+diff --git before/include/Kaneshige/Course/CrsGround.h after/include/Kaneshige/Course/CrsGround.h
+index 31ff63b..6f44e2a 100644
+--- before/include/Kaneshige/Course/CrsGround.h
++++ after/include/Kaneshige/Course/CrsGround.h
+@@ -15,4 +15,5 @@ class CrsGround
+ {
+ public:
++    bool floor190(const JGeometry::TVec3f &pos) const;
+     enum EAttr
+     {
+@@ -67,4 +68,5 @@ public:
+     void search(const JGeometry::TVec3f &, const JGeometry::TVec3f &);                                                                            // 0x801a1920
+     void search(GeographyObj *, const JGeometry::TVec3f &, const JGeometry::TVec3f &);                                                            // 0x801a1950
++    void searchPrepared98(GeographyObj *, const JGeometry::TVec3f &, const JGeometry::TVec3f &, u32);
+     void searchBase(GeographyObj *, const JGeometry::TVec3f &, const JGeometry::TVec3f &, u32);                                                   // 0x801a1974
+     void search(const JGeometry::TVec3f &, const JGeometry::TVec3f &, f32, bool);                                                                 // 0x801a21e4
+diff --git before/include/Kaneshige/DrawBuffer.h after/include/Kaneshige/DrawBuffer.h
+index eacbe28..5a9dcb3 100644
+--- before/include/Kaneshige/DrawBuffer.h
++++ after/include/Kaneshige/DrawBuffer.h
+@@ -29,5 +29,5 @@ public:
+     }
+ 
+-    void lock() { mLockFlag |= 1; }
++    void unlock() { mLockFlag &= ~1; } void lock() { mLockFlag |= 1; }
+ 
+     J3DDrawBuffer *getXluBuf() const { return mXluBuf; }    // 0x801988f4
+diff --git before/include/Kaneshige/ExModel.h after/include/Kaneshige/ExModel.h
+index 5936c6e..aa84c75 100644
+--- before/include/Kaneshige/ExModel.h
++++ after/include/Kaneshige/ExModel.h
+@@ -122,4 +122,5 @@ public:
+ 
+     static ExMdlDataMgr *getManager() { return sManager; }
++    JSUList<ExMDRecord> &ddRecords123(){return mRecordList;}
+ private:
+     static ExMdlDataMgr *sManager;
+diff --git before/include/Kaneshige/KartChecker.h after/include/Kaneshige/KartChecker.h
+index 34f9d06..5637af2 100644
+--- before/include/Kaneshige/KartChecker.h
++++ after/include/Kaneshige/KartChecker.h
+@@ -1,2 +1,3 @@
++// DD_STARS263
+ #ifndef KARTCHECKER_H
+ #define KARTCHECKER_H
+@@ -96,4 +97,7 @@ public:
+ 
+     int getBalloonNumber() const { return mBalloonNum; };    
++    int bombVictim263(unsigned index) const {
++        return index<4&&int(index)<mBombPoint ? mBombPointTable[index] : -1;
++    }
+     int getBombPoint() const { return mBombPoint; };
+     int getRabbitTimer() const { return mRabbitWinFrame; }
+diff --git before/include/Kaneshige/KartDrawer.h after/include/Kaneshige/KartDrawer.h
+index 08db514..8cfaab6 100644
+--- before/include/Kaneshige/KartDrawer.h
++++ after/include/Kaneshige/KartDrawer.h
+@@ -100,4 +100,5 @@ public:
+     void lodOff() { mEnableLOD = false; }
+     u8 getGhostAlpha() const { return mGhostAlpha; }
++    void startFinishGhostFade() { if(mGhostFadeTimer<0)mGhostFadeTimer=0; }
+ 
+     void flashOff() { mFlashState = 0; }
+diff --git before/include/Kaneshige/KartInfo.h after/include/Kaneshige/KartInfo.h
+index 6ed3e84..0caea5d 100644
+--- before/include/Kaneshige/KartInfo.h
++++ after/include/Kaneshige/KartInfo.h
+@@ -129,5 +129,5 @@ public:
+     bool isGhostKart() const { return getPlayerKind(0) == 4; }
+     bool isPlayerKart() const { return !isComKart(); }
+-    bool isTagMode() const { return (mKartCharacters) != 0; }
++    bool isTagMode() const { return !mKartCharacters[1].isComPlayer(); }
+     int getWeight() const { return (mKartDB) ? mKartDB->weight : 3; }
+ 
+diff --git before/include/Kaneshige/LightMgr.h after/include/Kaneshige/LightMgr.h
+index 1db71fc..271859d 100644
+--- before/include/Kaneshige/LightMgr.h
++++ after/include/Kaneshige/LightMgr.h
+@@ -93,4 +93,5 @@ public:
+     }
+ 
++    void ddSetMenuColor(u8 r,u8 g,u8 b){ mColor.set(r,g,b,255); }
+     void setLoadNo(u8 loadNo) {
+        mLoadNo = loadNo; 
+diff --git before/include/Kaneshige/Objects/GeoCannon.h after/include/Kaneshige/Objects/GeoCannon.h
+index e189850..16feac3 100644
+--- before/include/Kaneshige/Objects/GeoCannon.h
++++ after/include/Kaneshige/Objects/GeoCannon.h
+@@ -39,4 +39,7 @@ public:
+     virtual void update();                         // 0x801c00e8
+ 
++    int ddSpec() const {return _18c;}
++    float ddDir(int a) const {return a==0?_190.x:a==1?_190.y:_190.z;}
++    float ddSource(int a) const {return a==0?mPos.x:a==1?mPos.y:mPos.z;}
+     void shot();                           // 0x801c04c4
+     void initFuncWait();                   // 0x801c0574
+@@ -53,5 +56,5 @@ public:
+     virtual GeoCannonSupervisor *getSupervisor() { return sSupervisor; }
+     virtual const char *getBmdFileName() { return "/Objects/Cannon1.bmd"; } // 0x801c065c
+-    static GeoCannonSupervisor *getSupervisor() { return sSupervisor; }
++    static GeoCannonSupervisor *getStaticSupervisor() { return sSupervisor; }
+     
+     virtual void initClassCreateNum() { sSupervisorCreateNum = 0; }   // 0x801c0668
+diff --git before/include/Kaneshige/Objects/GeoCar.h after/include/Kaneshige/Objects/GeoCar.h
+index 2ebd6b5..6ca0a29 100644
+--- before/include/Kaneshige/Objects/GeoCar.h
++++ after/include/Kaneshige/Objects/GeoCar.h
+@@ -220,5 +220,5 @@ protected:
+ // void GeographyObj::getColItemObj() const // GeographyObj.h; // 0x801bbd28
+ // void GeographyObj::tstItemHitting() const // GeographyObj.h; // 0x801bbd30
+-// void GeoSignal::getSupervisor() // GeoSignal.h; // 0x801bc054
++// void GeoSignal::getStaticSupervisor() // GeoSignal.h; // 0x801bc054
+ // void GeographyObj::setAllCheckKartHitFlag() // GeographyObj.h; // 0x801bc0a8
+ // void GeographyObj::setObjFlagCheckItemHitting() // GeographyObj.h; // 0x801bc0b4
+diff --git before/include/Kaneshige/Objects/GeoPuller.h after/include/Kaneshige/Objects/GeoPuller.h
+index fc3c3ba..cb27e79 100644
+--- before/include/Kaneshige/Objects/GeoPuller.h
++++ after/include/Kaneshige/Objects/GeoPuller.h
+@@ -38,5 +38,5 @@ public:
+ 
+     virtual GeoPullerSupervisor *getSupervisor() { return sSupervisor; }
+-    static GeoPullerSupervisor *getSupervisor() { return sSupervisor; }
++    static GeoPullerSupervisor *getStaticSupervisor() { return sSupervisor; }
+ 
+     friend class GeoPullerSupervisor;
+diff --git before/include/Kaneshige/Objects/GeoRabbitMark.h after/include/Kaneshige/Objects/GeoRabbitMark.h
+index 60b92bd..4cc5331 100644
+--- before/include/Kaneshige/Objects/GeoRabbitMark.h
++++ after/include/Kaneshige/Objects/GeoRabbitMark.h
+@@ -85,5 +85,5 @@ public:
+ 
+     virtual GeoRabbitMarkSupervisor *getSupervisor() { return sSupervisor; }
+-    static GeoRabbitMarkSupervisor *getSupervisor() { return sSupervisor; }
++    static GeoRabbitMarkSupervisor *getStaticSupervisor() { return sSupervisor; }
+ 
+ 
+diff --git before/include/Kaneshige/Objects/GeoShimmer.h after/include/Kaneshige/Objects/GeoShimmer.h
+index 500b6b3..2631257 100644
+--- before/include/Kaneshige/Objects/GeoShimmer.h
++++ after/include/Kaneshige/Objects/GeoShimmer.h
+@@ -36,5 +36,5 @@ public:
+     virtual ~GeoShimmer() {}
+     virtual GeoShimmerSupervisor *getSupervisor() { return sSupervisor;  }
+-    static GeoShimmerSupervisor *getSupervisor() { return sSupervisor;  }
++    static GeoShimmerSupervisor *getStaticSupervisor() { return sSupervisor;  }
+ 
+     friend class GeoShimmerSupervisor;
+diff --git before/include/Kaneshige/Objects/GeoSignal.h after/include/Kaneshige/Objects/GeoSignal.h
+index 587c8e8..2970733 100644
+--- before/include/Kaneshige/Objects/GeoSignal.h
++++ after/include/Kaneshige/Objects/GeoSignal.h
+@@ -56,5 +56,5 @@ public:
+     virtual void initClassCreateNum() { sSupervisorCreateNum = 0; } // 0x801be9ac, overide
+     virtual GeoSignalSupervisor *getSupervisor() { return sSupervisor; }
+-    static GeoSignalSupervisor *getSupervisor() { return sSupervisor; }
++    static GeoSignalSupervisor *getStaticSupervisor() { return sSupervisor; }
+ private:
+     friend class GeoSignalSupervisor;
+diff --git before/include/Kaneshige/Objects/GeoSplash.h after/include/Kaneshige/Objects/GeoSplash.h
+index bd36519..41ba326 100644
+--- before/include/Kaneshige/Objects/GeoSplash.h
++++ after/include/Kaneshige/Objects/GeoSplash.h
+@@ -11,5 +11,5 @@
+ class GeoSplash;
+ 
+-class GeoSplashSupervisor : GeoObjSupervisor, JKRDisposer {
++class GeoSplashSupervisor : public GeoObjSupervisor, JKRDisposer {
+ public:
+     GeoSplashSupervisor();
+@@ -44,5 +44,5 @@ public:
+ 
+     virtual GeoSplashSupervisor *getSupervisor() { return sSupervisor; }
+-    static GeoSplashSupervisor *getSupervisor() { return sSupervisor; }
++    static GeoSplashSupervisor *getStaticSupervisor() { return sSupervisor; }
+ 
+     friend class GeoSplashSupervisor;
+diff --git before/include/Kaneshige/Objects/GeoStartLine.h after/include/Kaneshige/Objects/GeoStartLine.h
+index fe782f7..f54a93a 100644
+--- before/include/Kaneshige/Objects/GeoStartLine.h
++++ after/include/Kaneshige/Objects/GeoStartLine.h
+@@ -7,5 +7,5 @@ class GeoStartLine : public GeographyObj
+ {
+     // Global
+-    GeoStartLine();                              // 0x801b4860
++public: GeoStartLine();                              // 0x801b4860
+     virtual ~GeoStartLine() {}                   // 0x801b4bd0
+     virtual void reset();                        // 0x801b49c8
+diff --git before/include/Kaneshige/Objects/GeoWater.h after/include/Kaneshige/Objects/GeoWater.h
+index 5b5c7c6..05b0c4d 100644
+--- before/include/Kaneshige/Objects/GeoWater.h
++++ after/include/Kaneshige/Objects/GeoWater.h
+@@ -117,5 +117,5 @@ public:
+     virtual void initClassCreateNum() { sSupervisorCreateNum = 0; }    // 0x801c4f28
+     virtual GeoWaterSupervisor *getSupervisor() { return sSupervisor; }
+-    static GeoWaterSupervisor *getSupervisor() { return sSupervisor; }
++    static GeoWaterSupervisor *getStaticSupervisor() { return sSupervisor; }
+  
+     friend class GeoWaterSupervisor;
+diff --git before/include/Kaneshige/RaceDrawer.h after/include/Kaneshige/RaceDrawer.h
+index d59e36f..93d7617 100644
+--- before/include/Kaneshige/RaceDrawer.h
++++ after/include/Kaneshige/RaceDrawer.h
+@@ -90,5 +90,5 @@ private:
+     GhostScreen *mGhostScreen;
+     ShadowScreen *mShadowScreen;
+-    ZCaptureMgr *mCaptureMgr;
++    ZCaptureMgr *mCaptureMgr; public: ZCaptureMgr *ddCaptureMgr() const {return mCaptureMgr;} private:
+     MaskScreen *mMaskScreen;
+     u8 mBlurDecrease;
+diff --git before/include/Kaneshige/SysDebug.h after/include/Kaneshige/SysDebug.h
+index 21e0c42..aaeae88 100644
+--- before/include/Kaneshige/SysDebug.h
++++ after/include/Kaneshige/SysDebug.h
+@@ -85,9 +85,9 @@ public:
+     static SysDebug *getManager() { return sManager; }
+ 
+-    static inline SysDebug *checkNaNMatrix(Mtx mtx, unsigned long unknown) {
++    static inline void checkNaNMatrix(Mtx mtx, unsigned long unknown) {
+         checkInvalidMatrix(mtx, unknown);
+     }
+ 
+-    static inline SysDebug *checkNaNVector(Vec *vec, unsigned long unknown) {
++    static inline void checkNaNVector(Vec *vec, unsigned long unknown) {
+         checkInvalidVector(vec, unknown);
+     }
+diff --git before/include/Kaneshige/THP/THPPlayer.h after/include/Kaneshige/THP/THPPlayer.h
+index ea51907..221f74f 100644
+--- before/include/Kaneshige/THP/THPPlayer.h
++++ after/include/Kaneshige/THP/THPPlayer.h
+@@ -58,4 +58,7 @@ typedef struct THPPlayer
+ 
+ extern THPPlayer ActivePlayer;
++void PrepareReady(int msg);
++int ddTHPFrame(const u8 *,unsigned,unsigned);
++int ddTHPStream(const u8 *,unsigned,unsigned,unsigned,unsigned);
+ 
+ BOOL THPPlayerInit();
+@@ -87,5 +90,5 @@ void THPPlayerPostDrawDone();
+ #endif
+ 
+-void PrepareReady(int msg);
++
+ 
+ #endif
+diff --git before/include/Kawano/PrintPal.h after/include/Kawano/PrintPal.h
+index 13923d0..4bf2c5d 100644
+--- before/include/Kawano/PrintPal.h
++++ after/include/Kawano/PrintPal.h
+@@ -2,9 +2,16 @@
+ #define PRINTPAL_H
+ 
+-#include <JSystem/JKernel/JKRHeap.h>
++#include "JSystem/J2D/J2DGrafContext.h"
++#include "JSystem/J2D/J2DPane.h"
++#include "JSystem/J2D/J2DPicture.h"
++#include "JSystem/J2D/J2DScreen.h"
++#include "JSystem/JKernel/JKRArchive.h"
++#include "JSystem/JKernel/JKRHeap.h"
++#include "types.h"
+ 
+-class PrintPal {
++class PrintPal
++{
+ public:
+-    enum MessageID // Based of how it's structured in the file itself, might be wrong
++    enum MessageID  // according to debug test screen
+     {
+         mcShow_Dialog,
+@@ -15,28 +22,53 @@ public:
+     };
+ 
+-    PrintPal(JKRHeap *heap);
+-    void init(MessageID);
+-    void draw();
+-    void calc(int);
+-    bool isMessage();
+-    bool isChoice();
+-    int getCounter();
++    PrintPal(JKRHeap *heap);  // 0x8016aac4
++    ~PrintPal();
+ 
+-    // Maybe swap these names
+-    int getState() { return _74; }
+-    int getOption() { return _78; }
+-    void setOption(int val) { _78 = val; }
++    void init(MessageID messageID);  // 0x8016b138
++    void draw();                     // 0x8016b65c
++    void calc_bck();
++    void calc_texChange();
++    void calc(int param);  // 0x8016b6dc
++    bool isMessage();      // 0x8016bc28
++    bool isChoice();       // 0x8016bcbc
++    s32 getCounter();      // 0x8016bd48
++    void setCounter(int counter);
++
++    int getState() { return mState; }
++    void setOption(int val) { mOption = val; }
++    int getOption() { return mOption; }
+ 
+ private:
+-    // TODO
+-    u8 _0[0x64];
+-    MessageID mMsgId;
+-    int _68;
+-    int _6c;
+-    u8 _70[0x74 - 0x70];
+-    int _74;
+-    int _78;
+-    u8 _7c[0xa0 - 0x7c];
+-};
++    void *mColorRes;                     // 0x0
++    void *mProgressiveScanRes;           // 0x4
++    void *mYesNoRes;                     // 0x8
++    J2DOrthoGraph *mOrthoGraph;          // 0xc
++    JKRArchive *mArchive;                // 0x10
++    J2DScreen *mScreenLogo;              // 0x14
++    J2DScreen *mScreenProgressive;       // 0x18
++    J2DPicture *mPane;                   // 0x1c
++    J2DTextBox *mTextBox;                // 0x20
++    J2DTextBox *mTextBoxYes;             // 0x24
++    J2DTextBox *mTextBoxNo;              // 0x28
++    J2DTextBox *mTextBoxNum;             // 0x2c
++    J2DPicture *mPictureYes;             // 0x30
++    J2DPicture *mPictureNo;              // 0x34
++    J2DPicture *mPictureNintendo;        // 0x38
++    J2DPicture *mPictureDolby;           // 0x3c
++    J2DAnmTransform *mTransform;         // 0x40
++    J2DAnmColor *mColors[4];             // 0x44
++    J2DAnmTextureSRTKey *mSTRKey;        // 0x54
++    s32 mTransformFrame;                 // 0x58
++    s32 mSTRKeyFrame;                    // 0x5c
++    s32 mFrame;                          // 0x60
++    MessageID mMsgId;                    // 0x64
++    int mState;                          // 0x68
++    int mOption;                         // 0x6c
++    s32 mColorsFrame;                    // 0x70
++    J2DTextBox::TFontSize mFontSize;     // 0x74
++    J2DTextBox::TFontSize mFontSizeYes;  // 0x7c
++    J2DTextBox::TFontSize mFontSizeNo;   // 0x84
++    u8 _8c[8];                           // 0x8c
++};  // Size: 0x94
+ 
+-#endif
++#endif  // PRINTPAL_H
+diff --git before/include/Kawano/driver.h after/include/Kawano/driver.h
+index 809ac9c..e6eb440 100644
+--- before/include/Kawano/driver.h
++++ after/include/Kawano/driver.h
+@@ -14,7 +14,8 @@ class DriverDataChild
+ {
+     static int mInitCounter;
+-    static f32 mDriverDataDefault[91][14];
++    static f32 mDriverDataDefault[20][95];
+ 
+-    f32 data[91][14];
++    public:
++    f32 data[95];
+ 
+ public:
+@@ -33,5 +34,5 @@ public:
+     static DriverData *create();
+ 
+-    static DriverDataChild msDriverData[14];
++    static DriverDataChild msDriverData[20];
+     static DriverData *mspDriverData;
+ }; // Size: 0x7c
+diff --git before/include/Osako/AppMgr.h after/include/Osako/AppMgr.h
+index feef8b3..cbfd862 100644
+--- before/include/Osako/AppMgr.h
++++ after/include/Osako/AppMgr.h
+@@ -35,4 +35,9 @@ public:
+     };
+ 
++    static void requestTitleOpening(){if(msGameApp==mcSequence)msRequest|=REQUEST_OPENING|REQUEST_TITLE;}
++    static unsigned clockScene(){
++        if(!mspGameApp||msNextGameApp!=mcKartApp0||msRequest||msCalcStallFrame||msChangeStallFrame)return 0;
++        return msGameApp==mcRace||msGameApp==mcSequence?unsigned(msGameApp):0;
++    }
+     static void draw();
+     static void calc();
+diff --git before/include/Osako/GIRecord.h after/include/Osako/GIRecord.h
+index a1b5a55..04d4bcf 100644
+--- before/include/Osako/GIRecord.h
++++ after/include/Osako/GIRecord.h
+@@ -7,5 +7,5 @@ class GIRecord {
+ public:
+     GIRecord(TARecord &record);
+-    bool isValid();
++    bool isValid(); TARecord &getRecord(){return mRecord;}
+ 
+ private:
+diff --git before/include/Osako/Kart2DCommon.h after/include/Osako/Kart2DCommon.h
+index 4e2442a..5eb5d50 100644
+--- before/include/Osako/Kart2DCommon.h
++++ after/include/Osako/Kart2DCommon.h
+@@ -43,5 +43,5 @@ public:
+ 
+     static Kart2DCommon *ptr() { return mspKart2DCommon; }
+-private:
++public:
+     static Kart2DCommon *mspKart2DCommon; // 0x80416a70
+     ResTIMG *mNumberTex[11];              // 0 to 9, also why are there 11?
+diff --git before/include/Osako/LANEntry.h after/include/Osako/LANEntry.h
+index 38a95a6..8e98591 100644
+--- before/include/Osako/LANEntry.h
++++ after/include/Osako/LANEntry.h
+@@ -25,5 +25,5 @@ public:
+ 
+ private:
+-    u8 _0[0x300];
++    alignas(4) u8 _0[0x300];
+ }; // class LANEntry
+ #endif // LANENTRY_H
+diff --git before/include/Osako/LANSelectMode.h after/include/Osako/LANSelectMode.h
+index 5ecc046..7e28a12 100644
+--- before/include/Osako/LANSelectMode.h
++++ after/include/Osako/LANSelectMode.h
+@@ -1,2 +1,3 @@
++class LANPlayInfo;
+ #ifndef LANSELECTMODE_H
+ #define LANSELECTMODE_H
+@@ -36,5 +37,5 @@ public:
+         // Inline/Unused
+         ~Background();
+-    private:
++    private: friend class ::LANPlayInfo;
+         J2DScreen mScreen;
+         J2DAnmTransform *mTrans;
+@@ -63,5 +64,5 @@ public:
+             mBasePicture->changeTexture(paImg, 0);
+         }        
+-    protected:
++    protected: friend class ::LANPlayInfo;
+         int mState;
+         J2DPane *mBasePane;
+@@ -87,5 +88,5 @@ public:
+             return mIdx;
+         }
+-    protected:
++    protected: friend class ::LANPlayInfo;
+         int mIdx;
+         int mMax;
+@@ -120,5 +121,5 @@ public:
+ 
+         }    
+-    protected:
++    protected: friend class ::LANPlayInfo;
+         J2DPicture *mPicture;
+         ResTIMG **mTimg;
+@@ -132,5 +133,5 @@ public:
+         // Inline/Unused
+         SelectableItem2(u32, J2DScreen *, void *, void *, void *);
+-    private:
++    private: friend class ::LANPlayInfo;
+         J2DPicture *_50;
+         J2DPicture *_54;
+@@ -144,5 +145,5 @@ public:
+         // Inline/Unused
+         SelectableItemDisp(u32, J2DScreen *, void *, void *, void *);
+-    private:
++    private: friend class ::LANPlayInfo;
+         J2DPicture *mImgL1;
+         J2DPicture *mImgL2;
+@@ -167,5 +168,5 @@ public:
+         SelectableItemSw(u32, J2DScreen *, void *, void *, void *, ResTIMG **, ResTIMG **, int, ResTIMG **, int);
+         void setMaskSw(u32);
+-    private:
++    private: friend class ::LANPlayInfo;
+         ValueMode mValueMode;
+         int mIdxSw;
+@@ -184,5 +185,5 @@ public:
+     void setDisplayMax(); // 0x80216358    
+     
+-private: 
++private: friend class ::LANPlayInfo; 
+     u32 mState;
+     bool _4;
+diff --git before/include/Osako/LANTitle.h after/include/Osako/LANTitle.h
+index 1afaaaa..484145c 100644
+--- before/include/Osako/LANTitle.h
++++ after/include/Osako/LANTitle.h
+@@ -25,5 +25,5 @@ public:
+ 
+ private:
+-    u8 _0[0x138];
++    alignas(4) u8 _0[0x138];
+ }; // class LANTitle
+ #endif // LANTITLE_H
+diff --git before/include/Osako/MenuBackground.h after/include/Osako/MenuBackground.h
+index 916b496..2b325ce 100644
+--- before/include/Osako/MenuBackground.h
++++ after/include/Osako/MenuBackground.h
+@@ -9,4 +9,5 @@ class MenuBackground
+ public:
+     MenuBackground(JKRArchive *); // 0x8021906c
++    void draw(const J2DGrafContext *graf){mScreen.draw(0.f,0.f,graf); }
+     void calc();                  // 0x802190f0
+ 
+diff --git before/include/Osako/SequenceApp.h after/include/Osako/SequenceApp.h
+index 4338019..09f2f6d 100644
+--- before/include/Osako/SequenceApp.h
++++ after/include/Osako/SequenceApp.h
+@@ -33,5 +33,11 @@ public:
+     }
+ 
++    Scene::SceneType ddCoursePrevious() const {return mPrevScene;}
+     static SequenceApp *ptr() { return mspSequenceApp; }
++    static bool ddMenuScoreDrawEligible(){
++        return mspSequenceApp && mspSequenceApp->mDrawFlags==1 &&
++            mspSequenceApp->mNextScene &&
++            (msScene==Scene::SCENE_MENU||msScene==Scene::SCENE_COURSE);
++    }
+     void setNextScene(Scene::SceneType next) {
+ #line 55
+diff --git before/include/Osako/TARecord.h after/include/Osako/TARecord.h
+index 50e03ed..2105d70 100644
+--- before/include/Osako/TARecord.h
++++ after/include/Osako/TARecord.h
+@@ -30,4 +30,6 @@ public:
+                              ((mCharIDs[0] != 0) && mCharIDs[0] < 0x15) &&
+                              ((mCharIDs[1] != 0) && mCharIDs[1] < 0x15)); }
++    const char *getName() const { return mName; }
++    const char *ddResultName() const { return mName; }
+     RaceTime getRaceTime() const { return mTime; }
+     ECourseID getCourseID() const { return (ECourseID)mCourseID; }
+diff --git before/include/Sato/GeographyObj.h after/include/Sato/GeographyObj.h
+index 0f1db62..13a6efd 100644
+--- before/include/Sato/GeographyObj.h
++++ after/include/Sato/GeographyObj.h
+@@ -59,5 +59,5 @@ public:
+ 
+ private:
+-    JSULink<GeoObjSupervisor> mLink;
++public: JSULink<GeoObjSupervisor> mLink;
+     JSULink<GeoObjSupervisor> mLink2;
+ };
+diff --git before/include/Sato/GeographyObjMgr.h after/include/Sato/GeographyObjMgr.h
+index 293fe5f..4a46421 100644
+--- before/include/Sato/GeographyObjMgr.h
++++ after/include/Sato/GeographyObjMgr.h
+@@ -13,6 +13,7 @@ class GeographyObjManager : JKRDisposer
+ public:
+     GeographyObjManager(const CrsData &);
++    ~GeographyObjManager() override;
+ 
+-    void calc();
++    void calc(); void checkMiniGameMode(); void clrKartHittingList();
+     void createModel(JKRSolidHeap *, u32);
+     void reset(const CrsData &);
+@@ -71,13 +72,13 @@ public:
+     static GeographyObjManager *gMgr;
+ 
+-    u8 _18[0x10];               // 18
++    J3DModelData **sceneModels; u8 *simpleEnabled; u8 _20[4]; J3DModelData **shadowModels;               // 18
+     GeographyObj *mKartHittingList[8][20]; // 28
+     f32 mKartHitDepth[8];       // 2a8
+     JGeometry::TVec3f mKartHitRefVec[8]; // 2c8
+-    u8 _328[0x348 - 0x328];     // 328
++    TBalloonManager *balloons[8];     // 328
+     bool mKartHitItemBox[8];    // 348
+-    u8 _350[0xAC];              // 350
+-    TJugem *mJugem[4];          // 3FC
+-    u8 _40C[0x491 - 0x40C];     // 40C
++    JSUList<GeographyObj> contactLists[3]; JSUList<GeographyObj> viewLists[4]; JSUList<GeoObjSupervisor> supervisors; JSUList<GeographyObj> subLists[3]; GeographyObj **representatives; u16 normalCount, groundCount; u16 generatedCount, blockCount, specialCount, modelCount; u8 limitContacts; u8 kartContactEnabled[8]; u8 _3ed[11]; struct DDGeoAnimations **animations;              // 350
++    TJugem **mJugem; u8 _400[4]; u16 boxCount, groundEntries, generatedEntries, blockEntries, specialEntries, randomBoxCount;          // 3FC
++    JGeometry::TVec3f kartContactPosition[8]; f32 kartContactRadius[8]; u8 _490;     // 40C
+     bool mIsBalloonBattle;      // 491
+     bool mIsBombBattle;         // 492
+diff --git before/include/Sato/ItemBanana.h after/include/Sato/ItemBanana.h
+index 4941478..f465caf 100644
+--- before/include/Sato/ItemBanana.h
++++ after/include/Sato/ItemBanana.h
+@@ -7,5 +7,7 @@
+ 
+ class ItemBanana : public ItemObj
+-{ // Autogenerated
++{
++public: void *ddMotion=nullptr;
++ // Autogenerated
+ public:
+     ItemBanana(u32);                                                      // 0x8025186c
+@@ -28,5 +30,5 @@ public:
+     void doFall();                                                        // 0x802529b4
+     void moveNormal(CrsGround &);                                         // 0x80252a10
+-    void getItemBoundRatio() const;                                       // 0x80252b6c
++    f32 getItemBoundRatio() const;                                       // 0x80252b6c
+     void setAllUseBoundsScale();                                          // 0x80252b74
+     void setAllUseInitReleaseVelMag();                                    // 0x80252ba4
+diff --git before/include/Sato/ItemBomb.h after/include/Sato/ItemBomb.h
+index f26d574..0594232 100644
+--- before/include/Sato/ItemBomb.h
++++ after/include/Sato/ItemBomb.h
+@@ -17,5 +17,7 @@ class ItemBombBase // probably inherits ItemObj, and other classes inherit this
+ 
+ class ItemBomb : public ItemObj
+-{ // Autogenerated
++{
++public: void *ddMotion=nullptr;
++ // Autogenerated
+ public:
+     enum BombBck
+diff --git before/include/Sato/ItemObj.h after/include/Sato/ItemObj.h
+index 564efc1..cc17c42 100644
+--- before/include/Sato/ItemObj.h
++++ after/include/Sato/ItemObj.h
+@@ -42,4 +42,5 @@ public:
+         cColFlag_4,
+         cColFlag_5,
++        cColFlag_6,
+     };
+ 
+@@ -73,10 +74,10 @@ public:
+     virtual void callHitItemSound(ItemObj *);                                        // 30
+     virtual int getLockOnKartNo() const { return -1; }                               // 34
+-    virtual void IsJuggleItem() const;                                               // 38
++    virtual bool IsJuggleItem() const;                                               // 38
+     virtual f32 getForceEfctOffsetScale() const { return 1.0f; }                     // 3C
+     virtual void createModel(JKRSolidHeap *, u32, u32);                              // 40
+     virtual void createColModel(J3DModelData *);                                     // 44
+     virtual void setCollideAddVel(const JGeometry::TVec3f &, const f32 &);           // 48
+-    virtual void getItemBoundRatio() const;                                          // 4C
++    virtual f32 getItemBoundRatio() const;                                          // 4C
+     virtual void doUniv();                                                           // 50
+     virtual void initEquip() {}                                                      // 54
+@@ -104,5 +105,5 @@ public:
+     virtual void executeEquipHandFunc() { doHandOneEquip(false, 0.0f); }             // AC
+     virtual const bool checkKartColDisappear(int);                                   // B0
+-    virtual void selectSucChild();                                                   // B4
++    virtual JSUListIterator<ItemObj> selectSucChild();                                                   // B4
+     virtual void doSucReleaseFunc(ItemObj *);                                        // B8
+     virtual void doSucSpReleaseFunc(ItemObj *);                                      // BC
+@@ -128,5 +129,5 @@ public:
+     bool tstAnyObjectHitting();                                               // 0x8024b4ec
+     void doSucStateFunc(ItemState);                                           // 0x8024b52c
+-    void disappearAllChild(bool);                                             // 0x8024bd50
++    bool disappearAllChild(bool);                                             // 0x8024bd50
+     int getSuccessionItemNum();                                               // 0x8024bebc
+     void setChildStateRelease();                                              // 0x8024bed8
+diff --git before/include/Sato/ItemSuccession.h after/include/Sato/ItemSuccession.h
+index 3406256..16b2128 100644
+--- before/include/Sato/ItemSuccession.h
++++ after/include/Sato/ItemSuccession.h
+@@ -90,5 +90,5 @@ public:
+     virtual void initEquip();
+     virtual void doEquip();
+-    virtual void selectSucChild();    
++    virtual JSUListIterator<ItemObj> selectSucChild();    
+     virtual void initDivested();
+     virtual void doDivested();    
+diff --git before/include/Sato/ItemThunder.h after/include/Sato/ItemThunder.h
+index d1c2ee0..97b5aca 100644
+--- before/include/Sato/ItemThunder.h
++++ after/include/Sato/ItemThunder.h
+@@ -8,5 +8,7 @@
+ 
+ class ItemThunder : public ItemObj
+-{ // Autogenerated
++{
++public: void *ddMotion=nullptr;
++ // Autogenerated
+ public:
+     ItemThunder(unsigned long);                                     // 0x80278588
+@@ -28,5 +30,5 @@ public:
+     void setEffectThunder(int);                                     // 0x80278c50
+     void deleteEffectThunder();                                     // 0x80278d14
+-    void doEffectThunder();                                         // 0x80278da4
++    bool doEffectThunder();                                         // 0x80278da4
+ 
+     static Vec sHandOffsetPos;                // 0x804137d8
+diff --git before/include/Sato/ItemWanWan.h after/include/Sato/ItemWanWan.h
+index e9206e6..4c0430c 100644
+--- before/include/Sato/ItemWanWan.h
++++ after/include/Sato/ItemWanWan.h
+@@ -8,5 +8,7 @@ class J3DAnmCluster;
+ 
+ class ItemWanWanObj : public ItemObj
+-{ // Autogenerated
++{
++public: void *ddMotion=nullptr; void *ddNativeTether=nullptr;
++ // Autogenerated
+ public:
+     ItemWanWanObj(u32);
+diff --git before/include/Sato/J3DAnmObject.h after/include/Sato/J3DAnmObject.h
+index 129c371..2a11564 100644
+--- before/include/Sato/J3DAnmObject.h
++++ after/include/Sato/J3DAnmObject.h
+@@ -67,4 +67,5 @@ public:
+ 
+     void update() {
++        if(!mDeformData||!mAnmBase)return;
+         mDeformData->setAnm((J3DAnmCluster*)mAnmBase);
+         mFrameCtrl.update();
+diff --git before/include/Sato/J3DEffectMgr.h after/include/Sato/J3DEffectMgr.h
+index 663f9ce..3515085 100644
+--- before/include/Sato/J3DEffectMgr.h
++++ after/include/Sato/J3DEffectMgr.h
+@@ -41,5 +41,5 @@ public:
+     J3DEffectObj *setEffectKart(int, int, Mtx m);  // 0x8025681c
+     void setEffectSplash(CrsGround *, int, Mtx m); // 0x80256920
+-    void setEffect(int, Mtx m, int);               // 0x80256a5c
++    J3DEffectObj *setEffect(int, Mtx m, int);               // 0x80256a5c
+     void setModelDataAppend(J3DEffectObj *, int);  // 0x80256ae8
+     void calc();                                   // 0x80256b40
+diff --git before/include/Sato/JPEffectMgr.h after/include/Sato/JPEffectMgr.h
+index ab0cde7..822bd23 100644
+--- before/include/Sato/JPEffectMgr.h
++++ after/include/Sato/JPEffectMgr.h
+@@ -20,5 +20,5 @@ public:
+     JPABaseEmitter *createEmt2D(const char *, const JGeometry::TVec3f &);       // 0x80230600
+     JPABaseEmitter *createEmt(const char *, const JGeometry::TVec3f &, Mtx);    // 0x8023064c
+-    void createEmtThunder(const char *, const JGeometry::TVec3f &);             // 0x802306c0
++    JPABaseEmitter *createEmtThunder(const char *, const JGeometry::TVec3f &);             // 0x802306c0
+     JPABaseEmitter *createEmtCam(const char *, const JGeometry::TVec3f &, u8);  // 0x8023070c
+     void createEmtBefore2DMulti(const char *, const JGeometry::TVec3f &, u8);   // 0x80230764
+@@ -58,5 +58,7 @@ public:
+ 
+ private:
+-    u8 _00[0x18];
++    u8 _00[12];
++    JPAEmitterManager *mScene;
++    u8 _10[8];
+     JPAEmitterManager *mEm2DMgr; // 18
+     u8 _1C[0x38 - 0x1C];
+diff --git before/include/Sato/Objects/GeoItemBox.h after/include/Sato/Objects/GeoItemBox.h
+index c3843a7..67dcca5 100644
+--- before/include/Sato/Objects/GeoItemBox.h
++++ after/include/Sato/Objects/GeoItemBox.h
+@@ -50,8 +50,10 @@ public:
+     void doEnding(); // 0x8022eb20
+     void doHide(); // 0x8022ebdc
+-    void setInactiveTime(); // 0x8022e1fc    
++    static void setInactiveTime(); // 0x8022e1fc    
+     
+     static const char *getBmdName(); // 0x8022e448
+     static const char *getShadowBmdName(); // 0x8022e4d8
++    // The random replacement may be a different object than the one collected.
++    void markRespawn();
+     static u8 getInactiveTime(); // 0x8022ee6c
+ 
+@@ -76,5 +78,5 @@ private:
+     CrsGround mGround;         // 184
+     int mRank;                 // 1e4
+-    u8 _1e8;                   // unused variable? only gets written to
++    u8 mFastRespawn;           // DD_J288: reuse 0x1e8, keep object layout
+     JPABaseEmitter *mpEmitter[2]; // 1ec
+     int mKartIdx;              // 1f4
+diff --git before/include/Sato/Objects/GeoRFlower.h after/include/Sato/Objects/GeoRFlower.h
+index 67309e5..5583e4b 100644
+--- before/include/Sato/Objects/GeoRFlower.h
++++ after/include/Sato/Objects/GeoRFlower.h
+@@ -17,5 +17,5 @@ public:
+ 
+ class GeoMarioFlower1 : public GeographyObj {
+-    GeoMarioFlower1(const CrsData::SObject &);
++public: GeoMarioFlower1(const CrsData::SObject &);
+     ~GeoMarioFlower1() {}
+     void reset();
+diff --git before/include/Sato/StringObj.h after/include/Sato/StringObj.h
+index d5a6d72..b29424a 100644
+--- before/include/Sato/StringObj.h
++++ after/include/Sato/StringObj.h
+@@ -15,4 +15,5 @@ class StringNodeManager;
+ 
+ class StringObj {
++public:
+     StringObj(u8, bool);
+     virtual ~StringObj() { return; };
+diff --git before/include/Shiraiwa/Balloon.h after/include/Shiraiwa/Balloon.h
+index 3f4ae8f..d24258a 100644
+--- before/include/Shiraiwa/Balloon.h
++++ after/include/Shiraiwa/Balloon.h
+@@ -1,2 +1,3 @@
++#include "Sato/J3DAnmObject.h"
+ #ifndef BALLOON_H
+ #define BALLOON_H
+@@ -14,5 +15,5 @@ class TBalloonSupervisor : public GeoObjSupervisor
+ {
+ public:
+-    ~TBalloonSupervisor();
++    ~TBalloonSupervisor(); u32 ddReserved; JSUList<class TBalloonString> ddStrings; void reset() override; void calc() override;
+     void drawString(u32);
+     void drawBalloon(u32);
+@@ -27,5 +28,5 @@ class TBalloon : public GeographyObj
+ public:
+     // Global
+-    TBalloon();                               // 0x802bf9b8
++    TBalloon(); J3DAnmObjMaterial ddMotion; u8 ddState[0x10]; bool ddHidden;                               // 0x802bf9b8
+     virtual ~TBalloon();                      // 0x802c0d8c
+     void reset();                             // 0x802bfa54
+@@ -78,7 +79,7 @@ class TBalloonString : public TMapObjHioNode, JKRDisposer
+ {
+ public:
+-    TBalloonString();
++    TBalloonString(); u8 ddState[0x58]; TBalloon *ddBalloons[8];
+     virtual ~TBalloonString() {}
+-    void init();
++    JSULink<TBalloonString> ddLink; void init();
+     void setColor(u32);
+     void unlock(u32);
+@@ -98,7 +99,5 @@ public:
+ 
+     virtual TBalloonSupervisor *getSupervisor() { return sSupervisor; }
+-#ifdef __MWERKS__
+-    static TBalloonSupervisor *getSupervisor() { return sSupervisor; }
+-#endif
++    static TBalloonSupervisor *getStaticSupervisor() { return sSupervisor; }
+     // void sOffset;
+     // void sTotalLength;
+@@ -121,5 +120,5 @@ class TBalloonManager : public TMapObjHioNode
+ public:
+     TBalloonManager();
+-    void init(u8, char, u8);
++    void init(u8, char, u8); TBalloonString *ddRack=nullptr; u8 ddSteal=0;
+     void reset();
+     void calc();
+diff --git before/include/Shiraiwa/Coord3D.h after/include/Shiraiwa/Coord3D.h
+index 0205eea..9057c41 100644
+--- before/include/Shiraiwa/Coord3D.h
++++ after/include/Shiraiwa/Coord3D.h
+@@ -18,7 +18,7 @@ public:
+     void setTargetOffset(const JGeometry::TVec3f &, f32, f32);
+     void setTargetOffsetUniform(const JGeometry::TVec3f &, int);
+-    void update();
+-    void checkReachTarget();
+-    void velUpdate(JGeometry::TVec3f &, f32, f32);
++    bool update();
++    bool checkReachTarget();
++    bool velUpdate(JGeometry::TVec3f &, f32, f32);
+     void TPathMove(const CrsData::SObject *);
+ 
+diff --git before/include/Shiraiwa/JugemMain.h after/include/Shiraiwa/JugemMain.h
+index a18f704..527ba78 100644
+--- before/include/Shiraiwa/JugemMain.h
++++ after/include/Shiraiwa/JugemMain.h
+@@ -184,4 +184,5 @@ public:
+     void setHearPtr(TJugemHeadHear *hear) { setJugemHeadItem(hear, 0); }
+     void setSignalPtr(TJugemRodSignal *signal) { mSignal = signal; }
++    TJugemVoidRod *ddActiveRescueRod()const {return mJugemItem && mJugemItem==mItem[1]?static_cast<TJugemVoidRod*>(mJugemItem):nullptr;}
+     void setVoidRodPtr(TJugemVoidRod *rod) {
+         setJugemItem(rod, 1);
+diff --git before/include/Shiraiwa/LensFlare.h after/include/Shiraiwa/LensFlare.h
+index a9c8519..84ff87c 100644
+--- before/include/Shiraiwa/LensFlare.h
++++ after/include/Shiraiwa/LensFlare.h
+@@ -8,5 +8,6 @@
+ 
+ // TODO
+-class TLensFlare;
++#include "Shiraiwa/Objects/MapObjHioNode.h"
++struct DDFlareView; class TLensFlare;
+ 
+ class TLensFlareSupervisor : public GeoObjSupervisor {
+@@ -24,5 +25,5 @@ public:
+     void calc() { }
+ 
+-    static const char *fileName[4];
++    static const char *fileName[4]; JSUList<TLensFlare> entries; struct JUTTexture *images[4]{};
+ };
+ 
+@@ -38,7 +39,7 @@ public:
+ 
+     // Inline
+-    virtual ~TLensFlare() {}
++    virtual ~TLensFlare(); JSULink<TLensFlare> link; DDFlareView *views; u32 viewCount;
+     virtual TLensFlareSupervisor *getSupervisor() { return sSupervisor; }
+-    static TLensFlareSupervisor *getSupervisor() { return sSupervisor; }
++    static TLensFlareSupervisor *getStaticSupervisor() { return sSupervisor; }
+ private:
+     static TLensFlareSupervisor *sSupervisor; // 0x80416f48
+diff --git before/include/Shiraiwa/Objects/MapObjAntLion.h after/include/Shiraiwa/Objects/MapObjAntLion.h
+index 595afe7..73178b6 100644
+--- before/include/Shiraiwa/Objects/MapObjAntLion.h
++++ after/include/Shiraiwa/Objects/MapObjAntLion.h
+@@ -37,4 +37,8 @@ public:
+     }
+ 
++    GameAudio::CircleSoundMgr *mCircle;
++    J3DAnmTransform *mEatAnm;
++    J3DMtxCalc *mEatCalc;
++    s16 mJawJoint;
+     // void sTable;                                     // 0x803aa258
+     // void scJointName;                                // 0x804154b8
+diff --git before/include/Shiraiwa/Objects/MapObjHanabi.h after/include/Shiraiwa/Objects/MapObjHanabi.h
+index 5995c63..fd645dd 100644
+--- before/include/Shiraiwa/Objects/MapObjHanabi.h
++++ after/include/Shiraiwa/Objects/MapObjHanabi.h
+@@ -22,5 +22,5 @@ public:
+     void calc() {}  // 0x802cdda4
+ private:
+-    JSULink<TMapObjHanabi> mEntryLink;
++    JSUList<TMapObjHanabi> mEntries;
+ };
+ 
+@@ -37,8 +37,8 @@ public:
+     // and thus this overrides the function in the vtable
+     // but is this even valid in C++?
+-    static THanabiSupervisor *getSupervisor() { return sSupervisor; } 
++    static THanabiSupervisor *getStaticSupervisor() { return sSupervisor; } 
+ 
+ 
+-    static THanabiSupervisor *sSupervisor; // 0x80417110
++    ~TMapObjHanabi(); static THanabiSupervisor *sSupervisor; JSULink<TMapObjHanabi> mEntryLink; bool mFire; // 0x80417110
+ }; // class MapObjHanabi
+ 
+diff --git before/include/Shiraiwa/Objects/MapObjPool.h after/include/Shiraiwa/Objects/MapObjPool.h
+index 676d632..fa0d3d5 100644
+--- before/include/Shiraiwa/Objects/MapObjPool.h
++++ after/include/Shiraiwa/Objects/MapObjPool.h
+@@ -42,5 +42,5 @@ public:
+     virtual TPoolSupervisor *getSupervisor() { return sSupervisor; }
+ 
+-    static TPoolSupervisor *getSupervisor() { return sSupervisor; }
++    static TPoolSupervisor *getStaticSupervisor() { return sSupervisor; }
+ private: // TODO
+     friend class TPoolSupervisor;
+diff --git before/include/Shiraiwa/TKartThrower.h after/include/Shiraiwa/TKartThrower.h
+index 0846c42..74ce920 100644
+--- before/include/Shiraiwa/TKartThrower.h
++++ after/include/Shiraiwa/TKartThrower.h
+@@ -8,8 +8,9 @@
+ class TKartThrower : public TMapObjHioNode {
+ public:
++    using TMapObjHioNode::TMapObjHioNode;
+     virtual ~TKartThrower() {}
+ 
+-    virtual void getThrowDir(JGeometry::TVec3f* dst, s16);
+-    virtual s32 getThrowPow();
++    virtual void getThrowDir(JGeometry::TVec3f* dst, s16)=0;
++    virtual s32 getThrowPow()=0;
+ };
+ 
+diff --git before/include/Shiraiwa/ZCaptureMgr.h after/include/Shiraiwa/ZCaptureMgr.h
+index bc96a95..259409a 100644
+--- before/include/Shiraiwa/ZCaptureMgr.h
++++ after/include/Shiraiwa/ZCaptureMgr.h
+@@ -9,4 +9,5 @@ public:
+     virtual ~ZCaptureScreen();
+     void reset();
++    bool ddQueue(u32 view);
+     bool captureAll();
+     bool capture(u32);
+@@ -20,5 +21,5 @@ public:
+     bool isActive(u32);
+ 
+-    class ZCaptureNode {
++    class ZCaptureNode { friend class ZCaptureScreen;
+     public:    
+         ZCaptureNode();
+diff --git before/include/Yamamoto/KartDamage.h after/include/Yamamoto/KartDamage.h
+index 3a40378..38bc42a 100644
+--- before/include/Yamamoto/KartDamage.h
++++ after/include/Yamamoto/KartDamage.h
+@@ -32,4 +32,5 @@ public:
+     // void DoAfterDamageCrl();
+     KartBody *mBody; // 0
++    bool burnActive() const { return (mFlags&0x100)&&mDamageState==1; }
+     u16 mFlags;      // 4
+ private:
+diff --git before/include/Yamamoto/KartDemoCam.h after/include/Yamamoto/KartDemoCam.h
+index 3e5feb5..d1dc26e 100644
+--- before/include/Yamamoto/KartDemoCam.h
++++ after/include/Yamamoto/KartDemoCam.h
+@@ -90,7 +90,7 @@ public:
+     Mtx mPosMtx;
+     u16 _38;
+-    u8 _3a[0x44 - 0x3a];
++    u8 mLastPhase, _3b; u16 mShotTick, mPathTick, mLookTick, _42;
+     int mStartId;
+-    u8 _48[0x70 - 0x48];
++    u8 _48[4]; f32 _4c, _50, _54, _58; u8 _5c[0x10]; f32 mLookRate;
+     f32 mCamKartDiffLength;
+     JGeometry::TVec3f _74;
+diff --git before/include/Yamamoto/KartGame.h after/include/Yamamoto/KartGame.h
+index 2220031..f30d708 100644
+--- before/include/Yamamoto/KartGame.h
++++ after/include/Yamamoto/KartGame.h
+@@ -23,5 +23,5 @@ public:
+     void SetDriftTurboSterr();
+     void CheckDriftTurbo();
+-    void DoWarmUpRoll();
++    float DoWarmUpRoll();
+     void DoRollAnim();
+     void DoDriftClear();
+diff --git before/include/Yamamoto/KartItem.h after/include/Yamamoto/KartItem.h
+index d8db683..95d97c6 100644
+--- before/include/Yamamoto/KartItem.h
++++ after/include/Yamamoto/KartItem.h
+@@ -16,5 +16,5 @@ public:
+     void FallAllItem();
+     void ReleseWanWan();
+-    void CompulsionReleseWanWan();
++    bool CompulsionReleseWanWan();
+     void KillWanWan();
+     bool IsMyItem();
+diff --git before/include/Yamamoto/KartRescue.h after/include/Yamamoto/KartRescue.h
+index e4f2eab..9bea5c7 100644
+--- before/include/Yamamoto/KartRescue.h
++++ after/include/Yamamoto/KartRescue.h
+@@ -24,5 +24,5 @@ public:
+     void DoCatch();                      // 0x803010f8
+     void DoTop();                        // 0x803011c0
+-    void DoDrop();                       // 0x80301340
++    bool DoDrop();                       // 0x80301340
+     void DoCheckEnd();                   // 0x8030144c
+     void MakeRescue(GeographyObj *, u8); // 0x80301674
+diff --git before/include/Yamamoto/kartSus.h after/include/Yamamoto/kartSus.h
+index e20646b..b4708ca 100644
+--- before/include/Yamamoto/kartSus.h
++++ after/include/Yamamoto/kartSus.h
+@@ -44,5 +44,5 @@ public:
+     f32 _b4;
+     f32 _b8;
+-    u8 _bc[4];
++    f32 mLoad;
+     JGeometry::TVec3f _c0;
+     JGeometry::TVec3f _cc;
+@@ -54,5 +54,5 @@ public:
+     f32 _10c;
+     f32 _110;
+-    u8 _114[0x124 - 0x114];
++    u8 _114[12]; f32 mGroundHeight;
+     u32 _124;
+     Mtx _128;
+@@ -64,5 +64,5 @@ public:
+     Mtx _248;
+     f32 _278;
+-    u8 _27c[0x284 - 0x27c];
++    f32 mContactArmScale, mLowSpeedScale;
+     JGeometry::TVec3f _284;
+     u8 _290[0x2cc - 0x290];
+diff --git before/include/dolphin/gx/GXVert.h after/include/dolphin/gx/GXVert.h
+index 7bce7e4..86e4d17 100644
+--- before/include/dolphin/gx/GXVert.h
++++ after/include/dolphin/gx/GXVert.h
+@@ -8,4 +8,5 @@ extern "C" {
+ #endif
+ 
++#include "direct.h"
+ #define GXFIFO_ADDR 0xCC008000
+ 
+@@ -30,84 +31,42 @@ typedef union {
+ 
+ static inline void GXPosition2f32(const f32 x, const f32 y)
+-{
+-  GXWGFifo.f32 = x;
+-  GXWGFifo.f32 = y;
+-}
++{ ddPosition(x,y,0); }
+ 
+ static inline void GXPosition3s16(const s16 x, const s16 y, const s16 z)
+-{
+-  GXWGFifo.s16 = x;
+-  GXWGFifo.s16 = y;
+-  GXWGFifo.s16 = z;
+-}
++{ ddPosition(x,y,z); }
+ 
+ static inline void GXPosition3u16(const u16 x, const u16 y, const u16 z)
+-{
+-  GXWGFifo.u16 = x;
+-  GXWGFifo.u16 = y;
+-  GXWGFifo.u16 = z;
+-}
++{ ddPosition(x,y,z); }
+ 
+ static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z)
+-{
+-  GXWGFifo.f32 = x;
+-  GXWGFifo.f32 = y;
+-  GXWGFifo.f32 = z;
+-}
++{ ddPosition(x,y,z); }
+ 
+ static inline void GXNormal3f32(const f32 x, const f32 y, const f32 z)
+-{
+-  GXWGFifo.f32 = x;
+-  GXWGFifo.f32 = y;
+-  GXWGFifo.f32 = z;
+-}
++{ ddNormal(x,y,z); }
+ 
+-static inline void GXColor1u32(const u32 c) { GXWGFifo.u32 = c; }
++static inline void GXColor1u32(const u32 c) { ddColor(c); }
+ 
+ static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a)
+-{
+-  GXWGFifo.u8 = r;
+-  GXWGFifo.u8 = g;
+-  GXWGFifo.u8 = b;
+-  GXWGFifo.u8 = a;
+-}
++{ ddColor(((u32)r<<24)|((u32)g<<16)|((u32)b<<8)|a); }
+ 
+ static inline void GXTexCoord2s8(const s8 u, const s8 v)
+-{
+-  GXWGFifo.s8 = u;
+-  GXWGFifo.s8 = v;
+-}
++{ ddTex(u,v); }
+ 
+ static inline void GXTexCoord2u8(const u8 s, const u8 t)
+-{
+-  GXWGFifo.u8 = s;
+-  GXWGFifo.u8 = t;
+-}
++{ ddTex(s,t); }
+ 
+ static inline void GXPosition2u16(u16 x, u16 y)
+-{
+-  GXWGFifo.u16 = x;
+-  GXWGFifo.u16 = y;
+-}
++{ ddPosition(x,y,0); }
+ 
+ static inline void GXTexCoord2s16(const s16 u, const s16 v)
+-{
+-  GXWGFifo.s16 = u;
+-  GXWGFifo.s16 = v;
+-}
++{ ddTex(u,v); }
+ 
+ static inline void GXTexCoord2u16(const u16 u, const u16 v)
+-{
+-  GXWGFifo.u16 = u;
+-  GXWGFifo.u16 = v;
+-}
++{ ddTex(u,v); }
+ 
+ static inline void GXTexCoord2f32(const f32 u, const f32 v)
+-{
+-  GXWGFifo.f32 = u;
+-  GXWGFifo.f32 = v;
+-}
++{ ddTex(u,v); }
+ 
+-static inline void GXEnd(void) {}
++static inline void GXEnd(void) { ddEnd(); }
+ 
+ #ifdef __cplusplus
+diff --git before/include/dolphin/os/OSFastCast.h after/include/dolphin/os/OSFastCast.h
+index 79e61fe..e86fd8f 100644
+--- before/include/dolphin/os/OSFastCast.h
++++ after/include/dolphin/os/OSFastCast.h
+@@ -47,34 +47,10 @@ static inline void OSInitFastCast(void) {
+ 
+ static inline s16 __OSf32tos16(register f32 inF)
+-{
+-	register s16 out;
+-	u32 tmp;
+-	register u32* tmpPtr = &tmp;
+-	// clang-format off
+-    asm {
+-        psq_st inF, 0(tmpPtr), 0x1, OS_FASTCAST_S16
+-        lha out, 0(tmpPtr)
+-    }
+-  // clang-format on
+-
+-  return out;
+-}
++{ return !(inF > -32768) ? -32768 : inF >= 32767 ? 32767 : (s16)inF; }
+ 
+ static inline void OSf32tos16(f32 *f, s16 *out) { *out = __OSf32tos16(*f); }
+ 
+ static inline u8 __OSf32tou8(register f32 inF)
+-{
+-  register u8 out;
+-  u32 tmp;
+-  register u32 *tmpPtr = &tmp;
+-  // clang-format off
+-    asm {
+-        psq_st inF, 0(tmpPtr), 0x1, OS_FASTCAST_U8
+-        lbz out, 0(tmpPtr)
+-    }
+-  // clang-format on
+-
+-  return out;
+-}
++{ return !(inF > 0) ? 0 : inF >= 255 ? 255 : (u8)inF; }
+ 
+ static inline void OSf32tou8(f32 *f, u8 *out) { *out = __OSf32tou8(*f); }
+diff --git before/include/dolphin/os.h after/include/dolphin/os.h
+index b5952f9..c386ca3 100644
+--- before/include/dolphin/os.h
++++ after/include/dolphin/os.h
+@@ -21,9 +21,9 @@ extern "C"
+ #define AT_ADDRESS(xyz) : (xyz)
+ #else
+-#define AT_ADDRESS
++#define AT_ADDRESS(xyz)
+ #endif
+-volatile int __OSTVMode AT_ADDRESS(OS_BASE_CACHED | 0xCC);
+-u32 __OSBusClock AT_ADDRESS(OS_BASE_CACHED | 0x00F8);  // sync with OSLoMem.h
+-u32 __OSCoreClock AT_ADDRESS(OS_BASE_CACHED | 0x00FC); // sync with OSLoMem.h
++extern volatile int __OSTVMode;
++extern u32 __OSBusClock;  // sync with OSLoMem.h
++extern u32 __OSCoreClock; // sync with OSLoMem.h
+ #define OS_BUS_CLOCK (u32) __OSBusClock
+ #define OS_CORE_CLOCK __OSCoreClock
+diff --git before/include/dolphin/vi.h after/include/dolphin/vi.h
+index a2dadde..d2673d5 100644
+--- before/include/dolphin/vi.h
++++ after/include/dolphin/vi.h
+@@ -150,4 +150,5 @@ void *VIGetNextFrameBuffer();
+ void VIWaitForRetrace(void);
+ 
++struct _GXRenderModeObj;
+ void VIConfigure(const struct _GXRenderModeObj *rm);
+ void VIConfigurePan(u16 PanPosX, u16 PanPosY, u16 PanSizeX, u16 PanSizeY);
+diff --git before/include/macros.h after/include/macros.h
+index d14abab..2704600 100644
+--- before/include/macros.h
++++ after/include/macros.h
+@@ -24,5 +24,5 @@
+ #ifdef __MWERKS__
+ #define DECL_SECTION(x) __declspec(section x)
+-#define DECL_WEAK __declspec(weak)
++#define DECL_WEAK __attribute__((weak))
+ #define DONT_INLINE __attribute__((never_inline))
+ #else

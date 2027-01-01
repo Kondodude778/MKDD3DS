@@ -1,0 +1,2 @@
+32 reciprocal-square-root coefficient pairs reproduced from the observed results of the Dolphin Emulator Project FloatUtils routine. Reference: https://github.com/dolphin-emu/dolphin/blob/221d396b3acb9e0d1a815cbf7613a9f7032cc14a/Source/Core/Common/FloatUtils.cpp
+Dolphin FloatUtils copyright 2018 Dolphin Emulator Project. SPDX-License-Identifier: GPL-2.0-or-later. Our local single-precision-input adapter and this coefficient table are provided under the same license. See GEKKO-SEED-GPL2.txt. No other Dolphin source is needed in a runtime build.
