@@ -59,8 +59,6 @@ def main():
     if not args.image.is_file():
         parser.error('Select a raw PAL ISO or GCM.')
     args.cia = True
-    if not args.home and (local / 'home').is_dir():
-        args.home = local / 'home'
     print('Image:', args.image, '\nCard:', card, '\nTexture pack:', args.pack or 'none (keep existing)')
     print('Build both launch formats, extract PAL data and update this card. Saves are untouched.')
     if not args.yes and input('Continue [y/N]? ').strip().lower() not in ('y', 'yes'):

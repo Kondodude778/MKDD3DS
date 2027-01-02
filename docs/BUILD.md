@@ -20,23 +20,15 @@ git -C work/mkdd checkout --detach 0c3baef1ba96867f4ebbcdde02f7a43624224a85
 
 You can skip the two Git commands when you already have this revision. Supply its path with `--upstream /path/to/mkdd`. The scripts read the checkout without modifying it.
 
-CIA builds require `makerom` in PATH. Install `bannertool` as well if you want to generate the HOME Menu artwork.
+CIA builds require `makerom` in PATH.
 
 ### HOME Menu banner and icon
 
-By default, [the CIA packager](../tools/cia.py) reads `opening.bnr` from the extracted disc. It uses `bannertool` to generate a 48×48 icon and a static 256×128 banner with silent audio. Builder runs this step automatically. The custom animated banner and sound used in the hardware build are separate assets and are not included here.
+Builder, `tools/from_disc.py --cia` and [the standalone CIA packager](../tools/cia.py) use the icon and animated banner with sound in `resources/home/`. Both HOME Menu title fields read `Mario Kart Double Dash!!` and the publisher is `Epic`. The packager checks the bundled files before use and verifies the icon and banner inside the finished CIA.
 
-To use an existing banner and icon, place both `banner.bnr` and `icon.icn` in `local/home/`. Builder detects this directory and skips artwork generation. Leave the directory absent to use the disc artwork.
+If an earlier build shows a cropped icon and a static banner, update the repository. If you still have `work/build/mkdd.elf`, run `python3 tools/cia.py` to repackage it. Otherwise run Builder again. Install the resulting CIA on the console. The title ID and save directory are unchanged.
 
-To package your own artwork, start with a 48×48 PNG icon, a CGFX banner and a short WAV file. Run these commands from the repository root in a POSIX shell, replacing the input paths with your own.
-
-```sh
-mkdir -p local/home
-bannertool makesmdh -s "MKDD3DS" -l "MKDD3DS Native" -p "MKDD3DS" -i "/path/to/icon.png" -o local/home/icon.icn
-bannertool makebanner -ci "/path/to/banner.cgfx" -a "/path/to/sound.wav" -o local/home/banner.bnr
-```
-
-For a static banner, replace `-ci "/path/to/banner.cgfx"` with `-i "/path/to/banner.png"` using a 256×128 PNG. For a local build without Builder, pass `--home local/home` to `tools/from_disc.py`. To repackage an existing `work/build/mkdd.elf` with the new artwork, run `python3 tools/cia.py --home local/home`.
+The release icon and banner are required. If either file is missing or modified, restore the original files from the repository before building. The installer also checks the icon embedded in the CIA metadata before writing to the SD card.
 
 ## 2. Compile and write directly to SD
 
@@ -46,7 +38,7 @@ Leave the game closed. Use a writable checkout outside the SD card. Back up your
 python3 tools/builder.py "/path/to/GM4P01.iso" --sd "/path/to/card" -j 6
 ```
 
-Omit both paths to get file and folder pickers. Confirm with Y after checking the destination. For scripts, `--yes` requires both paths. Use `--upstream`, `--home` or `--pack` for explicit input locations. No source downloads or precompiled game binaries are used by the launcher.
+Omit both paths to get file and folder pickers. Confirm with Y after checking the destination. For scripts, `--yes` requires both paths. Use `--upstream` or `--pack` for explicit input locations. No source downloads or precompiled game binaries are used by the launcher.
 
 The builder extracts all 323 game files and verifies the PAL executable and file list with their content hashes. It regenerates the five disc inputs, stages the patches and shaders, compiles all 688 units, then builds both launch formats. It checks title ID `000400000F4B7000`, version 4102, product code and ExeFS hashes before touching the card.
 
@@ -61,13 +53,13 @@ The builder extracts all 323 game files and verifies the PAL executable and file
 python3 tools/from_disc.py "/path/to/GM4P01.iso" --cia -j 6
 ```
 
-This checks the source manifest and PAL executable, extracts game files, generates the disc-dependent C/C++ data, applies the game-side patches, assembles the three shaders and builds all **688 ARM translation units**. This writes both formats to a local SD staging directory. Omit `--cia` to build only the 3DSX. Use `--home /path/to/home` for a custom HOME pair. It never writes to a physical card.
+This checks the source manifest and PAL executable, extracts game files, generates the disc-dependent C/C++ data, applies the game-side patches, assembles the three shaders and builds all **688 ARM translation units**. This writes both formats to a local SD staging directory. Omit `--cia` to build only the 3DSX. It never writes to a physical card.
 
 The script stops if the target build directory or game directory already exists. Use the separate commands below to iterate. Use `--pack /path/to/textures.pak` to select a different copy of the same pack or `--no-pack` to omit it. Builder also recognizes an existing `local/textures.pak` before using the bundled copy. Explicit command-line options take priority.
 
 ## 4. Check the result
 
-The reference 3DSX for this source revision has SHA-256 `bb3b0ea912d714d473f853bd5e7e022a10472fc7e16bae4da20e682b34bcf092`. The linked ELF and individual compiler logs remain in `work/build/`. The SD layout is:
+The reference 3DSX for this source revision has SHA-256 `70282947bed45d91c15f2167e9a1addb582faad74abeaf9162960d3e9224e49c`. The linked ELF and individual compiler logs remain in `work/build/`. The SD layout is:
 
 ```text
 work/sd-card/

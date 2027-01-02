@@ -5,8 +5,33 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import cia
 import from_disc
 import sd_install as sd
+
+
+class HomeMenuTest(unittest.TestCase):
+    def test_bundled_titles(self):
+        data = (cia.verify_home() / 'icon.icn').read_bytes()
+        self.assertEqual(data[:4], b'SMDH')
+        for i in range(16):
+            entry = data[8 + i * 512:8 + (i + 1) * 512]
+            fields = [entry[a:b].decode('utf-16le').rstrip('\0')
+                      for a, b in [(0, 128), (128, 384), (384, 512)]]
+            self.assertEqual(fields, ['Mario Kart Double Dash!!', 'Mario Kart Double Dash!!', 'Epic'])
+
+    def test_missing_banner_stops_packaging(self):
+        icon = (cia.BUNDLED_HOME / 'icon.icn').read_bytes()
+        with TemporaryDirectory() as tmp, patch.object(cia, 'BUNDLED_HOME', Path(tmp)):
+            (Path(tmp) / 'icon.icn').write_bytes(icon)
+            with self.assertRaisesRegex(ValueError, 'banner.bnr'):
+                cia.package(Path(tmp) / 'unused.elf', Path(tmp) / 'output.cia')
+
+    def test_damaged_default_fails_before_packaging(self):
+        with TemporaryDirectory() as tmp, patch.object(cia, 'BUNDLED_HOME', Path(tmp)):
+            (Path(tmp) / 'icon.icn').write_bytes(b'corrupt')
+            with self.assertRaisesRegex(ValueError, 'Damaged'):
+                cia.verify_home()
 
 
 class TexturePackTest(unittest.TestCase):

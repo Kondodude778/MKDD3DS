@@ -8,19 +8,8 @@ unsigned long OSGetEuRgb60Mode(void){return rgb60;}
 void OSSetEuRgb60Mode(unsigned long value){rgb60=!!value;}
 static unsigned long ddMode=1; unsigned long OSGetSoundMode(void){return ddMode;} void OSSetSoundMode(unsigned long m){ddMode=m?1:0;}
 unsigned char OSGetLanguage(void){
-    u8 lang=CFG_LANGUAGE_EN;
-    if(R_SUCCEEDED(cfguInit())){
-        if(R_FAILED(CFGU_GetSystemLanguage(&lang)))lang=CFG_LANGUAGE_EN;
-        cfguExit();
-    }
-    switch(lang){
-        case CFG_LANGUAGE_DE:return 1;
-        case CFG_LANGUAGE_FR:return 2;
-        case CFG_LANGUAGE_ES:return 3;
-        case CFG_LANGUAGE_IT:return 4;
-        case CFG_LANGUAGE_NL:return 5;
-        default:return 0;
-    }
+    // Match the PAL English assets used by the port, regardless of system language.
+    return 0; // OS_LANG_ENGLISH
 }
 void OSReport(const char *fmt,...){
     va_list args;

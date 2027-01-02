@@ -16,9 +16,9 @@ Under `Options → CPUs`, you can set the difficulty of each of the seven CPU te
 
 ## Build and installation
 
-This repository includes the source code, build tools and a [texture pack](resources/textures.pak). It excludes the disc image and compiled game binaries.
+This repository includes the source code, build tools, [texture pack](resources/textures.pak) and [HOME Menu icon and animated banner](docs/BUILD.md). It excludes the disc image and compiled game binaries.
 
-Start with the [build guide](docs/BUILD.md) to install the toolchain and check out the [required revision of doldecomp/mkdd](https://github.com/doldecomp/mkdd/tree/0c3baef1ba96867f4ebbcdde02f7a43624224a85). Both build methods require your own PAL disc image.
+Start with the [build guide](docs/BUILD.md) to install the toolchain and check out the [required revision of doldecomp/mkdd](https://github.com/doldecomp/mkdd/tree/0c3baef1ba96867f4ebbcdde02f7a43624224a85). Both build methods require your own PAL disc image. The game runs in English regardless of the console language.
 
 ### Build directly to an SD card
 

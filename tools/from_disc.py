@@ -7,13 +7,13 @@ import shutil
 import subprocess
 import sys
 
-from cia import FILENAME, package
+from cia import FILENAME, package, verify_home
 from prepare_disc import prepare
 from stage import ROOT, REVISION
 
 BUNDLED_PACK = ROOT / 'resources/textures.pak'
 PACK_SHA = '42192cb5a34d993e2fcf7bef91224691ec432647d80a5301b4b5709946e2e059'
-REFERENCE = 'bb3b0ea912d714d473f853bd5e7e022a10472fc7e16bae4da20e682b34bcf092'
+REFERENCE = '70282947bed45d91c15f2167e9a1addb582faad74abeaf9162960d3e9224e49c'
 
 
 def digest(path):
@@ -27,19 +27,17 @@ def build_options(parser):
                        help='use a matching textures.pak from a different path')
     packs.add_argument('--no-pack', dest='pack', action='store_const', const=None,
                        help='skip the bundled texture pack and leave any SD copy untouched')
-    parser.add_argument('--home', type=Path, help='use existing banner.bnr and icon.icn instead of disc art')
     parser.add_argument('-j', '--jobs', type=int, default=4)
 
 
 def build(parser, args, workspace):
-    if args.home:
-        args.cia = True
-        if not all((args.home / f).is_file() for f in ('icon.icn', 'banner.bnr')):
-            parser.error('Missing HOME artwork')
     if args.cia:
-        for tool in (['makerom'] if args.home else ['makerom', 'bannertool']):
-            if not shutil.which(tool):
-                parser.error('Missing ' + tool + ' in PATH')
+        try:
+            verify_home()
+        except ValueError as exc:
+            parser.error(str(exc))
+        if not shutil.which('makerom'):
+            parser.error('Missing makerom in PATH')
     if not __debug__ or args.jobs < 1:
         parser.error('Use a positive job count and leave Python assertions enabled.')
     if not args.image.is_file():
@@ -78,7 +76,7 @@ def build(parser, args, workspace):
     else:
         print('Skipping texture pack installation.')
     if args.cia:
-        package(out / 'mkdd.elf', workspace / 'sd-card/cias' / FILENAME, disc, args.home)
+        package(out / 'mkdd.elf', workspace / 'sd-card/cias' / FILENAME)
     sha = digest(program)
     print(program, sha)
     if sha != REFERENCE:

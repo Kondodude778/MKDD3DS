@@ -1,6 +1,8 @@
 * text=auto eol=lf
 *.patch -text
 resources/textures.pak binary
+resources/home/banner.bnr binary
+resources/home/icon.icn binary
 port/native/tables/*.inc linguist-generated=true
 project/sources.json linguist-generated=true
 

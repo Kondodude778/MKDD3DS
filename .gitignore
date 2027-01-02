@@ -43,3 +43,5 @@ __pycache__/
 
 *.icn
 *.bnr
+!/resources/home/banner.bnr
+!/resources/home/icon.icn
