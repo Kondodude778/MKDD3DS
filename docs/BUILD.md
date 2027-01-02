@@ -6,7 +6,19 @@ You need a raw, uncompressed **GM4P01** ISO or GCM from your own PAL game. No ea
 
 ## 1. Prepare the environment
 
-The verified host uses macOS, Python 3.12, Git and devkitPro with devkitARM GCC 15.2.0, libctru, Citro3D, picasso and 3dsxtool. Use a volume that supports symlinks. Keep Python assertions enabled. Start in the repository root with `DEVKITPRO` set.
+The verified host uses macOS, Python 3.12, Git and devkitPro. Use a volume that supports symlinks. Keep Python assertions enabled. Start in the repository root with `DEVKITPRO` set.
+
+Builder and `tools/from_disc.py` verify the following versions before extracting the disc. Run `python3 tools/check_toolchain.py` to check them separately without a disc or SD card.
+
+| Component | Required version | Check |
+| --- | --- | --- |
+| devkitARM GCC and G++ | 15.2.0 | Both compilers on PATH must identify as devkitARM |
+| libctru | 2.7.0-1 | SHA-256 of the archive and two SDK headers |
+| Citro3D | 1.7.1-2 | SHA-256 of the archive |
+| picasso | 2.7.2 | Version reported by the executable on PATH |
+| 3dsxtool | 3dstools 1.3.1-3 | Installed package version and executable SHA-256, or the exact reference binary |
+
+The reference 3dsxtool does not report a version. Keep the devkitPro pacman database available so the checker can verify the executable for your host platform. If verification fails, check that PATH and DEVKITPRO refer to the same installation.
 
 ```sh
 export PATH="$DEVKITPRO/devkitARM/bin:$DEVKITPRO/tools/bin:$PATH"
@@ -14,6 +26,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 tools/check.py
+python3 tools/check_toolchain.py
 git clone --no-checkout https://github.com/doldecomp/mkdd.git work/mkdd
 git -C work/mkdd checkout --detach 0c3baef1ba96867f4ebbcdde02f7a43624224a85
 ```
@@ -59,7 +72,16 @@ The script stops if the target build directory or game directory already exists.
 
 ## 4. Check the result
 
-The reference 3DSX for this source revision has SHA-256 `70282947bed45d91c15f2167e9a1addb582faad74abeaf9162960d3e9224e49c`. The linked ELF and individual compiler logs remain in `work/build/`. The SD layout is:
+Builder and `tools/from_disc.py` check both files against the SHA-256 hashes below before packaging or copying the game. This includes builds without `--cia`.
+
+| File | Required SHA-256 |
+| --- | --- |
+| `mkdd.3dsx` | `70282947bed45d91c15f2167e9a1addb582faad74abeaf9162960d3e9224e49c` |
+| `mkdd.elf` | `b7386f5920904a5aea5632de693b2f1a335efb05ae4fb73f405a2c946d2cc488` |
+
+If either file differs or cannot be read, the build stops and removes both new executables. The SD card and earlier builds stay untouched. Check the compiler version and [SDK pins](../sdk/reviewed89.json) before retrying. The check covers the entire ELF, including debug information. Even a difference confined to that information will fail verification.
+
+After a successful local build, the linked ELF and individual compiler logs remain in `work/build/`. The SD layout is:
 
 ```text
 work/sd-card/

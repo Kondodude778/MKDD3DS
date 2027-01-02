@@ -1,10 +1,10 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-if [ -z "$DEVKITPRO" ] && [ -d /opt/devkitpro ]; then
+if [ -z "${DEVKITPRO:-}" ] && [ -d /opt/devkitpro ]; then
     export DEVKITPRO=/opt/devkitpro
 fi
-if [ -n "$DEVKITPRO" ]; then
+if [ -n "${DEVKITPRO:-}" ]; then
     export PATH="$DEVKITPRO/devkitARM/bin:$DEVKITPRO/tools/bin:$PATH"
 fi
 PYTHON=python3

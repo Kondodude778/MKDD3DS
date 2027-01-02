@@ -6,7 +6,7 @@ import shutil
 import tempfile
 
 from cia import FILENAME, check_cia
-from from_disc import ROOT, PACK_SHA
+from from_disc import ROOT, PACK_SHA, PROGRAM_SHA
 from prepare_disc import verify_files
 
 
@@ -71,13 +71,12 @@ def plan(tree, files, card):
     check_cia(tree / cia)
     yield tree / cia, cia, digest(tree / cia)
     program = tree / app / 'mkdd.3dsx'
-    with program.open('rb') as stream:
-        if stream.read(4) != b'3DSX':
-            raise ValueError('Invalid 3DSX header')
+    if digest(program) != PROGRAM_SHA:
+        raise ValueError('Staged mkdd.3dsx failed release SHA-256 verification')
     # Keep an existing launcher name. Update both if both already exist.
     names = [n for n in ('whole.3dsx', 'mkdd.3dsx') if (card / prefix / n).exists()]
     for name in names or ['whole.3dsx']:
-        yield program, prefix / name, digest(program)
+        yield program, prefix / name, PROGRAM_SHA
 
 
 def install(tree, files, card, backup):

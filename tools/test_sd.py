@@ -34,6 +34,47 @@ class HomeMenuTest(unittest.TestCase):
                 cia.verify_home()
 
 
+class ReleaseTest(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name)
+        self.elf = self.out / 'mkdd.elf'
+        self.program = self.out / 'mkdd.3dsx'
+        self.elf.write_bytes(b'ELF0')
+        self.program.write_bytes(b'3DSX0')
+        pins = patch.multiple(from_disc, ELF_SHA=sd.digest(self.elf),
+                              PROGRAM_SHA=sd.digest(self.program))
+        pins.start()
+        self.addCleanup(pins.stop)
+
+    def test_matching_pair(self):
+        from_disc.verify_build(self.out)
+        self.assertEqual(self.elf.read_bytes(), b'ELF0')
+        self.assertEqual(self.program.read_bytes(), b'3DSX0')
+
+    def check_rejection(self, name):
+        previous = self.out / 'previous.cia'
+        previous.write_bytes(b'keep')
+        with self.assertRaisesRegex(SystemExit, name):
+            from_disc.verify_build(self.out)
+        self.assertFalse(self.elf.exists())
+        self.assertFalse(self.program.exists())
+        self.assertEqual(previous.read_bytes(), b'keep')
+
+    def test_wrong_elf(self):
+        self.elf.write_bytes(b'ELF1')
+        self.check_rejection('mkdd.elf SHA-256 mismatch')
+
+    def test_wrong_program(self):
+        self.program.write_bytes(b'3DSX1')
+        self.check_rejection('mkdd.3dsx SHA-256 mismatch')
+
+    def test_missing_program(self):
+        self.program.unlink()
+        self.check_rejection('mkdd.3dsx')
+
+
 class TexturePackTest(unittest.TestCase):
     def test_bundled_pack(self):
         parser = argparse.ArgumentParser()
@@ -91,6 +132,23 @@ class WriteTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.write()
         self.assertEqual(self.old.read_text(), 'old')
+
+    def test_staged_program_changed(self):
+        tree = self.base / 'tree'
+        app = tree / '3ds/mkdd'
+        system = app / 'assets/disc-original/sys'
+        system.mkdir(parents=True)
+        for name in ('boot.bin', 'fst.bin', 'main.dol'):
+            (system / name).touch()
+        (tree / 'cias').mkdir()
+        (tree / 'cias' / cia.FILENAME).touch()
+        (app / 'mkdd.3dsx').write_bytes(b'3DSXchanged')
+        with patch.object(sd, 'verify_files'), patch.object(sd, 'check_cia'):
+            with self.assertRaisesRegex(ValueError, 'Staged mkdd.3dsx'):
+                sd.install(tree, [], self.card, self.backup)
+        self.assertFalse(self.backup.exists())
+        self.assertFalse((self.card / 'cias').exists())
+        self.assertEqual(self.save.read_text(), 'keep')
 
     def test_bad_copy(self):
         self.items[2][0].write_bytes(b'invalid')

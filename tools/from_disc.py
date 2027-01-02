@@ -7,17 +7,43 @@ import shutil
 import subprocess
 import sys
 
+from check_toolchain import check_toolchain
 from cia import FILENAME, package, verify_home
 from prepare_disc import prepare
 from stage import ROOT, REVISION
 
 BUNDLED_PACK = ROOT / 'resources/textures.pak'
 PACK_SHA = '42192cb5a34d993e2fcf7bef91224691ec432647d80a5301b4b5709946e2e059'
-REFERENCE = '70282947bed45d91c15f2167e9a1addb582faad74abeaf9162960d3e9224e49c'
+ELF_SHA = 'b7386f5920904a5aea5632de693b2f1a335efb05ae4fb73f405a2c946d2cc488'
+PROGRAM_SHA = '70282947bed45d91c15f2167e9a1addb582faad74abeaf9162960d3e9224e49c'
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_build(out):
+    """Validate the pair from this fresh build before publishing either file."""
+    outputs = {out / 'mkdd.elf': ELF_SHA, out / 'mkdd.3dsx': PROGRAM_SHA}
+    errors = []
+    for path, expected in outputs.items():
+        try:
+            actual = digest(path)
+        except OSError as exc:
+            errors.append(f'{path.name}: {exc}')
+            continue
+        if actual != expected:
+            errors.append(f'{path.name} SHA-256 mismatch\n  expected {expected}\n  actual   {actual}')
+    if errors:
+        for path in outputs:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError as exc:
+                errors.append(f'Could not remove {path}: {exc}')
+        raise SystemExit('Build verification failed. Packaging and installation stopped.\n'
+                         + '\n'.join(errors)
+                         + '\nCheck the compiler and SDK versions in docs/BUILD.md.')
+    print('Verified mkdd.elf and mkdd.3dsx against the release SHA-256 hashes.', flush=True)
 
 
 def build_options(parser):
@@ -44,10 +70,8 @@ def build(parser, args, workspace):
         parser.error('Provide your own GM4P01 disc image.')
     if not args.upstream.is_dir():
         parser.error('Supply a doldecomp/mkdd checkout at ' + REVISION)
-    if not os.environ.get('DEVKITPRO'):
-        parser.error('Set DEVKITPRO first.')
-    for name in ['git', 'picasso', 'arm-none-eabi-gcc', 'arm-none-eabi-g++',
-                 'arm-none-eabi-ld', 'arm-none-eabi-objcopy', '3dsxtool']:
+    check_toolchain()
+    for name in ['git', 'arm-none-eabi-ld', 'arm-none-eabi-objcopy']:
         if not shutil.which(name):
             parser.error(f'Missing {name} in PATH')
     try:
@@ -69,6 +93,7 @@ def build(parser, args, workspace):
     files = prepare(args.image, disc)
     run('stage.py', '--upstream', args.upstream.resolve(), '--disc', disc, '--out', out)
     run('build.py', '--out', out, '--link', '-j', str(args.jobs))
+    verify_build(out)
     program = app / 'mkdd.3dsx'
     shutil.copyfile(out / 'mkdd.3dsx', program)
     if args.pack:
@@ -77,11 +102,7 @@ def build(parser, args, workspace):
         print('Skipping texture pack installation.')
     if args.cia:
         package(out / 'mkdd.elf', workspace / 'sd-card/cias' / FILENAME)
-    sha = digest(program)
-    print(program, sha)
-    if sha != REFERENCE:
-        print('Build differs from the J316 reference. Check your SDK and compiler versions.')
-
+    print(program, PROGRAM_SHA)
     return files
 
 

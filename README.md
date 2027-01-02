@@ -20,6 +20,8 @@ This repository includes the source code, build tools, [texture pack](resources/
 
 Start with the [build guide](docs/BUILD.md) to install the toolchain and check out the [required revision of doldecomp/mkdd](https://github.com/doldecomp/mkdd/tree/0c3baef1ba96867f4ebbcdde02f7a43624224a85). Both build methods require your own PAL disc image. The game runs in English regardless of the console language.
 
+Both build methods verify the ELF and 3DSX against the [release hashes](docs/BUILD.md). A mismatch stops the build and removes both new executables before anything is written to the card.
+
 ### Build directly to an SD card
 
 1. Back up `3ds/mkdd/saves/` before updating an existing installation. This folder contains both progress and settings.

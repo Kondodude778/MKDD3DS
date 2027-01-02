@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from check_toolchain import check_toolchain
 from stage import ROOT, SOURCES, UNITS
 
 CPU = ['-mcpu=mpcore', '-mfloat-abi=hard', '-mtp=soft']
@@ -89,6 +90,8 @@ def main():
         parser.error('Partial or broken source stage. Start with a fresh staging directory.')
     if args.link and not complete:
         parser.error('Incomplete stage. Stage with a verified PAL disc before linking.')
+    if args.link:
+        check_toolchain()
     names = [n for n in UNITS if complete or
              (SOURCES[n][0] != 'disc' and n not in USES_DISC)]
     print(f'Compiling {len(names)}/{len(UNITS)} ARM units', flush=True)
